@@ -23,9 +23,9 @@ These five hold in every Econ Agent Skill, whatever the task.
 
 In this skill that means:
 
-1. **Every number has a run or a derivation behind it.** A number reported here comes from code run in this session, from a derivation shown here, or from an output file of the user's that is named as its source. No benchmark, published estimate, parameter value or "typical" magnitude is taken from memory; it comes from the user's material or is verified with `econ-research`. If nothing could run, say so and give no number.
+1. **Every number has a run or a derivation behind it.** A number reported here comes from code run in this session, from a derivation shown here, or from an output file of the user's that is named as its source. No benchmark, published estimate, parameter value or "typical" magnitude is taken from memory; it comes from the user's material or is verified with `econ-research`. A value chosen for a check, such as a counterexample's parameters, is labeled as chosen. When a number needs a run that could not be done, say so and give no number.
 2. **Mechanics are kept apart from assumptions.** Say what the algebra or the code establishes (a sign, a classification error rate, a reproduced coefficient) and, separately, what the economic reading needs (exogeneity, an exclusion restriction, equilibrium uniqueness, the calibration, external validity). Causal language is never stronger than the design supports.
-3. **The user's object stays theirs.** Keep their notation, model, specification and variable names. Report a suspected error with its location and the check that found it; do not repair the model or change the specification to make a result hold. Run their code on a copy, and leave their files and saved outputs as they are unless they ask for a change.
+3. **The user's object stays theirs.** Keep their notation, model, specification and variable names. Report a suspected error with its location and the check that found it; do not repair the model or change the specification to make a result hold. Run their code on a copy, and leave their files and saved outputs as they are unless they ask for a change. Read a script before running it, and ask first if it would write outside the copy, delete files, install software or use the network.
 4. **Data stay where they are allowed to be.** Restricted, administrative or proprietary data are processed only where the user may process them. Never send microdata, confidential variable names or unpublished results to a search service or any other outside tool, and never copy them anywhere public.
 
 ## Defaults
@@ -41,9 +41,9 @@ The user's instruction in the conversation overrides any default here or in a ta
 
 - **Scope:** the check the user asked for. A full audit of a paper only on request; say which parts were covered.
 - **Language and tools:** the user's own (Stata, R, Python or Julia) when their code is involved; otherwise Python.
-- **Where code runs:** in a scratch copy. Saved outputs are compared, never overwritten.
+- **Working copy:** in a scratch or temporary folder, not inside the user's project unless they ask. It is a working file, not a deliverable.
 - **Code shown:** the code or command that produced each reported number, in chat; as a script file on request.
-- **Randomness:** fixed seeds, stated in the report.
+- **Randomness:** the user's seed when their code sets one; otherwise a fixed seed. State it in the report.
 
 ## Decide the task first
 
@@ -60,7 +60,7 @@ A quick question about one step needs no task page: check that step and answer.
 1. **Restate the object and the inputs.** Name exactly what is to be checked (a proposition, an equation, a proxy, a specification, a calibration target) in the user's notation, and list the files, data and assumptions actually provided. Ask for a missing input that the result depends on (a functional form, a variable definition, a sample filter) before running anything.
 2. **Split mechanics from assumptions.** List what must hold for the claim, and mark which parts algebra or code can settle and which remain assumptions.
 3. **Run the smallest check that could break the claim.** A boundary case, a units check or a numerical counterexample for theory; missing values, duplicates and cross-tabulations for data; a rerun of the baseline, a nested special case or a convergence check before a full pipeline.
-4. **Compare each claim with what produced it.** A proposition with its proof, the main text with the appendix, each number in the draft with an output line. Numbers the code does not print and checks with no script are the usual weak points; compute or flag them.
+4. **Compare each claim with what produced it.** A proposition with its proof, the main text with the appendix, each number in the draft with an output line.
 5. **Bound the conclusion.** Report the result with its inputs, units, sample size and denominator, then state what it supports and what it does not establish. Rank findings by how much they change a result.
 
 ## Other skills

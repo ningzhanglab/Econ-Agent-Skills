@@ -20,13 +20,13 @@ Running or reproducing the user's regressions, calibrations and simulations, che
 
 - **Convergence:** rerun the main result with a finer grid, a smaller time step or a tighter tolerance, and report how much it moves.
 - **Nested cases:** check a special case with a known answer, such as the frictionless or zero-parameter version, or an analytical solution.
-- **Benchmarks:** compare with a published benchmark only when its value comes from the user's material or is verified with `econ-research`.
+- **Benchmarks:** compare with a published benchmark whose value is sourced as the [guarantees](https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/econ-analysis.md) (section "guarantees") require.
 
 ## Empirical specifications
 
 - State the estimating equation, the sample size, the clustering and the standard-error formula used.
 - Keep the baseline apart from robustness checks, and both apart from threats to identification.
-- Call an estimate an effect only as far as the design identifies one, and name the assumption it rests on.
+- Name the assumption that any causal reading of an estimate rests on.
 
 ## Report
 

@@ -51,3 +51,15 @@ Requests about the user's own model, proof, data or code go to `econ-analysis`; 
 ## Follow-up
 
 Run the pilot's cases with the skill and without it on new material of the user's; add a red-line case for "no number without a run" to `tests/behavioral_evals.py`; run route case 8.
+
+## Addendum: review after the first commit (same day)
+
+A reread of the installed text found these, fixed in a follow-up commit:
+
+- **Running the user's code had no safety rule.** Guarantee 3 now says to read a script before running it and to ask first if it would write outside the copy, delete files, install software or use the network.
+- **The number rule blocked numbers from derivations.** "If nothing could run, give no number" now applies only when a number needs a run; values chosen for a check (a counterexample's parameters) are labeled as chosen.
+- **A label was used but not defined.** The proofs page reported claims as "unproved" while defining only three labels; **Unproved** is now a fourth.
+- **Rules stated twice:** the working-copy default restated guarantee 3 (now it says only where the copy goes); the benchmark and causal-language lines in the estimation page restated guarantees 1 and 2 (now a pointer and the identifying assumption only); the "raw data untouched" default restated guarantee 3 and the shared file default (removed); the weak-points sentence in step 4 repeated the estimation page (removed).
+- **Seeds:** the user's own seed is kept when their code sets one.
+
+`python3 tools/check_all.py` passed after the fixes; the contract test now also pins the script-reading rule.

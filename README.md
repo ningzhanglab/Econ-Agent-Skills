@@ -10,7 +10,7 @@ Five Agent Skills for economics PhD work: understanding material, presenting it,
 | [econ-research](skills/econ-research/SKILL.md) | Develop a research question and work with the literature | Verified references and labeled assessment |
 | [econ-analysis](skills/econ-analysis/SKILL.md) | Check your own proofs and run or reproduce your own models, data and code | Derivations and results actually run, apart from the assumptions they need |
 
-Jobs that cross skills are handed over in a stated order. A referee report, for example, is assessed with `econ-learn`, positioned with `econ-research` and structured with `econ-write`.
+Jobs that cross skills are handed over in a stated order. A referee report, for example, is assessed with `econ-learn`, positioned with `econ-research` and structured with `econ-write`. Results checked with `econ-analysis` go to `econ-write` with the run or file each number came from.
 
 ## Start here: use the skills in a chat Project
 
@@ -126,10 +126,11 @@ Example prompts: "Make slides to present this paper in our reading group." · "R
 
 ## econ-write: your own text
 
-[Econ Write](skills/econ-write/SKILL.md) edits for clarity, removes templated or AI-sounding prose, organizes sections by economics conventions, or reviews a draft without rewriting it.
+[Econ Write](skills/econ-write/SKILL.md) edits for clarity, removes templated or AI-sounding prose, organizes sections by economics conventions, or reviews a draft without rewriting it. It covers papers, thesis chapters, referee reports, homework write-ups, and application materials such as statements of purpose, research statements, cover letters and grant proposals.
 
 - **Terminology, math, numbers and citations stay exactly as you wrote them,** including LaTeX labels and citation keys. Conditions and caveats stay; suspected errors are flagged, not fixed in the prose.
-- **Nothing is invented:** no references, results or robustness checks the draft does not contain.
+- **Nothing is invented:** no references, results or robustness checks the draft does not contain, and in application materials no experiences or motivations you did not give.
+- **Light touch:** clear sentences are left alone, the rhythm of your prose is kept, and every rewritten sentence is checked for new AI patterns.
 - New homework and report files can start from the [LaTeX report template](skills/econ-write/templates/simple-report.tex).
 - Guides: [Terminology and Notation](skills/econ-write/guides/terminology-and-notation.md), [Economics Writing Conventions](skills/econ-write/guides/econ-conventions.md), [AI-Sounding Patterns](skills/econ-write/guides/ai-tells.md) (adapted from the MIT-licensed [humanizer](https://github.com/blader/humanizer) skill).
 - When a course or journal requires disclosure of AI use, it reminds you once and leaves the decision to you.
@@ -138,7 +139,7 @@ Example prompts: "Tighten the introduction in `paper.tex`, keep all terms as the
 
 ## econ-research: questions and the literature
 
-[Econ Research](skills/econ-research/SKILL.md) helps at the start of a project. It does not design identification strategies or empirical methods.
+[Econ Research](skills/econ-research/SKILL.md) helps at the start of a project. It does not design identification strategies or empirical methods; checking or running your own design, data or code is `econ-analysis`.
 
 - **No reference from memory:** every paper is found in or checked against a bibliographic source, or labeled **UNVERIFIED**. If nothing turns up, it says so.
 - **It says what it read:** full text, abstract only or metadata only, and which version.
@@ -154,7 +155,8 @@ Example prompts: "What's the literature on minimum wages and employment? Ten mos
 
 - **Every number has a run or a derivation behind it,** or comes from your own output file, named. No benchmark or published estimate from memory.
 - **What the algebra or code shows is kept apart** from the assumptions an economic reading needs.
-- **Your model and specification stay yours:** a suspected error is reported with its location; your code runs on a copy, and saved outputs are compared, not overwritten. Restricted data and unpublished results never go to outside services.
+- **Your model and specification stay yours:** a suspected error is reported with its location; your code runs on a copy, and saved outputs are compared, not overwritten.
+- **It reads a script before running it,** and asks first if the script would write outside the copy, delete files, install software or use the network. Restricted data and unpublished results never go to outside services.
 - Task pages: [models and proofs](skills/econ-analysis/tasks/model-and-proofs.md), [measurement and data](skills/econ-analysis/tasks/measurement-and-data.md), [estimation and simulation](skills/econ-analysis/tasks/estimation-and-simulation.md).
 
 Example prompts: "Check the proofs in the appendix of `proposal.tex`." · "Rerun `run_experiments.py` and check every number in Table 1 against the output."
@@ -163,6 +165,7 @@ Example prompts: "Check the proofs in the appendix of `proposal.tex`." · "Rerun
 
 - Teaching: a blind comparison on three synthetic cases scored this version 41, the previous version 40 and no skill 37 out of 42 ([log](logs/2026-11-16-v2-rebuild-four-skills.md)). On a real assignment, only the skill looked for the course's own material ([log](logs/2026-11-17-econ-learn-homework-source-and-submission.md)).
 - Slides: on a published paper, decks built with the skill scored 14 and 15 out of 16 against 8 for no skill ([log](logs/2026-11-16-econ-present-real-paper-comparison.md)); a rerun on a second paper compared skill versions ([log](logs/2026-11-18-econ-present-melons-rerun.md)).
+- Own research: before `econ-analysis` existed, its procedure was piloted on a public proxy check and on one of the maintainer's own proposals, where it reproduced every printed simulation number exactly and found five consistency problems between statements and proofs ([log](logs/2026-11-29-own-research-pilot-runs.md)). The skill itself has not yet been compared with no skill.
 - The Project link setup has worked in the maintainer's Project. Use the [Project test cases](tests/link-route-evaluation.md) to check the current edition, source reuse and file delivery.
 
 ## For the maintainer
@@ -173,19 +176,20 @@ Econ-Agent-Skills/
 ├── shared/      text and scripts written once, copied into the skills
 ├── link/        generated pages for the Project link setup (do not edit)
 ├── tools/       generators, zip builder, check_all.py
-├── tests/       unit tests and manual evaluation cases
+├── tests/       unit tests, manual evaluation cases and opt-in model checks
 └── logs/        dated development logs (not student learning logs)
 ```
 
 - After any edit under `skills/` or `shared/`, run `python3 tools/check_all.py`. It copies `shared/` into the skills, rebuilds `link/` and the router block above, then runs validation, the unit tests and a whitespace check. A new task page or guide must be added to a route in `ROUTES` in `tools/build_link_editions.py`; a test fails otherwise.
 - [AGENTS.md](AGENTS.md) says where a change goes and how to record it; [DESIGN_V2.md](DESIGN_V2.md) explains the layout ([DESIGN_V1.md](DESIGN_V1.md) is history). Changes are summarized in [CHANGELOG.md](CHANGELOG.md), with details in [logs/](logs/README.md).
 - **Publish a release** for the download links: push to `main` and check that GitHub Actions pass; then on GitHub open **Releases → Draft a new release**, create a tag on `main` such as `v2026.11.20`, and publish. A workflow attaches the five zips within a few minutes. To build them locally: `python3 tools/build_skill_zips.py` (writes to `dist/`).
-- Manual evaluation cases: [teaching](tests/professor-evaluation.md), [writing](tests/writing-evaluation.md), [research](tests/research-evaluation.md), [Project links](tests/link-route-evaluation.md). [Automated red-line checks](tests/behavioral_evals.py) run the same requests through a model on demand.
+- Manual evaluation cases: [teaching](tests/professor-evaluation.md), [writing](tests/writing-evaluation.md), [research](tests/research-evaluation.md), [own research](tests/own-research-pilot.md), [Project links](tests/link-route-evaluation.md). [Automated red-line checks](tests/behavioral_evals.py) run the same requests through a model on demand.
 - Private slides, homework, learning logs and course records never enter this repository ([Storage Policy](STORAGE_POLICY.md)).
 
 ## Next
 
 - Publish the first release, so the download links work, and check that an installed skill is chosen on its own in a real client.
 - Repeat the teaching comparison on real lectures and homework, with more than one run per case.
-- Run the writing and research evaluation cases on real drafts and topics.
+- Run the writing and research evaluation cases on real drafts and topics, including writing cases 8 and 9 (AI patterns and restraint).
+- Run the [red-line checks](tests/behavioral_evals.py) with the current pages, the previous commit's and no skill, and add a case for `econ-analysis`.
 - Compare `econ-analysis` with no skill on new material of the user's: the [own-research pilot](tests/own-research-pilot.md) runs were done before the skill existed.

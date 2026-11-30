@@ -6,7 +6,6 @@ Validating a proxy or measure the user proposes, building or auditing an analysi
 
 - **Read the documentation first:** the codebook, the variable definitions and the user's own description of the sample.
 - **Counts:** report the number of observations at every step, with the unit of observation.
-- **Raw data stay untouched:** work on a copy or in memory, and save derived files only where the user asks.
 
 ## Procedure
 

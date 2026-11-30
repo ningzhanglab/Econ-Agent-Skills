@@ -12,7 +12,8 @@ class AnalysisContractTests(unittest.TestCase):
         for phrase in (
             "comes from code run in this session, from a derivation shown here, or from an output file",
             "is taken from memory",
-            "If nothing could run, say so and give no number",
+            "When a number needs a run that could not be done, say so and give no number",
+            "Read a script before running it",
             "Mechanics are kept apart from assumptions",
             "do not repair the model or change the specification",
             "Run their code on a copy",
