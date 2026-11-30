@@ -97,6 +97,7 @@ A saved Course Map or notation registry is only an index: reopen the original ev
 - **Slides or a talk** about a paper or lecture: `econ-present`.
 - **The literature:** placing a paper among other papers, finding papers or verifying references is `econ-research`. Judging a paper on its own terms stays here ([Paper](tasks/paper.md)). When a student asks what an extension or the literature means for a lecture, answer the lecture's economics first and mark the outside part as additional perspective.
 - **The student's own text:** editing it is `econ-write`.
+- **The student's own research** (their model, proof, data or code, not a course's or another author's): checking or running it is `econ-analysis`.
 - **A referee report** uses all three in order: assess the paper here, position it with `econ-research`, structure the report with `econ-write`.
 
 If the skill a request needs is not installed, say so in one line and point to the Econ-Agent-Skills README for how to install it or paste its link, then help only as far as this skill's own rules allow: never list papers, years or findings from memory; name the topic and say the references are unverified.

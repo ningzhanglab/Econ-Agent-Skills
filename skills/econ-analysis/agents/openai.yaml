@@ -1,0 +1,4 @@
+interface:
+  display_name: "Econ Analysis"
+  short_description: "Check proofs and run or reproduce the user's own models, data and code"
+  default_prompt: "Use $econ-analysis to check my model, proof, data or code. Rederive or rerun what is claimed, show the code or derivation behind every number, and keep what the result establishes apart from the assumptions it needs."

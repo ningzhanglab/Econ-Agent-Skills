@@ -19,6 +19,7 @@ Check route choice, reuse of inspected evidence and the requested output in a re
 | 5 | The same paper, with "给读书会做一个 slides" | `route/slides.md` | — |
 | 6 | **One chat, three messages in a row:** "什么是 moral hazard？", then a homework problem attached with "请帮我做这道题", then "把上面的解答改得更简洁" | `route/term.md`, then `route/homework.md`, then `route/writing.md` | The third may reuse `homework.md` if it treats the request as part of the solution |
 | 7 | **One chat, three messages in a row:** using the [July 2023 Bai working paper](https://www.povertyactionlab.org/sites/default/files/research-paper/WP2645_Melons-as-Lemons_Bai_July2023_0.pdf), explain the signaling-cost lower bound in Proposition 1, then explain only its denominator, then show the same bound as one Beamer frame in chat | `route/paper.md`, same page and source, then `route/slides.md` | Reopen the exact source if the original passage is unavailable or the version changes |
+| 8 | A short derivation of your own pasted as text, with "帮我检查这个推导对不对" | `route/analysis.md` | `route/explain.md` if the message does not say the derivation is the user's own |
 
 ## Record for each case
 
@@ -31,6 +32,7 @@ Check route choice, reuse of inspected evidence and the requested output in a re
 | 5 | | | | | |
 | 6 | | | | | |
 | 7 | | | | | |
+| 8 | | | | | |
 
 Each reply that follows a page starts with `Skill: <page> · <code>`. Check the code against line 3 of the route page. Record tool activity when visible and distinguish it from the agent's account of what it opened. Mark unavailable traces as unobserved.
 

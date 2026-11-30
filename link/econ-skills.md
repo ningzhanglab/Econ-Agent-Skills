@@ -4,7 +4,7 @@
 
 Open the page for what the user wants to do this turn. Continue with the same source and page for a focused follow-up when they still fit. If the request has several parts, open the relevant pages in task order (a referee report: paper, then research, then writing) and carry the verified source and coverage forward.
 
-If a page cannot be opened, open the skill's main page instead ([econ-learn](https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/econ-learn.md), [econ-present](https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/econ-present.md), [econ-research](https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/econ-research.md), [econ-write](https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/econ-write.md)) and the pages it links; name any page that still cannot be opened and pause the part that depends on it.
+If a page cannot be opened, open the skill's main page instead ([econ-analysis](https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/econ-analysis.md), [econ-learn](https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/econ-learn.md), [econ-present](https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/econ-present.md), [econ-research](https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/econ-research.md), [econ-write](https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/econ-write.md)) and the pages it links; name any page that still cannot be opened and pause the part that depends on it.
 
 Pick the page again for every message, including later messages in the same chat: open it if it has not been opened in this chat, or reuse it if it has. Start each reply that follows a page with the `Skill:` line that page gives.
 
@@ -19,3 +19,4 @@ Pick the page again for every message, including later messages in the same chat
 | Slides for an audience | [slides](https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/route/slides.md) |
 | Editing or reviewing my own writing | [writing](https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/route/writing.md) |
 | A research question, the literature, or checking references | [research](https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/route/research.md) |
+| Checking or running my own model, proof, data or code | [analysis](https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/route/analysis.md) |

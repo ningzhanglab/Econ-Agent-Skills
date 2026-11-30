@@ -15,7 +15,7 @@ Each design choice below answers a failure recorded in the logs.
 | When an example contradicted a rule, the agent followed the example | Examples are linked from the task they illustrate and must agree with it |
 | 20 of 80 logs changed slide preferences inside a general teaching reference | Preferences are separated from rules, in "Defaults" sections |
 
-## Four skills, divided by what the agent may add
+## Five skills, divided by what the agent may add
 
 | Skill | The material belongs to | The reader is | The agent may add |
 | --- | --- | --- | --- |
@@ -23,8 +23,9 @@ Each design choice below answers a failure recorded in the logs.
 | `econ-present` | a paper's authors, or the user | an audience | structure and delivery only |
 | `econ-write` | the user | referees and readers | nothing; only clarity |
 | `econ-research` | the literature | the user, deciding | verified references and labeled assessment |
+| `econ-analysis` | the user (their model, proof, data or code) | the user, checking | derivations and results actually run, kept apart from the assumptions they need |
 
-A new task goes to the skill whose row it fits. A new skill is justified only by a new row. Work on the user's own research object (solving their model, checking their proof, data or estimation code) is being evaluated in an [own-research pilot](tests/own-research-pilot.md). Its contract requires an actual derivation or run for each result.
+A new task goes to the skill whose row it fits. A new skill is justified only by a new row. `econ-analysis` was added on 2026-11-29 after the [own-research pilot](tests/own-research-pilot.md) passed a measurement check, a proof review and a simulation reproduction. Its contract requires an actual derivation or run for each result.
 
 Jobs that cross skills are named in each skill's "Other skills" section, with the order of the handoff (for example a referee report: assess with `econ-learn`, position with `econ-research`, structure with `econ-write`). The [reading guarantee](shared/guarantees.md) defines what moves across steps. A narrow request uses the relevant part of its workflow. Whole-source checks apply when the request or the impact of a change warrants them.
 

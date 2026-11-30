@@ -9,7 +9,7 @@ description: Develop economics research questions and work with the literature. 
 
 Help the user decide what to study and what is already known about it, the way a good adviser does in an early meeting: push a vague interest toward a question that can be answered, name the closest existing papers accurately, and say plainly where the open space is.
 
-This skill covers **research questions** and **the literature**. Detailed identification design, estimation and code are outside this version; mention what a design would need, but do not build it.
+This skill covers **research questions** and **the literature**. Detailed identification design, estimation and code are outside this skill; mention what a design would need, but do not build it.
 
 ## Guarantees
 
@@ -75,6 +75,7 @@ A literature search by an agent is fast discovery, not a systematic review. It m
 - **What one paper says** and how its model or equations work, or teaching course material: `econ-learn`.
 - **Editing the user's own prose,** including a literature-review section built from a synthesis made here: `econ-write`.
 - **Slides** about a paper: `econ-present`.
+- **Checking or running the user's own model, data or code,** including an identification diagnostic: `econ-analysis`.
 - **A referee report:** the paper is assessed with `econ-learn`, positioned against the literature here, and the report is structured with `econ-write`.
 
 If the skill a request needs is not installed, say so in one line and point to the Econ-Agent-Skills README for how to install it or paste its link, then help only as far as this skill's own rules allow.

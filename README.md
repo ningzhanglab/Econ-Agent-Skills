@@ -1,6 +1,6 @@
 # Econ Agent Skills
 
-Four Agent Skills for economics PhD work: understanding material, presenting it, writing, and finding the literature. Each is a plain Markdown folder that follows the [Agent Skills open specification](https://agentskills.io/specification).
+Five Agent Skills for economics PhD work: understanding material, presenting it, writing, finding the literature, and checking your own models, data and code. Each is a plain Markdown folder that follows the [Agent Skills open specification](https://agentskills.io/specification).
 
 | Skill | Use it to | The agent may add |
 | --- | --- | --- |
@@ -8,6 +8,7 @@ Four Agent Skills for economics PhD work: understanding material, presenting it,
 | [econ-present](skills/econ-present/SKILL.md) | Build a slide deck for an audience from a paper or a lecture | Structure, delivery and checked source-derived material |
 | [econ-write](skills/econ-write/SKILL.md) | Edit, review and structure your own economics writing | Nothing; only clarity |
 | [econ-research](skills/econ-research/SKILL.md) | Develop a research question and work with the literature | Verified references and labeled assessment |
+| [econ-analysis](skills/econ-analysis/SKILL.md) | Check your own proofs and run or reproduce your own models, data and code | Derivations and results actually run, apart from the assumptions they need |
 
 Jobs that cross skills are handed over in a stated order. A referee report, for example, is assessed with `econ-learn`, positioned with `econ-research` and structured with `econ-write`.
 
@@ -19,7 +20,7 @@ No installation needed. Paste this into your Project's instructions:
 Use the Econ Agent Skills: https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/econ-skills.md. For every message, later ones included, open the page that index lists for it (unless already opened in this chat) and follow it. Start each such reply with the page's `Skill:` line. Write all math in LaTeX, even single symbols.
 ```
 
-The link is an index of nine task pages. Each page starts with the skill rules and task workflow. Guides, file delivery and templates apply when the request needs them. A focused follow-up can reuse the same page and verified source material. The pages update when this repository changes. Outside a Project, paste the same text at the start of a chat, followed by your request.
+The link is an index of ten task pages. Each page starts with the skill rules and task workflow. Guides, file delivery and templates apply when the request needs them. A focused follow-up can reuse the same page and verified source material. The pages update when this repository changes. Outside a Project, paste the same text at the start of a chat, followed by your request.
 
 **How to tell it worked.** Every reply that used a skill starts with one line such as `Skill: homework · f1a201`: the page it followed and that page's code. If a reply about economics has no such line, it did not use a skill; ask it to. If the code differs from the one on line 3 of the page, the chat app read an older cached copy.
 
@@ -38,6 +39,7 @@ Econ Agent Skills. For every message, later ones included, open the page below t
 - Slides for an audience: https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/route/slides.md
 - Editing or reviewing my own writing: https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/route/writing.md
 - A research question, the literature, or checking references: https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/route/research.md
+- Checking or running my own model, proof, data or code: https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/route/analysis.md
 
 A message with several kinds of request: use each page, in order.
 ```
@@ -55,6 +57,7 @@ An installed skill turns on by itself in any chat when a question fits it, and r
 | econ-present | https://github.com/ningzhanglab/Econ-Agent-Skills/releases/latest/download/econ-present.zip |
 | econ-write | https://github.com/ningzhanglab/Econ-Agent-Skills/releases/latest/download/econ-write.zip |
 | econ-research | https://github.com/ningzhanglab/Econ-Agent-Skills/releases/latest/download/econ-research.zip |
+| econ-analysis | https://github.com/ningzhanglab/Econ-Agent-Skills/releases/latest/download/econ-analysis.zip |
 
 These links work only once a release has been published on the [Releases page](https://github.com/ningzhanglab/Econ-Agent-Skills/releases). Each zip holds one skill folder, without this repository's logs or tests.
 
@@ -69,7 +72,7 @@ These links work only once a release has been published on the [Releases page](h
 
 Installing only one skill is fine: each is complete on its own. When a request belongs to a skill you have not installed, it says so in one line and helps only as far as its own rules allow; `econ-learn` alone never lists papers from memory.
 
-## What all four guarantee
+## What all five guarantee
 
 1. **The source's own form stays.** Symbols, terms, numbers, signs, timing and citations are kept exactly; a suspected error is flagged, not silently fixed.
 2. **Nothing is invented.** No paper, result, number or figure content is written from memory and presented as checked.
@@ -145,6 +148,17 @@ Example prompts: "Tighten the introduction in `paper.tex`, keep all terms as the
 
 Example prompts: "What's the literature on minimum wages and employment? Ten most important papers." · "Check the references in `paper.bib`."
 
+## econ-analysis: your own models, data and code
+
+[Econ Analysis](skills/econ-analysis/SKILL.md) checks a draft the way a careful coauthor does: it rederives what is claimed, reruns what was computed and says what the result supports.
+
+- **Every number has a run or a derivation behind it,** or comes from your own output file, named. No benchmark or published estimate from memory.
+- **What the algebra or code shows is kept apart** from the assumptions an economic reading needs.
+- **Your model and specification stay yours:** a suspected error is reported with its location; your code runs on a copy, and saved outputs are compared, not overwritten. Restricted data and unpublished results never go to outside services.
+- Task pages: [models and proofs](skills/econ-analysis/tasks/model-and-proofs.md), [measurement and data](skills/econ-analysis/tasks/measurement-and-data.md), [estimation and simulation](skills/econ-analysis/tasks/estimation-and-simulation.md).
+
+Example prompts: "Check the proofs in the appendix of `proposal.tex`." · "Rerun `run_experiments.py` and check every number in Table 1 against the output."
+
 ## Evidence so far
 
 - Teaching: a blind comparison on three synthetic cases scored this version 41, the previous version 40 and no skill 37 out of 42 ([log](logs/2026-11-16-v2-rebuild-four-skills.md)). On a real assignment, only the skill looked for the course's own material ([log](logs/2026-11-17-econ-learn-homework-source-and-submission.md)).
@@ -155,7 +169,7 @@ Example prompts: "What's the literature on minimum wages and employment? Ten mos
 
 ```text
 Econ-Agent-Skills/
-├── skills/      the four skills (the source of truth)
+├── skills/      the five skills (the source of truth)
 ├── shared/      text and scripts written once, copied into the skills
 ├── link/        generated pages for the Project link setup (do not edit)
 ├── tools/       generators, zip builder, check_all.py
@@ -165,7 +179,7 @@ Econ-Agent-Skills/
 
 - After any edit under `skills/` or `shared/`, run `python3 tools/check_all.py`. It copies `shared/` into the skills, rebuilds `link/` and the router block above, then runs validation, the unit tests and a whitespace check. A new task page or guide must be added to a route in `ROUTES` in `tools/build_link_editions.py`; a test fails otherwise.
 - [AGENTS.md](AGENTS.md) says where a change goes and how to record it; [DESIGN_V2.md](DESIGN_V2.md) explains the layout ([DESIGN_V1.md](DESIGN_V1.md) is history). Changes are summarized in [CHANGELOG.md](CHANGELOG.md), with details in [logs/](logs/README.md).
-- **Publish a release** for the download links: push to `main` and check that GitHub Actions pass; then on GitHub open **Releases → Draft a new release**, create a tag on `main` such as `v2026.11.20`, and publish. A workflow attaches the four zips within a few minutes. To build them locally: `python3 tools/build_skill_zips.py` (writes to `dist/`).
+- **Publish a release** for the download links: push to `main` and check that GitHub Actions pass; then on GitHub open **Releases → Draft a new release**, create a tag on `main` such as `v2026.11.20`, and publish. A workflow attaches the five zips within a few minutes. To build them locally: `python3 tools/build_skill_zips.py` (writes to `dist/`).
 - Manual evaluation cases: [teaching](tests/professor-evaluation.md), [writing](tests/writing-evaluation.md), [research](tests/research-evaluation.md), [Project links](tests/link-route-evaluation.md). [Automated red-line checks](tests/behavioral_evals.py) run the same requests through a model on demand.
 - Private slides, homework, learning logs and course records never enter this repository ([Storage Policy](STORAGE_POLICY.md)).
 
@@ -174,4 +188,4 @@ Econ-Agent-Skills/
 - Publish the first release, so the download links work, and check that an installed skill is chosen on its own in a real client.
 - Repeat the teaching comparison on real lectures and homework, with more than one run per case.
 - Run the writing and research evaluation cases on real drafts and topics.
-- The [own-research pilot](tests/own-research-pilot.md) tests work on the user's own research object with a public measurement case, a proof review and an estimate to reproduce. It is a maintainer evaluation.
+- Compare `econ-analysis` with no skill on new material of the user's: the [own-research pilot](tests/own-research-pilot.md) runs were done before the skill existed.

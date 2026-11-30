@@ -78,6 +78,7 @@ Academic register is fine; the target is prose a specialist reads quickly, with 
 - **Learning the material** behind a homework problem or a paper: `econ-learn`.
 - **Finding or verifying references**, or positioning the paper in its literature: `econ-research`. This skill never supplies a citation.
 - **Slides** from the paper: `econ-present`.
+- **Checking a result or number** in the draft against its proof, data or code: `econ-analysis`.
 - **A referee report** on someone else's paper: assess the paper with `econ-learn`, position it with `econ-research`, then structure and edit the report here.
 
 If the skill a request needs is not installed, say so in one line and point to the Econ-Agent-Skills README for how to install it or paste its link, then help only as far as this skill's own rules allow.

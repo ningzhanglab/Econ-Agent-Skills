@@ -95,7 +95,8 @@ class LinkEditionTests(unittest.TestCase):
     def test_index_and_readme_router_list_every_route(self):
         index = le.render_index()
         router = le.render_router()
-        self.assertLess(len(router.encode("utf-8")), 1600, "the router is pasted into Project instructions; keep it short")
+        # About 1,050 bytes of rows for nine routes plus one more for econ-analysis (2026-11-29).
+        self.assertLess(len(router.encode("utf-8")), 1800, "the router is pasted into Project instructions; keep it short")
         # Later messages in a chat must pick their page again (observed: agents skipped the skill mid-chat).
         self.assertIn("For every message, later ones included", router)
         for name, *_ in le.ROUTES:

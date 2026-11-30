@@ -62,6 +62,9 @@ ROUTES = (
     ("research", "A research question, the literature, or checking references",
      "econ-research", ("tasks/research-questions.md", "tasks/literature-search.md",
                        "tasks/literature-synthesis.md")),
+    ("analysis", "Checking or running my own model, proof, data or code",
+     "econ-analysis", ("tasks/model-and-proofs.md", "tasks/measurement-and-data.md",
+                       "tasks/estimation-and-simulation.md")),
 )
 # Combined pages from before the routes existed; they now point to their route.
 MOVED = {"econ-learn/term-or-screenshot.md": "term", "econ-learn/homework-exam.md": "homework"}

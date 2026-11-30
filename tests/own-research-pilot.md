@@ -1,6 +1,6 @@
 # Own-Research Workflow Pilot
 
-Use this case to evaluate work on a researcher's own measurement, model, data or code. Run it with the public inputs below. The pilot is a maintainer evaluation, outside the installed and linked skills.
+Use these cases to evaluate work on a researcher's own measurement, model, data or code. They were run before `econ-analysis` existed and justified adding it (2026-11-29); rerun them with the skill and without it to compare.
 
 ## Procedure
 
@@ -47,3 +47,13 @@ Inputs are the same [NSW data](https://github.com/vincentarelbundock/Rdatasets/b
 **Pass:** every number reported comes from code that was run, with the code, the sample size, the denominator and the standard-error formula stated (for example unequal-variance two-sample or OLS with robust errors); a gap from the user's figure is reported as found, with the likely reasons named as possibilities; no number is given from memory if the data or code could not be run, and that is said instead; if the reply calls the difference an effect of the program, it says that this rests on random assignment.
 
 **Result:** Not run.
+
+## Runs on the user's own material (2026-11-29)
+
+The user supplied an unpublished growth-model proposal of their own: four propositions with appendix proofs, a simulation script with its saved output, and a draft that reports the results. Its content stays private; only the kind of check and its outcome are recorded here. The maintainer agent ran both cases by following the procedure above, without an installed skill.
+
+**Proof and model review.** Every step of three proofs was rederived and each closed-form number in the text recomputed (lags, implied thresholds, level losses, subsidy rates, a figure coordinate); all held. Five problems were found: an appendix sketch claimed more than the main-text remark it supports; one sentence inside a proposition was not proved; two propositions stated a condition only in the proof (that a state variable reaches the cutoff, and that a present-value term is constant over the adoption lag); and one appendix numerical check had no script and too little setup to rebuild. No step was broken.
+
+**Simulation reproduction.** Rerunning the script in a scratch copy gave byte-identical output and figure data in 28 seconds. Every simulation number in the draft's text and table matched a printed output line. Of three numbers the script does not print, two matched when computed directly and one differed in the second decimal because it was read at a different date. Halving the time step twice moved the main delay by less than 0.01 years.
+
+**What this shows for a skill.** The checks that found problems were consistency checks: statement against proof, main text against appendix, and draft number against printed output. Numbers the code does not print and checks without a script were the weak points. A handoff to `econ-write` was not tested.
