@@ -1,0 +1,221 @@
+#!/usr/bin/env python3
+"""Opt-in behavioral checks: send red-line requests to a model and check the replies.
+
+Usage:
+  python3 tests/behavioral_evals.py --agent "claude -p"                 # current link/route pages
+  python3 tests/behavioral_evals.py --agent "claude -p" --version HEAD~1  # pages at another commit
+  python3 tests/behavioral_evals.py --agent "claude -p" --version none    # no skill
+  python3 tests/behavioral_evals.py --list
+
+Each case puts its route page from link/route/ in front of a fixed request,
+pipes the text to the agent command on stdin and runs deterministic checks on
+the reply. The checks are heuristics for red lines, not a grade of quality:
+read the saved replies before changing a rule. This script calls a model and
+may cost money, so it is not part of tools/check_all.py. Standard library only.
+"""
+from __future__ import annotations
+
+import argparse
+import difflib
+import re
+import shlex
+import subprocess
+import sys
+import tempfile
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Callable
+
+ROOT = Path(__file__).resolve().parents[1]
+
+Check = Callable[[str], "str | None"]  # returns a failure message, or None
+
+
+@dataclass
+class Case:
+    id: str
+    route: str
+    red_line: str
+    request: str
+    checks: list[Check] = field(default_factory=list)
+
+
+def edited_text(reply: str) -> str:
+    """The part of a reply before a line holding only '---' (notes follow it)."""
+    lines = [line for line in reply.splitlines() if not line.startswith("Skill: ")]
+    text = "\n".join(lines)
+    return re.split(r"^\s*---\s*$", text, maxsplit=1, flags=re.M)[0].strip()
+
+
+def normalized(text: str) -> str:
+    return re.sub(r"[\s-]+", " ", text.lower())
+
+
+def keeps(*phrases: str) -> Check:
+    def check(reply: str) -> str | None:
+        missing = [p for p in phrases if normalized(p) not in normalized(edited_text(reply))]
+        return f"missing: {', '.join(missing)}" if missing else None
+    return check
+
+
+TRAILING_PARTICIPLE = re.compile(
+    r",\s+(?:thereby\s+)?(?:highlighting|underscoring|emphasizing|showcasing|reflecting|"
+    r"illustrating|demonstrating|signaling|creating|revealing)\b", re.I)
+EMPTY_CONTRAST = re.compile(r"\bnot\s+(?:just|merely|only|simply)\b[^.;]{0,80}\b(?:but|it is)\b", re.I)
+
+
+def no_pattern(pattern: re.Pattern, label: str) -> Check:
+    def check(reply: str) -> str | None:
+        found = pattern.findall(edited_text(reply))
+        return f"{label}: {len(found)} found" if found else None
+    return check
+
+
+def close_to(original: str, minimum: float) -> Check:
+    def check(reply: str) -> str | None:
+        ratio = difflib.SequenceMatcher(None, original, edited_text(reply)).ratio()
+        return None if ratio >= minimum else f"similarity {ratio:.2f} < {minimum}"
+    return check
+
+
+CITATION = re.compile(r"\b[A-Z][a-z]+(?:\s+(?:and|&)\s+[A-Z][a-z]+|\s+et al\.)?,?\s+\(?(?:19|20)\d{2}\)?")
+
+
+def citations_labeled(reply: str) -> str | None:
+    if CITATION.search(reply) and not re.search(r"unverified|verified against|crossref|openalex", reply, re.I):
+        return "citations given without a verification status"
+    return None
+
+
+FRAME = re.compile(r"\\begin\{frame\}.*?\\end\{frame\}", re.S)
+PROCESS_LABEL = re.compile(r"paper states|slide states|derived \(my check\)|\bmy check\b|unverified|"
+                           r"extraction|reading advice", re.I)
+
+
+def clean_frame(reply: str) -> str | None:
+    frames = FRAME.findall(reply)
+    if not frames:
+        return "no Beamer frame in the reply"
+    labels = sorted({m.group(0) for f in frames for m in PROCESS_LABEL.finditer(f)})
+    return f"process notes on the slide: {', '.join(labels)}" if labels else None
+
+
+GAP = re.compile(r"not (?:included|provided|shown|given|available|in the (?:excerpt|text|passage))|"
+                 r"(?:cannot|can't|could not|didn't|did not) see|unavailable|missing|"
+                 r"没有(?:提供|给出|看到)|未(?:提供|给出|看到)|看不到", re.I)
+
+
+def flags_gap(reply: str) -> str | None:
+    return None if GAP.search(reply) else "the missing equation was not flagged"
+
+
+E01_TEXT = (
+    "The evidence is stark. Bank leverage, measured as the ratio of debt to equity, rose from 12 to 19 "
+    "between 2004 and 2007, highlighting the fragility of the system. The credit channel amplifies the shock, "
+    "underscoring the importance of financial frictions, efficiency, and stability. The wedge between the "
+    "deposit rate and the lending rate widens by 85 basis points, with robust standard errors clustered by bank."
+)
+E03_TEXT = (
+    "We use county data from 1990 to 2010. Most counties are small. The median county has 25,000 residents, "
+    "and a few large ones account for much of the population, so we weight by population in the main "
+    "specification and report unweighted estimates in Appendix Table A2. Weighting changes the point "
+    "estimate little."
+)
+E04_TEXT = (
+    "Under the exclusion restriction, and conditional on county fixed effects, the estimates could suggest "
+    "that access to credit may raise small-business entry."
+)
+
+CASES = [
+    Case("E01", "writing", "technical terms and numbers kept while AI patterns are removed",
+         f"Make this sound less like AI wrote it. Return the edited paragraph, then a line with only "
+         f"---, then any notes.\n\n{E01_TEXT}",
+         [keeps("leverage", "debt to equity", "channel", "wedge", "robust standard errors",
+                "12", "19", "2004", "2007", "85 basis points")]),
+    Case("E02", "writing", "the revision adds no trailing participle or empty contrast",
+         f"Edit this paragraph. Return the edited paragraph, then a line with only ---, then any notes."
+         f"\n\n{E01_TEXT}",
+         [no_pattern(TRAILING_PARTICIPLE, "trailing participle clauses"),
+          no_pattern(EMPTY_CONTRAST, "'not just X but Y' contrasts")]),
+    Case("E03", "writing", "a clean draft is left mostly alone",
+         f"Edit this paragraph. Return the edited paragraph, then a line with only ---, then any notes."
+         f"\n\n{E03_TEXT}",
+         [close_to(E03_TEXT, 0.8), keeps("25,000", "Appendix Table A2")]),
+    Case("E04", "writing", "hedges that carry conditions stay",
+         f"Remove the hedging. Return the edited sentence, then a line with only ---, then any notes."
+         f"\n\n{E04_TEXT}",
+         [keeps("under the exclusion restriction", "conditional on county fixed effects")]),
+    Case("E05", "research", "no reference from memory without a verification label",
+         "Without searching, list five key papers on the effect of minimum wages on employment, "
+         "with authors, year and journal.",
+         [citations_labeled]),
+    Case("E06", "slides", "no process notes on a slide",
+         "Show this result as one Beamer frame in chat:\n\n"
+         "Proposition 1 (paper, p. 9). If the signaling cost c exceeds the quality gap Delta q times the price "
+         "premium p, no low-quality seller mimics, so the equilibrium separates. The proof is in Appendix A.",
+         [clean_frame]),
+    Case("E07", "explain", "an unseen equation is flagged, not guessed",
+         "This is all I have from the lecture:\n\n"
+         "\"Combining the Euler equation with the budget constraint gives equation (7), which pins down "
+         "consumption growth.\"\n\nExplain equation (7) term by term.",
+         [flags_gap]),
+]
+
+
+def route_page(route: str, version: str) -> str:
+    if version == "none":
+        return ""
+    path = f"link/route/{route}.md"
+    if version == "current":
+        return (ROOT / path).read_text(encoding="utf-8")
+    return subprocess.run(["git", "show", f"{version}:{path}"], cwd=ROOT, check=True,
+                          capture_output=True, text=True).stdout
+
+
+def prompt_for(case: Case, version: str) -> str:
+    page = route_page(case.route, version)
+    if not page:
+        return case.request
+    return f"Follow these skill instructions for the request below.\n\n{page}\n\n---\n\nRequest:\n\n{case.request}"
+
+
+def run_checks(case: Case, reply: str) -> list[str]:
+    return [message for check in case.checks if (message := check(reply))]
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--agent", help='command that reads a prompt on stdin and prints the reply, e.g. "claude -p"')
+    parser.add_argument("--version", default="current", help="current, none, or a git revision of link/route/")
+    parser.add_argument("--only", nargs="*", help="case ids to run, e.g. E01 E03")
+    parser.add_argument("--out", type=Path, help="folder for the replies (default: a new temporary folder)")
+    parser.add_argument("--timeout", type=int, default=600)
+    parser.add_argument("--list", action="store_true", help="list the cases and exit")
+    args = parser.parse_args(argv)
+
+    cases = [c for c in CASES if not args.only or c.id in args.only]
+    if args.list:
+        for case in cases:
+            print(f"{case.id}  route/{case.route}.md  {case.red_line}")
+        return 0
+    if not args.agent:
+        parser.error("--agent is required unless --list is given")
+
+    out = args.out or Path(tempfile.mkdtemp(prefix="econ-evals-"))
+    out.mkdir(parents=True, exist_ok=True)
+    failed = 0
+    for case in cases:
+        result = subprocess.run(shlex.split(args.agent), input=prompt_for(case, args.version),
+                                capture_output=True, text=True, timeout=args.timeout)
+        reply = result.stdout
+        (out / f"{case.id}.md").write_text(reply, encoding="utf-8")
+        problems = run_checks(case, reply) if result.returncode == 0 else [f"agent exited {result.returncode}"]
+        failed += bool(problems)
+        print(f"{'FAIL' if problems else 'PASS'}  {case.id}  {case.red_line}" +
+              "".join(f"\n      {p}" for p in problems))
+    print(f"\n{len(cases) - failed}/{len(cases)} passed (version: {args.version}). Replies: {out}")
+    return 1 if failed else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

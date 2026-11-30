@@ -166,7 +166,7 @@ Econ-Agent-Skills/
 - After any edit under `skills/` or `shared/`, run `python3 tools/check_all.py`. It copies `shared/` into the skills, rebuilds `link/` and the router block above, then runs validation, the unit tests and a whitespace check. A new task page or guide must be added to a route in `ROUTES` in `tools/build_link_editions.py`; a test fails otherwise.
 - [AGENTS.md](AGENTS.md) says where a change goes and how to record it; [DESIGN_V2.md](DESIGN_V2.md) explains the layout ([DESIGN_V1.md](DESIGN_V1.md) is history). Changes are summarized in [CHANGELOG.md](CHANGELOG.md), with details in [logs/](logs/README.md).
 - **Publish a release** for the download links: push to `main` and check that GitHub Actions pass; then on GitHub open **Releases → Draft a new release**, create a tag on `main` such as `v2026.11.20`, and publish. A workflow attaches the four zips within a few minutes. To build them locally: `python3 tools/build_skill_zips.py` (writes to `dist/`).
-- Manual evaluation cases: [teaching](tests/professor-evaluation.md), [writing](tests/writing-evaluation.md), [research](tests/research-evaluation.md), [Project links](tests/link-route-evaluation.md).
+- Manual evaluation cases: [teaching](tests/professor-evaluation.md), [writing](tests/writing-evaluation.md), [research](tests/research-evaluation.md), [Project links](tests/link-route-evaluation.md). [Automated red-line checks](tests/behavioral_evals.py) run the same requests through a model on demand.
 - Private slides, homework, learning logs and course records never enter this repository ([Storage Policy](STORAGE_POLICY.md)).
 
 ## Next
@@ -174,4 +174,4 @@ Econ-Agent-Skills/
 - Publish the first release, so the download links work, and check that an installed skill is chosen on its own in a real client.
 - Repeat the teaching comparison on real lectures and homework, with more than one run per case.
 - Run the writing and research evaluation cases on real drafts and topics.
-- The [own-research pilot](tests/own-research-pilot.md) tests work on the user's own research object with a public measurement case. It is a maintainer evaluation.
+- The [own-research pilot](tests/own-research-pilot.md) tests work on the user's own research object with a public measurement case, a proof review and an estimate to reproduce. It is a maintainer evaluation.

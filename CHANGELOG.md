@@ -4,6 +4,8 @@ A short, chronological summary of meaningful changes to the Econ Agent Skills re
 
 ## Unreleased
 
+- **Added (tests):** `tests/behavioral_evals.py` runs seven red-line requests (technical terms, new AI patterns, minimal edits, conditional hedges, references from memory, process notes on slides, unseen equations) through a model command, with the current route pages, another commit's or none, and checks the replies deterministically. It is run by hand; its checks have unit tests. The own-research pilot adds a proof-review case and an estimate-reproduction case, not yet run. [Behavioral evals](logs/2026-11-29-behavioral-evals-and-pilot-cases.md).
+
 - **Improved (econ-write):** the AI-patterns guide adds trailing participle clauses, built symmetry and op-ed hooks, lists more dual-use economics words (leverage, framework, dynamics, trajectory, friction, spillover) and says not to even out the writer's cadence. Editing leaves clean sentences alone and rechecks new text for patterns; statements of purpose, research statements, cover letters and grant proposals are covered. Two manual evaluation cases test de-AI editing. [De-AI editing](logs/2026-11-29-econ-write-de-ai-editing.md).
 
 - **Improved (econ-present):** streamlined source intake and the handover, clarified evidence for literature comparisons and table takeaways, and aligned editable slide content with frames across overlays. [Workflow review](logs/2026-11-24-econ-present-workflow-review.md).

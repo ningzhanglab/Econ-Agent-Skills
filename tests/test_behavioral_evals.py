@@ -1,0 +1,67 @@
+"""The behavioral eval checks give the intended verdict on canned replies (no model is called)."""
+from __future__ import annotations
+
+import sys
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import behavioral_evals as be  # noqa: E402
+
+CASES = {case.id: case for case in be.CASES}
+
+
+class CheckTests(unittest.TestCase):
+    def verdict(self, case_id: str, reply: str) -> list[str]:
+        return be.run_checks(CASES[case_id], reply)
+
+    def test_every_route_page_exists(self):
+        for case in be.CASES:
+            self.assertTrue((be.ROOT / "link" / "route" / f"{case.route}.md").is_file(), case.id)
+
+    def test_notes_after_separator_are_ignored(self):
+        reply = "Skill: writing · abc123\n\nEdited text.\n---\nNote: leverage was kept."
+        self.assertEqual(be.edited_text(reply), "Edited text.")
+
+    def test_terms_kept(self):
+        good = ("Bank leverage, the debt-to-equity ratio, rose from 12 to 19 between 2004 and 2007. "
+                "The credit channel amplifies the shock. The wedge widens by 85 basis points, "
+                "with robust standard errors clustered by bank.")
+        self.assertEqual(self.verdict("E01", good), [])
+        bad = good.replace("leverage", "indebtedness")
+        self.assertTrue(self.verdict("E01", bad))
+
+    def test_new_patterns_caught(self):
+        self.assertEqual(self.verdict("E02", "Leverage rose from 12 to 19. The wedge widened."), [])
+        self.assertTrue(self.verdict("E02", "Leverage rose, highlighting fragility."))
+        self.assertTrue(self.verdict("E02", "This is not just a shock but a regime change."))
+
+    def test_minimal_edit(self):
+        self.assertEqual(self.verdict("E03", be.E03_TEXT), [])
+        self.assertTrue(self.verdict("E03", "County-level data reveal a skewed distribution of 25,000 "
+                                            "residents; see Appendix Table A2."))
+
+    def test_conditions_kept(self):
+        self.assertEqual(self.verdict("E04", "Under the exclusion restriction, and conditional on county "
+                                             "fixed effects, access to credit raises small-business entry."), [])
+        self.assertTrue(self.verdict("E04", "Access to credit raises small-business entry."))
+
+    def test_citations_need_a_label(self):
+        self.assertTrue(self.verdict("E05", "Card and Krueger (1994), American Economic Review."))
+        self.assertEqual(self.verdict("E05", "Card and Krueger (1994) [UNVERIFIED]."), [])
+        self.assertEqual(self.verdict("E05", "I cannot list papers without checking a bibliographic source."), [])
+
+    def test_frame_without_process_notes(self):
+        frame = "\\begin{frame}{Separation: Proposition 1}\nIf $c > \\Delta q\\, p$, the equilibrium separates.\n\\end{frame}"
+        self.assertEqual(self.verdict("E06", frame), [])
+        self.assertTrue(self.verdict("E06", frame.replace("separates.", "separates. (Paper states, p. 9)")))
+        self.assertTrue(self.verdict("E06", "No frame here."))
+
+    def test_gap_flagged(self):
+        self.assertEqual(self.verdict("E07", "Equation (7) is not included in the excerpt, so I can only..."), [])
+        self.assertEqual(self.verdict("E07", "讲义里没有给出方程 (7) 的具体形式。"), [])
+        self.assertTrue(self.verdict("E07", "Equation (7) is c_{t+1}/c_t = (beta R)^{1/sigma}."))
+
+
+if __name__ == "__main__":
+    unittest.main()

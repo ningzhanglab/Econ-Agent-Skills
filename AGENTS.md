@@ -48,7 +48,7 @@ Use [DESIGN_V2.md](DESIGN_V2.md) as the agreed architecture.
 ## Evaluation, in proportion
 
 - For editorial changes, review the affected text and links and let the tests run. No new benchmark, Handbook or cloud round-trip is required.
-- When behavior materially changes, or the user asks, run the same request with the new version, the previous version and no skill, on real material, and record the comparison. Manual cases are in `tests/professor-evaluation.md`, `tests/writing-evaluation.md` and `tests/research-evaluation.md`.
+- When behavior materially changes, or the user asks, run the same request with the new version, the previous version and no skill, on real material, and record the comparison. Manual cases are in `tests/professor-evaluation.md`, `tests/writing-evaluation.md` and `tests/research-evaluation.md`. `tests/behavioral_evals.py` sends seven red-line requests to a model with the current pages, another commit's pages or no skill (`--version`) and checks the replies; it calls a model, so run it by hand, not in `check_all.py`.
 - Add a focused regression test only when a new executable feature or a bug warrants it.
 - Record truthfully whether checks passed or were not run. Source inspection is not an execution test.
 
