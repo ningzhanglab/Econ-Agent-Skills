@@ -193,3 +193,7 @@ Econ-Agent-Skills/
 - Run the writing and research evaluation cases on real drafts and topics, including writing cases 8 and 9 (AI patterns and restraint).
 - Run the [red-line checks](tests/behavioral_evals.py) with the current pages, the previous commit's and no skill, and add a case for `econ-analysis`.
 - Compare `econ-analysis` with no skill on new material of the user's: the [own-research pilot](tests/own-research-pilot.md) runs were done before the skill existed.
+
+## License
+
+[MIT](LICENSE). Parts adapted from other projects keep their own licenses, credited where they are used: [humanizer](https://github.com/blader/humanizer) (MIT) in `econ-write`, and [claude-academic-workflow](https://github.com/ericluo04/claude-academic-workflow) (MIT) and [awesome-econ-ai-stuff](https://github.com/meleantonio/awesome-econ-ai-stuff) (CC0) in `econ-research`.
