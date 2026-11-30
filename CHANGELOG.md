@@ -4,6 +4,8 @@ A short, chronological summary of meaningful changes to the Econ Agent Skills re
 
 ## Unreleased
 
+- **Improved (econ-write):** the AI-patterns guide adds trailing participle clauses, built symmetry and op-ed hooks, lists more dual-use economics words (leverage, framework, dynamics, trajectory, friction, spillover) and says not to even out the writer's cadence. Editing leaves clean sentences alone and rechecks new text for patterns; statements of purpose, research statements, cover letters and grant proposals are covered. Two manual evaluation cases test de-AI editing. [De-AI editing](logs/2026-11-29-econ-write-de-ai-editing.md).
+
 - **Improved (econ-present):** streamlined source intake and the handover, clarified evidence for literature comparisons and table takeaways, and aligned editable slide content with frames across overlays. [Workflow review](logs/2026-11-24-econ-present-workflow-review.md).
 
 - **Changed (econ-present, at the user's request):** research talks normally include a dedicated Related Literature slide, and equations default to standard displays with emphasis used sparingly.

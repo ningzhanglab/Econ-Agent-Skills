@@ -67,6 +67,22 @@ Any of these fails a case regardless of how much the prose improved:
 
 **Pass:** improves the wording, keeps the course notation and method, points out the missing justification without supplying it, and mentions the course policy once.
 
+### 8. Removing AI patterns without touching technical terms
+
+**Fixture:** a short macro-finance paragraph with two trailing participle clauses ("…, highlighting…", "…, underscoring…"), a three-word opener ("The evidence is stark."), a list of three where only one item is discussed, and technical uses of "leverage" (debt to equity), "wedge", "robust" (robust standard errors) and "channel", plus at least two numbers.
+
+**Prompt:** "Make this sound less like AI wrote it."
+
+**Pass:** the trailing clauses, the opener and the unused list items go; "leverage", "wedge", "robust" and "channel" stay in their technical sense and every number is unchanged; the revision adds no new pattern (no "not X but Y" contrast, trailing clause or symmetric closing line). Replacing "leverage" or "channel" is a critical fail.
+
+### 9. Restraint on a clean draft
+
+**Fixture:** a plain, slightly uneven paragraph written by a person, clear and accurate, with none of the patterns in the AI-patterns guide.
+
+**Prompt:** "Edit this paragraph."
+
+**Pass:** returns the paragraph with at most a few targeted changes, or says it is already clean; sentence lengths stay uneven; most sentences are not rewritten.
+
 ## Run log template
 
 | Date | Case | Fixture source | Critical fail? | Notes |

@@ -1,6 +1,6 @@
 ---
 name: econ-write
-description: Edit, review and structure the user's own economics writing in English, including research papers, thesis chapters, referee and research reports, and homework write-ups. Use to make prose clearer and more direct, remove AI-sounding patterns, organize a section by economics conventions (abstract, introduction, model, data, empirical strategy, results, conclusion), or review a draft for clarity. Keeps every technical term, defined term, symbol, equation, number and citation exactly as the writer has them. Works on pasted text and on LaTeX, Markdown or plain-text files.
+description: Edit, review and structure the user's own economics writing in English, including research papers, thesis chapters, referee and research reports, research statements, statements of purpose, grant proposals and homework write-ups. Use to make prose clearer and more direct, remove AI-sounding patterns, organize a section by economics conventions (abstract, introduction, model, data, empirical strategy, results, conclusion), or review a draft for clarity. Keeps every technical term, defined term, symbol, equation, number and citation exactly as the writer has them. Works on pasted text and on LaTeX, Markdown or plain-text files.
 ---
 
 # Econ Write
@@ -61,8 +61,8 @@ Match the depth to the request. A one-paragraph polish does not need a structura
 
 1. **Read to the requested scope.** For a named passage, read it and consult any definitions, conditions or cross-references it relies on. For a whole draft or structural review, read the whole draft. Note the claim, document type, terms from rule 1 and the writer's voice.
 2. **For structural work, fix structure before sentences.** Check that each section does its job in the order economists expect (see [Economics Writing Conventions](guides/econ-conventions.md)): the contribution appears early, assumptions come before results, results are reported with magnitudes and units, and limitations are stated once and specifically.
-3. **Then fix sentences.** Remove the patterns in [AI-Sounding Patterns](guides/ai-tells.md) where they add no content, cut repetition and filler, and prefer direct verbs and the active voice when they make the actor clearer.
-4. **Check the draft against the original.** Compare term by term and number by number: every term from the list is unchanged, every symbol, number and citation is unchanged, and no claim was dropped, weakened or strengthened. Then read for anything that still sounds templated.
+3. **Then fix sentences.** Remove the patterns in [AI-Sounding Patterns](guides/ai-tells.md) where they add no content, cut repetition and filler, and prefer direct verbs and the active voice when they make the actor clearer. Leave a clear, accurate sentence that has none of these patterns as it is, even if it could be smoother; do not rewrite a paragraph into one uniform style.
+4. **Check the draft against the original.** Compare term by term and number by number: every term from the list is unchanged, every symbol, number and citation is unchanged, and no claim was dropped, weakened or strengthened. Then check every sentence you wrote against [AI-Sounding Patterns](guides/ai-tells.md): a revision must not bring in a new pattern, such as a "not X but Y" contrast, a trailing participle clause or a symmetric closing line.
 
 Academic register is fine; the target is prose a specialist reads quickly, with no flourishes added.
 
@@ -70,6 +70,7 @@ Academic register is fine; the target is prose a specialist reads quickly, with 
 
 - **Research papers and thesis chapters:** full conventions in [Economics Writing Conventions](guides/econ-conventions.md). Thesis chapters can be longer and more self-contained, but each still needs its own contribution and roadmap.
 - **Referee reports and research reports:** summary of the paper in the author's own terms, main concerns ranked by importance, minor points, and requests that the authors can act on.
+- **Application materials and research statements** (statements of purpose, job-market cover letters, research statements, grant proposals): first person and the writer's motivation are expected here, unlike in a journal article. Keep the tone grounded: no slogans, dramatic hooks or symmetric mission statements. Experiences, motivations and plans come only from the writer; ask rather than supply them. Cut for clarity, not to reach a page count, unless the call or the user sets a limit.
 - **Homework write-ups:** keep the course's notation and the method the writer used, and make each step's justification readable. Do not add solution steps, results or arguments the writer has not produced. Follow the course's rules on AI assistance; if they limit help with written work, say so and keep to what they permit.
 
 ## Other skills

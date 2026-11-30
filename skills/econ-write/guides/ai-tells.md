@@ -9,6 +9,7 @@ Use the patterns to make prose clearer. One occurrence is rarely a problem; act 
 Some words that are AI tells in general prose are standard terms here. Keep them when they carry their technical meaning:
 
 - *robust* (robust standard errors, robust to), *significant* (statistically significant), *key* in a defined sense, *mechanism*, *channel*, *landscape* only in its literal sense, *underlying* (underlying parameter), *highlight* only when the writer quotes or describes a figure that does so.
+- *leverage* as a financial ratio (flag it only as a generic verb for "use"), *framework* for a stated model or accounting framework, *dynamics* and *trajectory* for paths over time, *friction* as a modeled cost, *spillover* as an estimated external effect.
 - *Crucial*, *pivotal*, *notably* and similar words are tells only when they decorate a sentence that would be just as true without them.
 
 ## Patterns to remove
@@ -69,9 +70,25 @@ Openings and closings from a conversation: "Certainly", "Here is a revised versi
 
 Sentences that would fit any paper: "Understanding this question is important for policymakers and researchers alike." Replace with the specific reason this question matters, from the writer's own material, or cut.
 
+### 13. Trailing participle clauses
+
+A clause tacked onto the end of a sentence to comment on it: "…, highlighting the role of collateral", "…, underscoring that…", "…, thereby creating a tension between…". Cut it if it only restates the main clause; if it adds a claim, make that a sentence of its own with an explicit subject.
+
+> **Before:** Leverage rises sharply before the crisis, highlighting the fragility of the banking sector.
+> **After:** Leverage rises sharply before the crisis. (Add what the writer shows about fragility, if anything, as its own sentence.)
+
+### 14. Built symmetry and slogans
+
+Mirrored clauses that sound polished alone and crafted when stacked: "The first separates what is observed from what is inferred; the second separates who bears the cost from who pays it", or a closing line that inverts its own phrase. Write each clause as the plain statement it makes, even if the two come out unequal.
+
+### 15. Op-ed hooks and rhetorical questions
+
+Short dramatic sentences ("The evidence is stark.", "The puzzle deepens.") and questions asked only for effect ("What do housing and labor markets have in common?"). Lead with the data, mechanism or claim. A research question stated as a question in the introduction ("Why do firms hold so much cash?") is a convention and stays.
+
 ## When to leave text alone
 
 - Quotations, titles, proper names and passages that discuss a phrase instead of using it.
 - Standard formulas of the genre: "We thank … for helpful comments", "All errors are our own", the roadmap paragraph, the referee report's opening summary.
 - Passive voice where the actor does not matter or the convention expects it ("Standard errors are clustered at the county level").
 - The writer's own deliberate style, especially if they have supplied a sample.
+- The rhythm of the writer's paragraphs. Do not even out sentence length or structure; uneven cadence is often what makes prose read as written by a person.
