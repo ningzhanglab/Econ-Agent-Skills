@@ -109,7 +109,7 @@ Installing only one skill is fine: each is complete on its own. When a request b
 
 Adjustable choices are the lines under "Defaults" in each skill, separate from the rules. The global ones:
 
-- Replies come in the language you write in, with English technical terms beside translations, for example 欧拉方程 (Euler equation).
+- Replies come in the language you write in, with the English technical term in parentheses beside each translated term, for example the Chinese term for Euler equation followed by "(Euler equation)".
 - Answers come in chat. A file is created only when you ask.
 - Requested files go to your course or project folder's `Agent Outputs/` (that exact name), never anywhere public.
 - What you say in a conversation overrides a default. When you state a lasting preference, the skill tells you which default it replaces.
@@ -130,10 +130,10 @@ Task pages: [term or screenshot](skills/econ-learn/tasks/term-or-screenshot.md),
 
 - **Files:** with no format named, a matching `.tex` and compiled `.pdf` in `Agent Outputs/`. A homework file follows the assignment's own format and filename rules. LaTeX notes start from the [English template](skills/econ-learn/templates/simple-notes.tex) or the [Chinese template](skills/econ-learn/templates/simple-notes-cn.tex).
 - **Whole courses,** on request: syllabus order kept apart from inferred prerequisites, notation tracked per lecture, coverage marked honestly. Saved maps are navigation, never a substitute for reopening the slides.
-- **Learning logs** only when you ask ("记录今天的学习"), as a short private Markdown file in `Agent Outputs/Learning Logs/`.
+- **Learning logs** only when you ask ("log today's study session"), as a short private Markdown file in `Agent Outputs/Learning Logs/`.
 - **Helper scripts:** [file grouping](skills/econ-learn/scripts/group_course_sources.py), [TeX figure inventory](skills/econ-learn/scripts/inventory_tex_figures.py), [Word equation reader](skills/econ-learn/scripts/read_docx_math.py), and the [TeX bundle checker](skills/econ-learn/scripts/check_tex_bundle.py), which can rebuild a PDF or verify a downloaded copy against a checked local bundle.
 
-Example prompts: "Explain the intuition behind the Euler equation on slide 12, in the lecturer's notation." · "Solve PS2 part (b) using the method from the lecture." · "用中文解释第 12 页的贝尔曼方程，符号保持和 slides 一样。" · "What is elasticity?"
+Example prompts: "Explain the intuition behind the Euler equation on slide 12, in the lecturer's notation." · "Solve PS2 part (b) using the method from the lecture." · "Explain the Bellman equation on slide 12 in Chinese, keeping the slides' notation." · "What is elasticity?"
 
 ## econ-present: slides
 
