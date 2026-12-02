@@ -47,31 +47,6 @@ A message with several kinds of request: use each page, in order.
 
 The pages are generated into [link/](link/): one per kind of request in [link/route/](link/route/), the index [link/econ-skills.md](link/econ-skills.md), and one main page per skill as a fallback. Old addresses from earlier versions (`econ-teaching`, `econ-writing`, the earlier combined pages) still lead to the right page.
 
-## Or install a skill
-
-An installed skill turns on by itself in any chat when a question fits it, and reads its files locally instead of over the web. It does not update itself: after a new release, download and install it again.
-
-| Skill | Download |
-| --- | --- |
-| econ-learn | https://github.com/ningzhanglab/Econ-Agent-Skills/releases/latest/download/econ-learn.zip |
-| econ-present | https://github.com/ningzhanglab/Econ-Agent-Skills/releases/latest/download/econ-present.zip |
-| econ-write | https://github.com/ningzhanglab/Econ-Agent-Skills/releases/latest/download/econ-write.zip |
-| econ-research | https://github.com/ningzhanglab/Econ-Agent-Skills/releases/latest/download/econ-research.zip |
-| econ-analysis | https://github.com/ningzhanglab/Econ-Agent-Skills/releases/latest/download/econ-analysis.zip |
-
-These links work only once a release has been published on the [Releases page](https://github.com/ningzhanglab/Econ-Agent-Skills/releases). Each zip holds one skill folder, without this repository's logs or tests.
-
-- **Claude.ai (web or desktop chat):** in Settings, find the Skills section and upload the zip as it is. Skills there may require code execution to be turned on. To update, remove the old skill and upload the new zip.
-- **Claude Code:** unzip into your skills folder and start a new session. To update, delete the old folder first, so files removed in the new version do not stay behind.
-
-  ```bash
-  unzip econ-learn.zip -d ~/.claude/skills
-  ```
-
-- **Other apps that support Agent Skills:** unzip into that app's skills folder.
-
-Installing only one skill is fine: each is complete on its own. When a request belongs to a skill you have not installed, it says so in one line and helps only as far as its own rules allow; `econ-learn` alone never lists papers from memory.
-
 ## Or clone the repository and chat with a local agent
 
 If you use an agent that works with files on your computer, such as Claude Code, Codex or Cursor, you can clone the repository once and let the agent read all five skills from disk. Nothing is fetched over the web during the chat, and one `git pull` updates every skill.
@@ -96,6 +71,31 @@ Then ask as usual, for example "Explain slide 12 of `Lecture 3.pdf` in the lectu
 
 - **Other agents:** add the clone to the agent's workspace or allowed folders, or give the full path to a skill's `SKILL.md` in your first message.
 - **Update:** run `git -C ~/Econ-Agent-Skills pull`. Keep your own material out of the clone, so updating never touches it.
+
+## Or install a skill
+
+An installed skill turns on by itself in any chat when a question fits it, and reads its files locally instead of over the web. It does not update itself: after a new release, download and install it again.
+
+| Skill | Download |
+| --- | --- |
+| econ-learn | https://github.com/ningzhanglab/Econ-Agent-Skills/releases/latest/download/econ-learn.zip |
+| econ-present | https://github.com/ningzhanglab/Econ-Agent-Skills/releases/latest/download/econ-present.zip |
+| econ-write | https://github.com/ningzhanglab/Econ-Agent-Skills/releases/latest/download/econ-write.zip |
+| econ-research | https://github.com/ningzhanglab/Econ-Agent-Skills/releases/latest/download/econ-research.zip |
+| econ-analysis | https://github.com/ningzhanglab/Econ-Agent-Skills/releases/latest/download/econ-analysis.zip |
+
+These links work only once a release has been published on the [Releases page](https://github.com/ningzhanglab/Econ-Agent-Skills/releases). Each zip holds one skill folder, without this repository's logs or tests.
+
+- **Claude.ai (web or desktop chat):** in Settings, find the Skills section and upload the zip as it is. Skills there may require code execution to be turned on. To update, remove the old skill and upload the new zip.
+- **Claude Code:** unzip into your skills folder and start a new session. To update, delete the old folder first, so files removed in the new version do not stay behind.
+
+  ```bash
+  unzip econ-learn.zip -d ~/.claude/skills
+  ```
+
+- **Other apps that support Agent Skills:** unzip into that app's skills folder.
+
+Installing only one skill is fine: each is complete on its own. When a request belongs to a skill you have not installed, it says so in one line and helps only as far as its own rules allow; `econ-learn` alone never lists papers from memory.
 
 ## What all five guarantee
 
