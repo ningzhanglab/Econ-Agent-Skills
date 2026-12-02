@@ -4,6 +4,8 @@ A short, chronological summary of meaningful changes to the Econ Agent Skills re
 
 ## Unreleased
 
+- **Added (econ-learn, at the user's request):** two field guides. [Math Camp](skills/econ-learn/guides/math-camp.md) covers proofs, real analysis and optimization (KKT and constraint qualifications, compactness, envelope, implicit function and maximum theorems, fixed points) and is opened for a proof's mathematics in any field. [Finance](skills/econ-learn/guides/finance.md) covers asset pricing, no arbitrage, factor models, predictability and Modigliani–Miller. Both are linked from the homework route rather than bundled. [New guides](logs/2026-12-02-math-camp-and-finance-guides.md).
+
 - **Changed (link editions, at the user's request):** the homework route page no longer bundles the four field guides; it links each one, and a homework answer opens only its field's guide. The page drops from 47.5 KB to 27.4 KB, and the time-series guide no longer sits at the end of a page a web reader might cut off. A homework request in a web chat now takes one more fetch. [Homework route](logs/2026-12-02-homework-route-field-guides-linked.md).
 
 - **Testing (behavioral red lines, first model run):** E01–E07 run with the current pages and with no skill: 5/7 against 3/7 as scored. Without the skill the model dropped "robust" from "robust standard errors", rewrote a clean paragraph and listed papers with volumes from memory, unlabeled. The E07 check missed two ways of saying the equation was not provided and now accepts them. **Fixed:** the shared "Where files go" Default now includes the working folder when there is no source file, as the storage policy says. [First run](logs/2026-12-02-behavioral-evals-first-run.md).

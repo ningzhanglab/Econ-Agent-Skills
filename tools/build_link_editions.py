@@ -66,11 +66,12 @@ ROUTES = (
                        "tasks/estimation-and-simulation.md")),
 )
 # Pages served only by their own link, not bundled into a route: a request needs one of them,
-# so bundling all four made route/homework.md 47.5 KB and put Time Series last, where a
+# so bundling all of them (four at the time) made route/homework.md 47.5 KB and put Time Series last, where a
 # truncating reader would drop it (user request, 2026-12-02).
 LINKED_ONLY = {
     "econ-learn": ("guides/macroeconomics.md", "guides/microeconomics.md",
-                   "guides/econometrics.md", "guides/time-series.md"),
+                   "guides/econometrics.md", "guides/time-series.md",
+                   "guides/finance.md", "guides/math-camp.md"),
 }
 
 # Combined pages from before the routes existed; they now point to their route.

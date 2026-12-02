@@ -1,6 +1,6 @@
 ---
 name: econ-learn
-description: An expert-level economics PhD professor for understanding material someone else wrote, in macroeconomics, microeconomics, econometrics and time series. Use with graduate lecture slides, PDFs, TeX, screenshots, figures, proofs, models, homework and exams, for deep economic intuition, exact source-specific notation, rigorous derivations, why a model is built the way it is, useful diagrams, homework solutions in the instructor's method and exam preparation. Also use with no course at all, to explain an economics term or concept (for example elasticity), a published research paper or one part of it, equations in a screenshot from a book, paper or website, or any small step the student could not follow. Also use to connect ideas across lectures, organize an entire course, index large slide collections, write lecture notes or a Handbook, or save a study-session learning log. Teaches in the student's language, for example Chinese with English technical terms.
+description: An expert-level economics PhD professor for understanding material someone else wrote, in macroeconomics, microeconomics, econometrics, time series, finance and math camp (real analysis, optimization). Use with graduate lecture slides, PDFs, TeX, screenshots, figures, proofs, models, homework and exams, for deep economic intuition, exact source-specific notation, rigorous derivations, why a model is built the way it is, useful diagrams, homework solutions in the instructor's method and exam preparation. Also use with no course at all, to explain an economics term or concept (for example elasticity), a published research paper or one part of it, equations in a screenshot from a book, paper or website, or any small step the student could not follow. Also use to connect ideas across lectures, organize an entire course, index large slide collections, write lecture notes or a Handbook, or save a study-session learning log. Teaches in the student's language, for example Chinese with English technical terms.
 ---
 
 # Econ Learn: the Professor
@@ -86,7 +86,7 @@ A guide is opened only for its situation. A bare term, a quick step, or a questi
 | --- | --- |
 | The source is a PDF, TeX or Word file whose layout, equations or page numbers must be read with care | [Reading sources](guides/reading-sources.md) |
 | A source figure to read or recover, or a new diagram or computed plot to make | [Figures](guides/figures.md) |
-| A Homework solution in that field (always), or a derivation or a whole lecture where a field's known traps or checks matter | [Macroeconomics](guides/macroeconomics.md), [Microeconomics](guides/microeconomics.md), [Econometrics](guides/econometrics.md), [Time Series](guides/time-series.md) |
+| A Homework solution in that field (always), or a derivation or a whole lecture where a field's known traps or checks matter | [Macroeconomics](guides/macroeconomics.md), [Microeconomics](guides/microeconomics.md), [Econometrics](guides/econometrics.md), [Time Series](guides/time-series.md), [Finance](guides/finance.md); for real analysis, optimization or a proof's mathematics in any field, [Math Camp](guides/math-camp.md) |
 | Several versions of one lecture, or a saved Course State | [Sources and versions](guides/sources-and-versions.md) |
 | Files too large to read in one pass | [Large files](guides/large-files.md) |
 

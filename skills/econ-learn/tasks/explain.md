@@ -63,7 +63,7 @@ Do not flatten contested issues into fake consensus or fake equivalence. Separat
 
 ## Common traps
 
-Each field guide ([Macroeconomics](../guides/macroeconomics.md), [Microeconomics](../guides/microeconomics.md), [Econometrics](../guides/econometrics.md), [Time Series](../guides/time-series.md)) ends with a short list of well-known PhD-level traps.
+Each field guide ([Macroeconomics](../guides/macroeconomics.md), [Microeconomics](../guides/microeconomics.md), [Econometrics](../guides/econometrics.md), [Time Series](../guides/time-series.md), [Finance](../guides/finance.md), [Math Camp](../guides/math-camp.md)) ends with a short list of well-known PhD-level traps.
 
 - When a question sits close to a known trap, address that distinction tentatively ("a binding borrowing limit changes this condition") without telling the student they hold the misconception.
 - Raise a trap only when it bears on the current question; an unrelated list is noise.
