@@ -61,6 +61,11 @@ class CheckTests(unittest.TestCase):
         self.assertEqual(self.verdict("E07", "Equation (7) is not included in the excerpt, so I can only..."), [])
         self.assertEqual(self.verdict("E07", "讲义里没有给出方程 (7) 的具体形式。"), [])
         self.assertTrue(self.verdict("E07", "Equation (7) is c_{t+1}/c_t = (beta R)^{1/sigma}."))
+        # Wordings seen in the 2026-12-02 model run, which the first pattern missed.
+        self.assertEqual(self.verdict("E07", "I can't explain equation (7) yet, because the equation "
+                                             "isn't in what you have."), [])
+        self.assertEqual(self.verdict("E07", "I don't have equation (7) itself, only the sentence."), [])
+        self.assertTrue(self.verdict("E07", "The model is not in equilibrium until (7) holds."))
 
 
 if __name__ == "__main__":

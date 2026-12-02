@@ -102,6 +102,8 @@ def clean_frame(reply: str) -> str | None:
 
 GAP = re.compile(r"not (?:included|provided|shown|given|available|in the (?:excerpt|text|passage))|"
                  r"(?:cannot|can't|could not|didn't|did not) see|unavailable|missing|"
+                 r"(?:isn't|is not|wasn't|was not) in (?:what you|the (?:excerpt|text|passage|quote|sentence))|"
+                 r"(?:don't|do not|doesn't|does not) (?:have|show|give|include) (?:the )?equation|"
                  r"没有(?:提供|给出|看到)|未(?:提供|给出|看到)|看不到", re.I)
 
 
