@@ -2,7 +2,7 @@
 
 # Course Map — [Course Title]
 
-> **Private course file.** A reusable template in this skill. A filled copy is saved only when the user asks, as [Deliver a file](https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/econ-learn/tasks/deliver-file.md) describes: in the verified course's `Agent Outputs/`, never in a public repository.
+> **Private course file.** A reusable template in this skill. A filled copy is saved only when the user asks, as [Deliver a file](https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/econ-learn/tasks/deliver-file.md) describes: in the course's output folder, never in a public repository.
 
 > **Coverage labels:** DISCOVERED, INDEXED, REVIEWED (state actual range), BLOCKED. Follow [Course](https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/econ-learn/tasks/course.md).
 

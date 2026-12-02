@@ -93,7 +93,7 @@ If a page cannot be opened, open the skill's main page instead ({fallbacks}) and
 Pick the page again for every message, including later messages in the same chat: open it if it has not been opened in this chat, or reuse it if it has. Start each reply that follows a page with the `Skill:` line that page gives.
 """
 
-ROUTER = """Econ Agent Skills. For every message, later ones included, open the page below that fits it (unless already opened in this chat) and follow it. Start each such reply with the page's `Skill:` line. If a page fails to open, say so. Write all math in LaTeX, even single symbols.
+ROUTER = """Econ Agent Skills. For every message, later ones included, open the page below that fits it (unless already opened in this chat) and follow it. Start each such reply with the page's `Skill:` line. If a page fails to open, say so. Write all math in LaTeX, even single symbols. Files from a cloud drive: save outputs in `Agent Outputs` in their course or project folder. Uploaded files: no folder, give outputs in this chat.
 
 {rows}
 

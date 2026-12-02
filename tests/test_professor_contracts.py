@@ -36,7 +36,7 @@ class CourseContracts(unittest.TestCase):
 
     def test_source_selection_and_prompt_boundary(self):
         doc = (SKILL / "guides/sources-and-versions.md").read_text(encoding="utf-8")
-        for token in ("LaTeX", "handout", "Presenter", "Untrusted material", "reopen", "Agent Outputs"):
+        for token in ("LaTeX", "handout", "Presenter", "Untrusted material", "reopen", "_Agent_Outputs"):
             self.assertIn(token.lower(), doc.lower())
         self.assertIn("course-state.example.json", doc)
 

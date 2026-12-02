@@ -5,20 +5,21 @@ Use this only when the user asks to create, export or save a file. An ordinary q
 ## Defaults
 
 - **Format:** with no format named, a matching editable `.tex` and compiled `.pdf` with the same informative base name, for example `Macro_Lecture08_Notes.tex` and `Macro_Lecture08_Notes.pdf`. A format the user names replaces this: `.md`, `.docx`, a spreadsheet, an image or a Google Doc as asked; "PDF only" delivers the PDF; "LaTeX source only" delivers the `.tex`.
-- **Destination:** the folder named exactly `Agent Outputs` (case and spacing matter) in the verified course or project workspace, unless the user gives another folder.
+- **Destination:** a place the user or the chat setup names; otherwise one `<Topic>_Agent_Outputs/` on the user's computer, or the chat itself (below).
 - **Never overwrite silently:** if the filename exists, use a versioned name or follow an explicit update instruction.
 
 ## Find the destination before writing
 
-Source files stay in the user's own folders. Outputs never go to a public repository, and a temporary local path or chat attachment alone is not delivery when a cloud workspace is in use.
+Source files stay in the user's own folders, and outputs never go to a public repository.
 
-1. Follow an exact destination folder link or ID the user gave. If a specific course Project explicitly selects an existing output folder with another name, use that verified folder for that course; this is an explicit override, not a change to the convention.
-2. Otherwise identify the active course or project workspace from source file metadata, parent folder and syllabus. Do not guess from filename similarity.
-3. Select the child folder named exactly `Agent Outputs` in that workspace. If it is absent and the provider allows, create it, only when an output is requested.
-4. If the source files are at the cloud root with no workspace, use or create the root `Agent Outputs` folder.
-5. If several workspaces or destinations remain plausible, resolve by evidence or ask one targeted question. Never put files in an unrelated folder.
-6. Folders named `outputs`, `output` or `generated` are not `Agent Outputs`. If a legacy `outputs` and the correct `Agent Outputs` both exist, use `Agent Outputs`. Do not rename or remove other folders without authorization.
-7. **Near-miss folder.** If the workspace has no exact `Agent Outputs` but has a folder differing only in capitalization, spacing or singular/plural (for example `agent output`), do not silently use it and do not silently create a second folder beside it. Ask the user once, naming the existing folder: use it, or create `Agent Outputs`. Choosing the existing folder is the explicit override in step 1 for that course; note it in a saved Course State when one is kept, so the question is not repeated. If nobody can be asked, create the exact `Agent Outputs` and report that both folders now exist.
+1. Use a folder, link or ID the user or the chat setup gives.
+2. Otherwise, with files on the user's own computer, use or create one `<Topic>_Agent_Outputs/`, where `<Topic>` is a few words:
+   - **A course or project folder** (the folder holding the course's or project's own files, such as the syllabus, lecture folders or the main paper; not merely where the session started): at its root, named after the course or project, for all of its outputs, learning logs and course state included, even when the sources sit in subfolders.
+   - **A lone source file:** in that file's folder, named after the paper or document.
+   - **No source file:** in the current working folder, named after the subject.
+
+   Reuse an existing folder for that topic rather than starting a second one. Figures and other supporting files go inside it.
+3. With no folder to write to (for example, files uploaded to a chat), give the file in the chat and do not claim it was saved anywhere. Ask one targeted question only when a saved file is expected and the place is unclear. Never put files in an unrelated folder.
 
 ## Write the TeX
 
@@ -43,12 +44,14 @@ A `.tex` that compiled once can still be unusable if it points to figures or sub
 3. Confirm that compilation succeeded and that math, figures, fonts and references render. Look at the rendered pages when possible, especially Greek symbols, subscripts, tables and Chinese text; a file that merely exists is not checked. Fix problems and recompile.
 4. If compilation cannot run or fails, do not claim the PDF exists. Deliver the `.tex` if feasible and say why the PDF was not produced, what remains unverified and which dependency is missing.
 
-## Upload and verify
+## Upload and verify (a cloud folder)
+
+When the destination is a cloud folder:
 
 1. If the file was created locally first, the local copy is intermediate, not the delivery.
 2. Before promising cloud delivery, confirm the host has a real way to hand a generated file to the provider, not only local file generation. Upload with an actual supported tool; never fabricate a file reference, ID or URL.
 3. Verify every resulting file by metadata or folder read-back: name, file ID, type and parent folder. For the default pair, confirm both `.tex` and `.pdf` are present and return both links, and state the folder. A source-only `.tex` is not a compiled PDF.
-4. If access or upload fails, or the destination cannot be resolved, say exactly what was and was not saved. A local fallback may be offered but is not a cloud upload. If only one of the pair uploads, delivery is incomplete: report which file succeeded and which failed, and do not delete or overwrite the uploaded one without authorization.
+4. If access or upload fails, or the destination cannot be resolved, say exactly what was and was not saved. If only one of the pair uploads, delivery is incomplete: report which file succeeded and which failed, and do not delete or overwrite the uploaded one without authorization.
 
 ## Permissions and privacy
 

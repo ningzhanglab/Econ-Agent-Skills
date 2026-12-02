@@ -6,7 +6,7 @@
 
 - **Default is on demand, not continuous.** A log is written only when the student asks ("记录今天的学习", "save a learning log"). A routine question is never consent to save notes. A skill cannot save in the background or after a chat ends.
 - **Format:** Markdown (`.md`), not the `.tex` and `.pdf` default for documents; a TeX or PDF copy only on request.
-- **Place:** `<verified course>/Agent Outputs/Learning Logs/`, one file per date (for example `2026-10-24.md`), from the [template](https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/econ-learn/templates/learning-log.md). Never in another course's folder or anywhere public. If the course cannot be identified, ask one question or give the summary in chat without claiming a save.
+- **Place:** `Learning Logs/` inside the course's output folder (for local files, the `<Topic>_Agent_Outputs/` at the course folder's root; see [Deliver a file](https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/econ-learn/tasks/deliver-file.md)), one file per date (for example `2026-10-24.md`), from the [template](https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/econ-learn/templates/learning-log.md). Never in another course's folder or anywhere public. If the course cannot be identified, ask one question or give the summary in chat without claiming a save.
 
 ## What to record
 

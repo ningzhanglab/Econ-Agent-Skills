@@ -8,9 +8,9 @@ build's rendered pages, or write the fresh PDF beside the source. To verify a
 download of a checked bundle, compare the files by SHA-256 without rebuilding.
 
 Usage (from the skill's folder):
-  python3 scripts/check_tex_bundle.py "/path/Agent Outputs/Notes.tex" --compile
-  python3 scripts/check_tex_bundle.py "/path/Agent Outputs/Notes.tex" --build-pdf
-  python3 scripts/check_tex_bundle.py "/path/Agent Outputs/Notes.tex" --verify-copy /path/download
+  python3 scripts/check_tex_bundle.py /path/Macro_Agent_Outputs/Notes.tex --compile
+  python3 scripts/check_tex_bundle.py /path/Macro_Agent_Outputs/Notes.tex --build-pdf
+  python3 scripts/check_tex_bundle.py /path/Macro_Agent_Outputs/Notes.tex --verify-copy /path/download
 
 Rebuilding needs latexmk and TeX packages. Page comparison uses Poppler's
 pdftoppm when PDF bytes differ; it checks appearance, not interactive links.

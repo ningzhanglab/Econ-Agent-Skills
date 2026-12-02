@@ -1,6 +1,6 @@
 # Course-Scoped Notation Registry — [Course Title]
 
-> **Private course file.** A reusable template in this skill. A filled copy is saved only when the user asks, as [Deliver a file](../tasks/deliver-file.md) describes: in the verified course's `Agent Outputs/`, never in a public repository.
+> **Private course file.** A reusable template in this skill. A filled copy is saved only when the user asks, as [Deliver a file](../tasks/deliver-file.md) describes: in the course's output folder, never in a public repository.
 
 > Store with the **private course files**. This is a *locator and disambiguation tool*, not an instruction to standardize all lectures onto one set of letters.
 

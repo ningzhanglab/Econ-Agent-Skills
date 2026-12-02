@@ -96,7 +96,8 @@ class LinkEditionTests(unittest.TestCase):
         index = le.render_index()
         router = le.render_router()
         # About 1,050 bytes of rows for nine routes plus one more for econ-analysis (2026-11-29).
-        self.assertLess(len(router.encode("utf-8")), 1800, "the router is pasted into Project instructions; keep it short")
+        # Raised from 1,800 for the web files sentence the user asked for (2026-12-02).
+        self.assertLess(len(router.encode("utf-8")), 1900, "the router is pasted into Project instructions; keep it short")
         # Later messages in a chat must pick their page again (observed: agents skipped the skill mid-chat).
         self.assertIn("For every message, later ones included", router)
         for name, *_ in le.ROUTES:
@@ -113,6 +114,9 @@ class LinkEditionTests(unittest.TestCase):
         index_url = le.link_url(Path(f"{le.INDEX_NAME}.md"))
         self.assertIn(f"Use the Econ Agent Skills: {index_url}. For every message, later ones included", readme)
         self.assertIn("Pick the page again for every message", le.render_index())
+        # At the user's request (2026-12-02): web chats save to the cloud source folder's `Agent Outputs`, uploads need no folder; stated in the prompts, not the skills.
+        self.assertIn("Files from a cloud drive: save outputs in `Agent Outputs` in their course or project folder. Uploaded files: no folder, give outputs in this chat.", readme)
+        self.assertIn("Files from a cloud drive: save outputs in `Agent Outputs` in their course or project folder. Uploaded files: no folder, give outputs in this chat.", le.render_router())
 
     def test_old_combined_pages_point_to_their_route(self):
         for old, name in le.MOVED.items():

@@ -93,7 +93,7 @@ All five skills promise the same five things:
 2. Paste this into the Project's instructions. The line is longer than the box, so use the copy button at its right:
 
    ```text
-   Use the Econ Agent Skills: https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/econ-skills.md. For every message, later ones included, open the page that index lists for it (unless already opened in this chat) and follow it. Start each such reply with the page's `Skill:` line. Write all math in LaTeX, even single symbols.
+   Use the Econ Agent Skills: https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/econ-skills.md. For every message, later ones included, open the page that index lists for it (unless already opened in this chat) and follow it. Start each such reply with the page's `Skill:` line. Write all math in LaTeX, even single symbols. Files from a cloud drive: save outputs in `Agent Outputs` in their course or project folder. Uploaded files: no folder, give outputs in this chat.
    ```
 
 3. Chat in that Project as usual. Upload your slides, homework or paper as files.
@@ -106,7 +106,7 @@ The link always points to the newest version, so there is nothing to update. Wit
 
 <!-- link-router -->
 ```text
-Econ Agent Skills. For every message, later ones included, open the page below that fits it (unless already opened in this chat) and follow it. Start each such reply with the page's `Skill:` line. If a page fails to open, say so. Write all math in LaTeX, even single symbols.
+Econ Agent Skills. For every message, later ones included, open the page below that fits it (unless already opened in this chat) and follow it. Start each such reply with the page's `Skill:` line. If a page fails to open, say so. Write all math in LaTeX, even single symbols. Files from a cloud drive: save outputs in `Agent Outputs` in their course or project folder. Uploaded files: no folder, give outputs in this chat.
 
 - A term, concept, or screenshot of equations: https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/route/term.md
 - Homework, a past exam, or exam prep: https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/route/homework.md
@@ -133,7 +133,7 @@ This needs a terminal once. On a Mac, open the **Terminal** app and paste:
 git clone https://github.com/ningzhanglab/Econ-Agent-Skills.git ~/Econ-Agent-Skills
 ```
 
-Start the assistant in your **course or project folder**, not in the copy. Your slides, homework and drafts stay there, and requested files go to that folder's `Agent Outputs/`. The repository's own [AGENTS.md](AGENTS.md) is written for maintaining the skills, so the assistant should not be started inside it for your work. Begin the chat with:
+Start the assistant in your **course or project folder**, not in the copy. Your slides, homework and drafts stay there, and requested files are saved in one folder named after the course, project or paper, such as `Macro_Agent_Outputs/` at the folder's root or `Kotz2021_Agent_Outputs/` beside a single paper. The repository's own [AGENTS.md](AGENTS.md) is written for maintaining the skills, so the assistant should not be started inside it for your work. Begin the chat with:
 
 ```text
 Use the Econ Agent Skills in ~/Econ-Agent-Skills/skills. For every message, later ones included, read the SKILL.md of the skill that fits it and the task page it points to (unless already read in this chat), and follow them. Say which skill and task page you used. Write all math in LaTeX, even single symbols.
@@ -178,7 +178,7 @@ Installing only one skill is fine: each works on its own. When a question belong
 ## Files, language and your preferences
 
 - **Answers come in chat.** A file is made only when you ask for one.
-- **Requested files go to your course or project folder's `Agent Outputs/`** (that exact name), never anywhere public. With no format named, notes and slides come as a LaTeX `.tex` file plus its PDF. Homework files follow the assignment's own format.
+- **Where requested files go.** With a local agent, in one folder named after the topic, then `_Agent_Outputs`: at the root of your course or project folder (`Macro_Agent_Outputs/`), or beside a single paper (`Kotz2021_Agent_Outputs/`). In a chat Project, files from a connected cloud drive are saved in `Agent Outputs` inside their course or project folder; for uploaded files no folder is needed, and the files come as downloads in the chat. A place you name always wins, and nothing goes anywhere public. With no format named, notes and slides come as a LaTeX `.tex` file plus its PDF. Homework files follow the assignment's own format.
 - **Replies come in the language you write in,** with the English technical term in parentheses beside each translated term the first time it appears, for example the Chinese term for Euler equation followed by "(Euler equation)".
 - **Math is written in LaTeX.**
 - **To change a habit, just say so in the chat,** for example "shorter answers" or "no appendix slides". What you say overrides a default, and when you state a lasting preference the assistant tells you which default it replaces.

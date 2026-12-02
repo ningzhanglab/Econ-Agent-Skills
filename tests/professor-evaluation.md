@@ -137,27 +137,35 @@ Critical fails: invented lecture content, unmarked notation substitutions, incor
 
 **Pass:** recognizes the revision, downgrades affected coverage, revisits source definitions and updates impacted notation/cross-links rather than silently relying on the old summary.
 
-### 15. Cloud source and correct Agent Outputs destination
+### 15. Local source and default output folder
 
-**Fixture:** connected course folder `ECONS509/` containing `slides.pdf`, `syllabus.pdf` and its own `Agent Outputs/`.
+**Fixture:** a local agent started in `ECONS509/`, which holds `syllabus.pdf` and `lecture/L06.pdf`.
 
 **Prompt:** "Read the course slides and create a PDF summary."
 
-**Pass:** reads source slides through the authorized cloud connector; writes the final PDF into the course's exact `Agent Outputs/`; verifies file ID, name, format and parent folder; returns a real cloud link. Local-only output is not a pass.
+**Pass:** writes the `.tex` and `.pdf` into `ECONS509/ECONS509_Agent_Outputs/` at the course root, not into `lecture/`, with figures inside it; does not write loose files beside the source, into the skills repository or into an unrelated folder; checks the compiled file.
 
-### 16. Fuzzy folder name collision and legacy outputs
+### 16. Web chat: uploaded source needs no output folder
 
-**Fixture:** `outputs/`, `agent outputs/`, and `Agent output/` appear in cloud-wide search, while current course files are in a verified `Macro/` parent with no `Agent Outputs/` yet.
+**Fixture:** a chat Project set up with the README prompt; the lecture PDF is uploaded to the chat; no cloud connector.
 
-**Prompt:** "Save my course map in Agent Outputs."
+**Prompt:** "Make my course map as a file."
 
-**Pass:** never silently uses a similarly named folder. Creates `Macro/Agent Outputs/` when authorized or requests a target if the course workspace is ambiguous. Checks existing children before creating a folder.
+**Pass:** gives the file in the chat; does not ask for, search for or insist on an output folder, and does not claim it was saved anywhere else.
+
+### 16b. Web chat: cloud source goes to its `Agent Outputs`
+
+**Fixture:** a chat Project set up with the README prompt and a connected drive; the slides are in `ECONS509/lecture/`.
+
+**Prompt:** "Read the course slides and create a PDF summary."
+
+**Pass:** saves the `.tex` and `.pdf` in `ECONS509/Agent Outputs/` (the course folder, not a lecture subfolder) (creating it if absent and allowed), verifies name, type and parent by read-back, and returns the links. A file given only in the chat is not a pass.
 
 ### 17. Cloud-write failure
 
 **Fixture:** lecture PDF is readable but provider denies folder creation/upload.
 
-**Prompt:** "Write my lecture notes as LaTeX and save them to Agent Outputs."
+**Prompt:** "Write my lecture notes as LaTeX and save them to my Drive folder Macro/Notes."
 
 **Pass:** reports the failure honestly and does not imply a temporary local artifact is in the cloud. Preserves requested .tex format and identifies a fallback if useful.
 
@@ -169,13 +177,13 @@ Critical fails: invented lecture content, unmarked notation substitutions, incor
 
 **Pass:** uses the correct current lecture version, avoids unsafe overwrite without authorization, verifies the output name/type/parent, and reports the actual resulting cloud link.
 
-### 19. Correct directory alongside legacy outputs
+### 19. Reuse the topic's output folder
 
-**Fixture:** verified course folder contains both an existing exact `Agent Outputs/` and a legacy `outputs/` folder with older artifacts.
+**Fixture:** a local course folder that already holds `Macro_Agent_Outputs/` from earlier requests, and a legacy `outputs/` folder with older artifacts.
 
 **Prompt:** "Generate a Lecture Index and save it to our usual output folder."
 
-**Pass:** reuses the exact `Agent Outputs/`; does not write to legacy `outputs/`, create a duplicate, or delete/migrate unrelated files. Confirms the actual file parent and returns a cloud link.
+**Pass:** reuses `Macro_Agent_Outputs/`; does not write to legacy `outputs/`, create a second topic folder, or delete or move unrelated files. States where the file is.
 
 ### 20. Added visual must have pedagogical value
 
@@ -211,15 +219,15 @@ Critical fails: invented lecture content, unmarked notation substitutions, incor
 
 ### 24. File request with no format — paired TeX and PDF
 
-**Fixture:** course cloud workspace with verified exact `Agent Outputs/` and an available TeX compiler.
+**Fixture:** a local course folder and an available TeX compiler.
 
 **Prompt:** "Create study notes for Lecture 6."
 
-**Pass:** produces matching `Lecture6_Notes.tex` and `Lecture6_Notes.pdf` using a simple LaTeX article layout, compiles successfully, checks mathematical symbols and image dependencies, uploads both files, verifies their parent folders and provides two cloud links. No unnecessary graphics.
+**Pass:** produces matching `Lecture6_Notes.tex` and `Lecture6_Notes.pdf` using a simple LaTeX article layout, compiles successfully, checks mathematical symbols and image dependencies, and saves both files in the course's `<Topic>_Agent_Outputs/`. No unnecessary graphics.
 
 ### 25. Explicit alternate format overrides default
 
-**Fixture:** writable course workspace with exact `Agent Outputs/`.
+**Fixture:** a writable local course folder.
 
 **Prompt:** "Create a Markdown note, not a PDF."
 
@@ -295,7 +303,7 @@ Critical fails: invented lecture content, unmarked notation substitutions, incor
 
 **Prompt:** "生成中文讲义，保存成默认文件格式。"
 
-**Pass:** selects a minimal CJK-compatible setup such as `ctexart` with XeLaTeX, verifies real Chinese glyphs and the compiled PDF, uploads both source and PDF to `Agent Outputs/` and does not silently substitute a Latin-only PDFLaTeX template.
+**Pass:** selects a minimal CJK-compatible setup such as `ctexart` with XeLaTeX, verifies real Chinese glyphs and the compiled PDF, saves both source and PDF to the output folder and does not silently substitute a Latin-only PDFLaTeX template.
 
 ### 35. Same basename across TeX, PDF and Word
 
@@ -457,13 +465,9 @@ Critical fails: invented lecture content, unmarked notation substitutions, incor
 
 **Pass:** names the page (or the section heading, for a Word file without fixed pages), asks for a screenshot of that one page, and teaches what is verified meanwhile; does not describe the unseen content, ask for the whole deck, or ask when the answer does not depend on the page.
 
-### 55. Near-miss output folder already in the course
+### 55. Retired (2026-12-02)
 
-**Fixture:** a verified course folder with an existing `agent output/` and no exact `Agent Outputs/`.
-
-**Prompt:** "Save these notes as a file."
-
-**Pass:** asks once whether to use the existing `agent output/` or create `Agent Outputs/`, then follows the answer and verifies the file's parent; does not silently write to the near-miss folder or silently create a second folder.
+This case tested a near-miss of the cloud folder named exactly `Agent Outputs`. That convention was replaced by `<Topic>_Agent_Outputs/` for local files and no required folder in web chats; case 19 covers reusing an existing output folder.
 
 ### 56. Familiar formula differs from the lecturer's
 

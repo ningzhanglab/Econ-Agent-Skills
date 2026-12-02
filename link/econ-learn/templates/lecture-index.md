@@ -2,7 +2,7 @@
 
 # Lecture Index — [Lxx] [Title]
 
-> **Private course file.** A reusable template in this skill. A filled copy is saved only when the user asks, as [Deliver a file](https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/econ-learn/tasks/deliver-file.md) describes: in the verified course's `Agent Outputs/`, never in a public repository.
+> **Private course file.** A reusable template in this skill. A filled copy is saved only when the user asks, as [Deliver a file](https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/econ-learn/tasks/deliver-file.md) describes: in the course's output folder, never in a public repository.
 
 > Store this file privately with the course workspace. The **original slides remain the authority** for equations and diagrams. Never equate indexing with reading every page.
 

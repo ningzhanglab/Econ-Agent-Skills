@@ -2,7 +2,7 @@
 
 # Lecture ↔ Homework Map — [Course]
 
-> **Private course file.** A reusable template in this skill. A filled copy is saved only when the user asks, as [Deliver a file](https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/econ-learn/tasks/deliver-file.md) describes: in the verified course's `Agent Outputs/`, never in a public repository. Fill it from the actual course homework and lecture files; never copy assignments or student solutions into a public place.
+> **Private course file.** A reusable template in this skill. A filled copy is saved only when the user asks, as [Deliver a file](https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/econ-learn/tasks/deliver-file.md) describes: in the course's output folder, never in a public repository. Fill it from the actual course homework and lecture files; never copy assignments or student solutions into a public place.
 
 ## Provenance and scope
 

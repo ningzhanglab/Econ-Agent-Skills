@@ -19,7 +19,7 @@ PREFERENCES = {
         "all math in LaTeX from the first answer, even a single symbol",
         "欧拉方程 (Euler equation)",
         "Create a file only when the user asks for one",
-        "`Agent Outputs/` (that exact name)",
+        "one `<Topic>_Agent_Outputs/` folder",
         "no minimum and no maximum number of figures",
         "its answer held back until the student asks",
         "Never withhold an answer the student requested",
@@ -31,8 +31,8 @@ PREFERENCES = {
     ],
     "econ-learn/tasks/deliver-file.md": [
         "a matching editable `.tex` and compiled `.pdf`",
-        "named exactly `Agent Outputs`",
-        "Near-miss folder",
+        "use or create one `<Topic>_Agent_Outputs/`",
+        "Reuse an existing folder for that topic",
     ],
     "econ-learn/tasks/learning-log.md": ["Default is on demand, not continuous"],
     "econ-present/SKILL.md": [
