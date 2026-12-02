@@ -405,7 +405,7 @@ class CourseContracts(unittest.TestCase):
         self.assertIn("Appendix", doc)
         self.assertIn("never list papers, years or journals from memory", doc)
         self.assertIn("`econ-present`", (SKILL / "SKILL.md").read_text(encoding="utf-8"))
-        template = (PRESENT / "templates/simple-slides.tex").read_text(encoding="utf-8")
+        template = (PRESENT / "templates/navy-slides.tex").read_text(encoding="utf-8")
         self.assertIn(r"\documentclass[aspectratio=169,11pt]{beamer}", template)
         self.assertEqual(bundle.choose_engine(template), "-pdf")
 
@@ -415,13 +415,14 @@ class CourseContracts(unittest.TestCase):
         "Beamer not available",
     )
     def test_slides_template_compiles_cleanly(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            dest = Path(tmp) / "simple-slides.tex"
-            shutil.copy2(PRESENT / "templates/simple-slides.tex", dest)
-            command = ["latexmk", "-pdf", "-interaction=nonstopmode", "-halt-on-error", dest.name]
-            result = subprocess.run(command, cwd=dest.parent, capture_output=True, text=True, timeout=120)
-            self.assertEqual(result.returncode, 0, result.stdout[-2000:])
-            self.assertTrue(bundle.is_pdf(dest.with_suffix(".pdf")))
+        for name in ("simple-slides.tex", "navy-slides.tex", "classic-slides.tex"):
+            with self.subTest(template=name), tempfile.TemporaryDirectory() as tmp:
+                dest = Path(tmp) / name
+                shutil.copy2(PRESENT / "templates" / name, dest)
+                command = ["latexmk", "-pdf", "-interaction=nonstopmode", "-halt-on-error", dest.name]
+                result = subprocess.run(command, cwd=dest.parent, capture_output=True, text=True, timeout=180)
+                self.assertEqual(result.returncode, 0, result.stdout[-2000:])
+                self.assertTrue(bundle.is_pdf(dest.with_suffix(".pdf")))
 
 
 if __name__ == "__main__":

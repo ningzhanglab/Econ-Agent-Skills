@@ -4,6 +4,8 @@ A short, chronological summary of meaningful changes to the Econ Agent Skills re
 
 ## Unreleased
 
+- **Changed (econ-present, at the user's request):** two new slide styles. The [navy template](skills/econ-present/templates/navy-slides.tex) (serif, navy accent, title rule) is now the default deck look; the simple template and the new [classic template](skills/econ-present/templates/classic-slides.tex) (default theme, blue titles, red alerts) are used on request, and the handover may mention them once. Templates set the look only. Both new templates compile with PDFLaTeX and XeLaTeX and pass the TeX bundle checker; the slides link route now includes the navy template. [Slide styles](logs/2026-12-02-econ-present-slide-styles.md).
+
 - **Documentation (at the user's request):** the README is rewritten for economics PhD students who do not code: what each skill does for them with example requests, the five guarantees in plain words, a table for choosing a setup (chat Project, local agent, install) with step-by-step instructions, and files and preferences. Task pages, scripts, release steps and evaluation moved to "For the maintainer". The README is English only. No skill text changed.
 
 - **Documentation (installation, at the user's request):** the README describes a third way to use the skills: clone the repository and chat with a local agent (Claude Code, Codex, Cursor) started in the course or project folder, with an opening prompt, a Claude Code symlink option and `git pull` for updates. [Clone and chat](logs/2026-12-01-readme-clone-and-chat.md).

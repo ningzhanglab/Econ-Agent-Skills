@@ -1,0 +1,360 @@
+% ==========================================================
+%  classic-slides.tex
+%  Beamer 16:9 template. It sets a visual style only: it sets no
+%  rule for what a slide contains, how long it is or how the talk
+%  is built.
+%
+%  Design
+%    Theme     beamer default theme, sans-serif (Latin Modern), 12pt
+%    Colors    myTitle   medium blue #2860A0: titles, block titles, links, code keywords
+%              myAlert   brick red #B03A2E: \alert{...}, shown bold
+%              structure dark grey: bullets and numbers
+%              myDeepBlue: section names in a table of contents
+%    Titles    regular weight, \large, no rule
+%    Blocks    bold colored title line, no box (boxed alternative below)
+%    Lists     round bullets, compact spacing, aligned with body text
+%    Footer    grey "n / N" at bottom right; appendix frames read "Backup n";
+%              no page number on the title page
+%    Code      grey background, blue bold keywords, grey italic comments
+%
+%  The frames below only show the style on common layouts, with
+%  placeholder text. Use, change or ignore them freely.
+%
+%  Technical notes
+%    - Compile with latexmk -pdf (or twice) so the total frame count is right.
+%    - Frames containing lstlisting need [fragile].
+%    - With enumitem, enumerate needs an explicit label (set below), and
+%      extra settings must use the starred \setlist*.
+%    - For CJK text compile with xelatex and uncomment the ctex line.
+% ==========================================================
+\documentclass[aspectratio=169, 12pt]{beamer}
+% Options: aspectratio=43 for 4:3; add `handout` for a PDF without overlays
+
+% ---------- Fonts and basics ----------
+\usepackage{lmodern}
+% \usepackage[UTF8]{ctex}
+\usepackage{amsmath, amssymb, mathtools, bm}   % math
+\usepackage{booktabs}                           % clean tables
+\usepackage{threeparttable}                     % notes under a table
+\usepackage{siunitx}                            % align numbers on the decimal point
+\sisetup{group-digits=false, table-align-text-after=false}
+\usepackage{parskip}
+\usepackage{xcolor}
+\usepackage{changepage}                         % adjustwidth
+\usepackage{listings}                           % code listings
+\usepackage{tikz}
+\usetikzlibrary{positioning, shapes.geometric, arrows.meta, shadows}
+\usepackage{appendixnumberbeamer}               % appendix frames do not count toward the total
+
+% ---------- Lists (enumitem) ----------
+\usepackage{enumitem}
+\setlist[itemize]{label=$\bullet$}              % round bullet (math glyph stays round under ctex)
+\setlist[enumerate]{label=\arabic*.}            % enumerate needs an explicit label, otherwise enumitem + beamer loops
+\setlist{topsep=3pt, itemsep=4pt, parsep=0pt}   % compact list spacing
+\setlist*[itemize]{leftmargin=*}                % bullets align with body text
+\setlist*[enumerate]{leftmargin=1.5em}          % do not use leftmargin=* here; it loops
+
+\usetheme{default}
+\usecolortheme{default}
+\setbeamertemplate{navigation symbols}{}
+\setlength{\parskip}{0.5em}
+
+% ---------- Colors ----------
+\definecolor{myTitle}{HTML}{2860A0}    % title color
+\definecolor{myDeepBlue}{RGB}{0, 64, 128}
+\definecolor{myAlert}{HTML}{B03A2E}    % \alert{} color
+
+\setbeamercolor{title}{fg=myTitle}
+\setbeamercolor{frametitle}{fg=myTitle}
+\setbeamercolor{section in toc}{fg=myDeepBlue}
+\setbeamercolor{section title}{fg=myDeepBlue}
+\setbeamercolor{structure}{fg=darkgray}
+\setbeamercolor{alerted text}{fg=myAlert}
+\setbeamerfont{alerted text}{series=\bfseries}
+
+% ---------- Blocks: bold colored title line, no box ----------
+\setbeamercolor{block title}{fg=myTitle, bg=}
+\setbeamercolor{block body}{fg=black, bg=}
+\setbeamercolor{block title example}{fg=myTitle, bg=}
+\setbeamercolor{block body example}{fg=black, bg=}
+\setbeamerfont{block title}{size=\normalsize, series=\bfseries}
+% Boxed alternative (blue title bar + light body); replace the five lines above with:
+% \setbeamercolor{block title}{fg=white, bg=myTitle}
+% \setbeamercolor{block body}{fg=black, bg=myTitle!8}
+% \setbeamercolor{block title example}{fg=white, bg=darkgray}
+% \setbeamercolor{block body example}{fg=black, bg=gray!12}
+% \setbeamerfont{block title}{size=\normalsize}
+
+% ---------- Frame title ----------
+\setbeamerfont{frametitle}{size=\large}
+
+% ---------- Margins ----------
+\setbeamersize{
+    text margin left=12mm,
+    text margin right=12mm,
+    sidebar width left=1mm,
+    sidebar width right=1mm
+}
+
+% ---------- Footline: grey page number at bottom right ----------
+\setbeamertemplate{footline}{%
+  \hbox{%
+  \begin{beamercolorbox}[wd=\paperwidth, ht=2.5ex, dp=1.125ex, right]{structure}%
+    \color{gray}
+    \insertframenumber{} / \inserttotalframenumber\hspace*{4ex}
+  \end{beamercolorbox}}%
+}
+% Appendix frames: footline reads "Backup n"
+\makeatletter
+\g@addto@macro\appendix{%
+  \setbeamertemplate{footline}{%
+    \hbox{\begin{beamercolorbox}[wd=\paperwidth, ht=2.5ex, dp=1.125ex, right]{structure}%
+      \color{gray}Backup \insertframenumber\hspace*{4ex}%
+    \end{beamercolorbox}}}}
+\makeatother
+
+% ---------- Code style (Stata by default; [language=...] for others) ----------
+\lstdefinelanguage{Stata}{
+  morekeywords={use,sysuse,clear,gen,generate,replace,drop,keep,summarize,sum,
+    tabulate,tab,regress,reg,ivregress,xtreg,reghdfe,merge,append,import,export,
+    delimited,excel,scatter,histogram,mean,ssc,install,esttab,eststo,outreg2,
+    if,in,by,bysort,foreach,forvalues,local,global,label,save,xtset,egen,collapse},
+  sensitive=false,
+  morecomment=[l]{//},
+  morecomment=[s]{/*}{*/},
+  morestring=[b]",
+}
+\lstset{
+  language=Stata,
+  basicstyle=\ttfamily\small,
+  keywordstyle=\color{myTitle}\bfseries,
+  commentstyle=\color{gray}\itshape,
+  stringstyle=\color{black!70},
+  backgroundcolor=\color{gray!8},
+  frame=none,
+  xleftmargin=1em, framexleftmargin=0.6em,
+  columns=fullflexible, keepspaces=true,
+  showstringspaces=false, breaklines=true,
+}
+
+% ---------- Links: URLs and citations in the title color ----------
+\hypersetup{colorlinks=true, linkcolor=, urlcolor=myTitle, citecolor=myTitle}
+
+% ---------- Bibliography: text labels [1] instead of the book icon ----------
+\setbeamertemplate{bibliography item}[text]
+
+% ---------- Numbered theorem-like environments ----------
+\setbeamertemplate{theorems}[numbered]
+
+% ---------- Math macros (delete what you do not need) ----------
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator*{\argmax}{arg\,max}
+\DeclareMathOperator*{\argmin}{arg\,min}
+\newcommand{\indep}{\perp\!\!\!\perp}
+
+% ---------- \figbox{label}: grey placeholder box where a figure will go ----------
+\newcommand{\figbox}[1]{%
+  \fcolorbox{gray}{gray!10}{\parbox[c][0.55\linewidth][c]%
+    {\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}%
+    {\centering\color{gray}\small\texttt{#1}}}}
+
+% ---------- \source{...}: small grey source line at the bottom of a frame ----------
+\newcommand{\source}[1]{\vfill{\footnotesize\color{gray}Source: #1}}
+
+% ---------- Optional: outline frame at the start of every section ----------
+% \AtBeginSection[]{
+%   \begin{frame}{Outline}
+%     \tableofcontents[currentsection, hideallsubsections]
+%   \end{frame}
+% }
+
+% ---------- Optional: logo ----------
+% \titlegraphic{\includegraphics[height=1cm]{figures/logo.png}}   % title page only
+% \logo{\includegraphics[height=0.6cm]{figures/logo.png}}         % every frame
+
+% ==========================================================
+%  Title page information
+% ==========================================================
+\title{Title}
+\subtitle{}
+\author{Author}
+\institute{\normalsize Institution}
+\date{\small Date}
+
+\begin{document}
+
+% ---------- Title page (no page number) ----------
+{
+\setbeamertemplate{footline}{}
+\begin{frame}
+    \titlepage
+\end{frame}
+}
+
+% ---------- Bullets, bold, alert, sub-bullets ----------
+\begin{frame}{Bullet Slide}
+    \begin{itemize}
+        \item Point with a \textbf{bold word}
+        \item Point with \alert{alert text}
+        \item Point
+        \begin{itemize}
+            \item Sub-point
+        \end{itemize}
+        \item Point
+    \end{itemize}
+\end{frame}
+
+% ---------- Numbered list ----------
+\begin{frame}{Numbered List Slide}
+    \begin{enumerate}
+        \item Item
+        \item Item
+        \item Item
+    \end{enumerate}
+\end{frame}
+% With \section{...} in the body, a list can be generated instead:
+% \begin{frame}{Outline}
+%     \tableofcontents[hideallsubsections]
+% \end{frame}
+
+% ---------- Paragraphs ----------
+\begin{frame}{Paragraph Slide}
+    Paragraph text paragraph text paragraph text paragraph text paragraph text paragraph text paragraph text paragraph text.
+
+    Paragraph text paragraph text paragraph text paragraph text paragraph text paragraph text paragraph text paragraph text.
+\end{frame}
+
+% ---------- Overlays: points appear one at a time ----------
+\begin{frame}{Overlay Slide}
+    \begin{itemize}
+        \item<1-> Point
+        \item<2-> Point
+        \item<3-> Point
+    \end{itemize}
+    \only<4->{\alert{Text.}}
+\end{frame}
+
+% ---------- Definition / theorem / example / block ----------
+\begin{frame}{Block Slide}
+    \begin{definition}
+        Text with a \emph{term}.
+    \end{definition}
+    \begin{theorem}
+        Text.
+    \end{theorem}
+    \begin{exampleblock}{Example}
+        Text.
+    \end{exampleblock}
+    \begin{block}{Block Title}
+        Text.
+    \end{block}
+\end{frame}
+
+% ---------- Equation ----------
+\begin{frame}{Equation Slide}
+    Text:
+    \begin{equation*}
+        y_{i} = \alpha + \beta \, x_{i} + \bm{X}_{i}'\bm{\gamma} + \varepsilon_{i}
+    \end{equation*}
+    where $x_{i}$ is text and \alert{$\beta$ is text}.
+\end{frame}
+
+% ---------- Bold lead-in statement + button to an appendix frame ----------
+\begin{frame}[label=mainone]{Statement Slide}
+    \textbf{Proposition 1.} Text:
+    \[
+        Y = F(X_1, X_2)
+    \]
+    \begin{itemize}
+        \item Point
+        \item Point
+    \end{itemize}
+    Paragraph text paragraph text paragraph text paragraph text paragraph text.
+
+    \vfill\hfill\hyperlink{appone}{\beamergotobutton{Appendix}}
+\end{frame}
+
+% ---------- Figure + text in two columns ----------
+\begin{frame}{Figure and Text Slide}
+    \begin{columns}[c]
+        \begin{column}{0.5\textwidth}
+            \figbox{figures/fig1.png} % replace with \includegraphics[width=\linewidth]{figures/fig1.png}
+        \end{column}
+        \begin{column}{0.48\textwidth}
+            \small
+            \begin{itemize}
+                \item Point
+                \item Point
+            \end{itemize}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% ---------- Figure + source line ----------
+\begin{frame}{Figure Slide}
+    \centering
+    \begin{minipage}{0.55\linewidth}
+        \figbox{figures/fig2.png} % replace with \includegraphics[width=\linewidth]{figures/fig2.png}
+    \end{minipage}
+    \source{Text.}
+\end{frame}
+
+% ---------- Table with decimal-aligned numbers and notes ----------
+\begin{frame}{Table Slide}
+    \centering
+    \begin{threeparttable}
+    \begin{tabular}{l S[table-format=-1.3] S[table-format=-1.3]}
+        \toprule
+                     & {(1)}     & {(2)}     \\
+        \midrule
+        Row          & 0.000     & 0.000     \\
+                     & {(0.000)} & {(0.000)} \\
+        Row          & {No}      & {Yes}     \\
+        Row          & {000}     & {000}     \\
+        \bottomrule
+    \end{tabular}
+    \begin{tablenotes}[flushleft]\footnotesize
+        \item Notes: text.
+    \end{tablenotes}
+    \end{threeparttable}
+\end{frame}
+
+% ---------- Code (Stata style) ----------
+\begin{frame}[fragile]{Stata Code Slide}
+\begin{lstlisting}
+sysuse auto, clear        // comment
+scatter mpg weight
+regress mpg weight, robust
+\end{lstlisting}
+\end{frame}
+
+% ---------- Code in another language ----------
+\begin{frame}[fragile]{Python Code Slide}
+\begin{lstlisting}[language=Python]
+import pandas as pd
+df = pd.read_csv("data.csv")   # comment
+print(df.describe())
+\end{lstlisting}
+\end{frame}
+
+% ---------- References (hand-written, no .bib file) ----------
+\begin{frame}[allowframebreaks]{References}
+    \footnotesize
+    \begin{thebibliography}{99}
+        \bibitem{ex1} Author, A. and Author, B. (Year). Title. \emph{Journal}, 1(1), 1--10.
+    \end{thebibliography}
+\end{frame}
+
+% ---------- Appendix (frames do not count toward the total) ----------
+\appendix
+\begin{frame}[label=appone]{Appendix}
+    \framesubtitle{Subtitle}
+    Text.
+
+    \vfill\hfill\hyperlink{mainone}{\beamerreturnbutton{Back}}
+\end{frame}
+
+\end{document}

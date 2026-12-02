@@ -42,6 +42,10 @@ PREFERENCES = {
         "no running header and a bottom-right frame counter showing the current frame and total",
         "center the figure and left-align the explanatory sentence below it by default",
         "so the PDF has one page per slide",
+        "use the [navy template](templates/navy-slides.tex)",
+        "[simple template](templates/simple-slides.tex)",
+        "[classic template](templates/classic-slides.tex)",
+        "these two styles are available, under the same at-most-once rule",
         "a content file (`_content.md`), speaker notes, a handout version",
         "[handout template](templates/simple-handout.tex)",
         "at most once in a conversation",
@@ -135,13 +139,14 @@ class Preferences(unittest.TestCase):
                     self.assertIn(phrase, text)
 
     def test_slides_template_keeps_the_requested_look(self):
-        template = (SKILLS / "econ-present/templates/simple-slides.tex").read_text(encoding="utf-8")
-        self.assertIn(r"\framesubtitle", template)
-        self.assertIn(r"\beamergotobutton", template)
-        self.assertIn(r"\beamerreturnbutton", template)
+        # The default (navy) template.
+        template = (SKILLS / "econ-present/templates/navy-slides.tex").read_text(encoding="utf-8")
+        self.assertIn(r"\insertframesubtitle", template)  # Appendix slides carry a subtitle
+        self.assertIn(r"\newcommand{\backup}", template)   # link to the Appendix
+        self.assertIn(r"\newcommand{\goback}", template)   # link back
         self.assertNotIn(r"\insertsection", template)  # footer shows the page number only
-        self.assertIn("right,rightskip=", template)
-        self.assertIn(r"\insertframenumber{} / \inserttotalframenumber", template)
+        self.assertIn(r"\hfill\notesize\color{gray}\insertframenumber\,/\,\inserttotalframenumber", template)
+        self.assertNotIn(r"\pause", template)
 
 
 if __name__ == "__main__":

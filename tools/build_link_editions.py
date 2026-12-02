@@ -55,7 +55,7 @@ ROUTES = (
                     "guides/sources-and-versions.md", "guides/large-files.md")),
     ("slides", "Slides for an audience",
      "econ-present", ("tasks/deliver-file.md", "tasks/revise-deck.md", "tasks/content-file.md",
-                      "templates/simple-slides.tex", "templates/simple-handout.tex")),
+                      "templates/navy-slides.tex", "templates/simple-handout.tex")),
     ("writing", "Editing or reviewing my own writing",
      "econ-write", ("guides/terminology-and-notation.md", "guides/econ-conventions.md", "guides/ai-tells.md",
                     "templates/simple-report.tex")),

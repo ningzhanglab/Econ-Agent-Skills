@@ -1,0 +1,410 @@
+% ============================================================
+% navy-slides.tex
+% Beamer 16:9 template. It sets a visual style only: it sets no rule
+% for what a slide contains, how long it is or how the talk is built.
+%
+% Design
+%   Accent    one navy color (\definecolor{accent}), change one line to recolor
+%   Greys     muted (subtitles, notes), divider (thin rules)
+%   Type      serif (Latin Modern); sizes \bodysize, \tablesize, \notesize
+%   Titles    bold accent title, optional grey subtitle, thin accent rule
+%   Styles    \subhead{...}  accent bold heading on its own line
+%             \hl{...}       accent text
+%             \fignote{...}  small grey note
+%             \thinrule      light grey divider
+%   Links     \backup{label} and \goback{label}: flat accent links, bottom right
+%
+% The frames below only show the style on common layouts, with
+% placeholder text. Use, change or ignore them freely.
+%
+% Technical notes
+%   - Frame labels: letters and digits only; a colon drops the frame.
+%   - A frame body that opens with a {...} group is read as the subtitle.
+%   - Chinese: change the class to ctexbeamer and compile with XeLaTeX.
+% Compile: latexmk -pdf navy-slides.tex
+% ============================================================
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage{lmodern,amsmath,amssymb,booktabs,tabularx,graphicx,tikz,appendixnumberbeamer}
+\usefonttheme{serif}
+
+% ---------- Color ----------
+\definecolor{accent}{RGB}{25,60,120}   % change this one line to recolor the deck
+\colorlet{muted}{black!60}             % subtitles, notes, title-page details
+\colorlet{divider}{black!20}           % thin grey rules
+\setbeamercolor{structure}{fg=accent}
+\setbeamercolor{frametitle}{fg=accent}
+\setbeamercolor{framesubtitle}{fg=muted}
+\setbeamercolor{title}{fg=accent}
+
+% ---------- Text sizes ----------
+\newcommand{\bodysize}{\small}         % body text
+\newcommand{\tablesize}{\footnotesize} % tables, small labels
+\newcommand{\notesize}{\scriptsize}    % notes, page counter
+
+\setbeamerfont{frametitle}{series=\bfseries,size=\large}
+\setbeamerfont{framesubtitle}{series=\mdseries,size=\small}
+\setbeamerfont{title}{series=\bfseries,size=\LARGE}
+
+% ---------- Frame title: title, optional subtitle, thin accent rule ----------
+\makeatletter
+\setbeamertemplate{frametitle}{%
+  \vspace{8pt}\insertframetitle\par
+  \ifx\insertframesubtitle\@empty\else
+    \vspace{1pt}{\usebeamerfont{framesubtitle}\usebeamercolor[fg]{framesubtitle}\insertframesubtitle\par}%
+  \fi
+  \vspace{-5pt}{\color{accent}\rule{\linewidth}{0.6pt}}}
+
+% ---------- Title page: left-aligned, accent rule like the frame titles ----------
+\setbeamertemplate{title page}{%
+  \vfill\raggedright
+  {\usebeamerfont{title}\usebeamercolor[fg]{title}\inserttitle\par}%
+  \ifx\insertsubtitle\@empty\else
+    \vspace{4pt}{\large\color{muted}\insertsubtitle\par}%
+  \fi
+  \vspace{6pt}{\color{accent}\rule{\linewidth}{0.8pt}}\par
+  \vspace{12pt}{\normalsize\insertauthor\par}%
+  \vspace{2pt}{\bodysize\color{muted}\insertinstitute\par}%
+  \vspace{2pt}{\bodysize\color{muted}\insertdate\par}%
+  \vfill}
+\makeatother
+
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}{\hfill\notesize\color{gray}\insertframenumber\,/\,\inserttotalframenumber\hspace{10pt}\vspace{5pt}}
+\setbeamertemplate{itemize items}[circle]
+
+% ---------- Helpers ----------
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}      % left-aligned stretchy column
+\newcolumntype{C}{>{\centering\arraybackslash}X}        % centered stretchy column
+\newcommand{\subhead}[1]{\par\smallskip{\usebeamercolor[fg]{structure}\bfseries #1}\par}  % accent bold heading on its own line
+\newcommand{\hl}[1]{\textcolor{accent}{#1}}             % accent text
+\newcommand{\fignote}[1]{{\notesize\color{muted}#1\par}} % small grey note
+\newcommand{\thinrule}{{\color{divider}\rule{\linewidth}{0.4pt}}\par}  % light grey divider
+\newcommand{\figplaceholder}[2]{\begin{tikzpicture}\draw[accent!50,thick] (0,0) rectangle (#1,#2); \node[accent!70] at (#1/2,#2/2) {Figure};\end{tikzpicture}}
+\newcommand{\sym}[1]{\ensuremath{^{#1}}}                % significance stars: 0.123\sym{***}
+
+% ---------- Flat navigation links, bottom right of the frame ----------
+\newcommand{\backup}[1]{\par\vfill\hfill\hyperlink{#1}{\tablesize\color{accent}Details\,$\rightarrow$}}
+\newcommand{\goback}[1]{\par\vfill\hfill\hyperlink{#1}{\tablesize\color{accent}$\leftarrow$\,Back}}
+
+% ---------- Title page info ----------
+\title{Title}
+\subtitle{Subtitle}
+\author{Author}
+\institute{Institution}
+\date{Date}
+
+\begin{document}
+
+% ===== Title =====
+\begin{frame}[plain]\titlepage\end{frame}
+
+% ===== Text with heading and bullets =====
+\begin{frame}{Text Slide}
+\bodysize
+Text with \hl{accent text}.
+
+\smallskip
+Text.
+
+\begin{center}
+\normalsize\textbf{Centered text.}
+\end{center}
+
+\subhead{Sub-heading}
+\begin{itemize}
+\item Point.
+\item Point.
+\end{itemize}
+\thinrule\smallskip
+\textbf{Label:} text.
+\end{frame}
+
+% ===== Paragraphs =====
+\begin{frame}{Paragraph Slide}
+\bodysize\setlength{\parskip}{10pt}
+Paragraph text paragraph text paragraph text paragraph text paragraph text paragraph text paragraph text paragraph text paragraph text.
+
+Paragraph text paragraph text paragraph text paragraph text paragraph text paragraph text paragraph text paragraph text paragraph text.
+
+Paragraph text paragraph text paragraph text paragraph text paragraph text paragraph text paragraph text paragraph text paragraph text.
+\end{frame}
+
+% ===== Two text columns =====
+\begin{frame}{Two-Column Slide}
+\bodysize
+\begin{columns}[T,onlytextwidth]
+\column{0.48\textwidth}
+\subhead{Heading}
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item Point.
+\item Point.
+\item Point.
+\end{itemize}
+\column{0.48\textwidth}
+\subhead{Heading}
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item Point.
+\item Point.
+\item Point.
+\end{itemize}
+\end{columns}
+\medskip
+\thinrule\smallskip
+\textbf{Label:} text.
+\end{frame}
+
+% ===== Grouped list =====
+\begin{frame}{Grouped List Slide}
+\bodysize
+\textbf{Group A}\\
+Item; item; item.\\
+{\color{muted}Text.}
+
+\medskip\textbf{Group B}\\
+Item; item.\\
+{\color{muted}Text.}
+
+\medskip\textbf{Group C}\\
+Item.\\
+{\color{muted}Text.}
+\end{frame}
+
+% ===== Timeline + two columns (bullets | figure) =====
+\begin{frame}{Timeline Slide}
+\centering
+\begin{tikzpicture}[every node/.style={font=\tablesize,align=center}]
+\fill[accent!12] (5.5,-0.12) rectangle (10.2,0.12);
+\draw[->,thick,accent] (0,0)--(12.6,0);
+\foreach \x in {0.8,5.5,10.2} \fill[accent] (\x,0) circle (2.5pt);
+\node[above] at (0.8,0.15) {\textbf{Date}\\Label};
+\node[above] at (5.5,0.15) {\textbf{Date}\\Label};
+\node[above] at (10.2,0.15) {\textbf{Date}\\Label};
+\node[below] at (7.85,-0.15) {\color{accent}Period label};
+\end{tikzpicture}
+\begin{columns}[T]
+\column{0.55\textwidth}
+\tablesize
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item \textbf{Label:} text.
+\item \textbf{Label:} text.
+\item \textbf{Label:} text.
+\end{itemize}
+\column{0.41\textwidth}
+\centering\figplaceholder{4.2}{2.4}\par
+\fignote{Source: citation.}
+\end{columns}
+\smallskip
+\thinrule
+{\bodysize\textbf{Text.}\par}
+\end{frame}
+
+% ===== Equation + definitions =====
+\begin{frame}{Equation Slide}
+\bodysize
+Text.
+\[
+y_{i}=\alpha+\beta x_{i}+\varepsilon_{i}
+\]
+\begin{itemize}
+\item $y_{i}$: definition.
+\item $x_{i}$: definition.
+\item $\beta$: definition.
+\end{itemize}
+\thinrule\smallskip
+\textbf{Label:} text.
+\end{frame}
+
+% ===== Full-width table =====
+\begin{frame}{Table Slide}
+\tablesize
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.24\linewidth}Y>{\raggedright\arraybackslash}p{0.16\linewidth}@{}}
+\toprule
+Column A & Column B & Column C\\
+\midrule
+Row & Text & Text\\
+Row & Text & Text\\
+Row & Text & Text\\
+\bottomrule
+\end{tabularx}
+
+\medskip
+\bodysize
+\subhead{Sub-heading}
+\begin{itemize}
+\item Point.
+\item Point.
+\end{itemize}
+\end{frame}
+
+% ===== Descriptive-statistics table (grouped columns) =====
+\begin{frame}{Descriptive Table Slide}
+\tablesize
+\renewcommand{\arraystretch}{1.1}
+\begin{tabularx}{\linewidth}{@{}Ycccc@{}}
+\toprule
+ & \multicolumn{2}{c}{Group A} & Group B & Difference\\
+\cmidrule(lr){2-3}
+Variable & Mean & SD & Mean & (p-value)\\
+\midrule
+Variable 1 & 0.00 & 0.00 & 0.00 & 0.00 (0.00)\\
+Variable 2 & 0.00 & 0.00 & 0.00 & 0.00 (0.00)\\
+Variable 3 & 0.00 & 0.00 & 0.00 & 0.00 (0.00)\\
+\midrule
+Observations & \multicolumn{2}{c}{000} & 000 & \\
+\bottomrule
+\end{tabularx}
+
+\medskip
+\fignote{Notes: text.}
+\end{frame}
+
+% ===== Regression table =====
+\begin{frame}{Regression Table Slide}
+\tablesize
+\renewcommand{\arraystretch}{1.05}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.30\linewidth}CCCC@{}}
+\toprule
+ & \multicolumn{4}{c}{Dependent variable}\\
+\cmidrule(lr){2-5}
+ & (1) & (2) & (3) & (4)\\
+\midrule
+Regressor & 0.00\sym{***} & 0.00\sym{***} & 0.00\sym{**} & 0.00\sym{**}\\
+ & (0.00) & (0.00) & (0.00) & (0.00)\\[3pt]
+\midrule
+Row label & No & Yes & Yes & Yes\\
+Row label & No & No & Yes & Yes\\
+\midrule
+Observations & 000 & 000 & 000 & 000\\
+\bottomrule
+\end{tabularx}
+
+\medskip
+\fignote{Notes: standard errors in parentheses. \sym{*} $p<0.10$, \sym{**} $p<0.05$, \sym{***} $p<0.01$.}
+\smallskip
+\thinrule\smallskip
+\bodysize\textbf{Label:} text.
+\end{frame}
+
+% ===== Two small tables side by side =====
+\begin{frame}{Side-by-Side Tables Slide}
+\tablesize
+\renewcommand{\arraystretch}{1.08}
+\begin{columns}[T,onlytextwidth]
+\column{0.47\textwidth}
+\subhead{Heading}\smallskip
+\begin{tabularx}{\linewidth}{@{}Ycc@{}}
+\toprule
+Row & Value & (SE)\\
+\midrule
+Row & 0.00 & (0.00)\\
+\textbf{Highlighted row} & \textbf{0.00} & \textbf{(0.00)}\\
+\bottomrule
+\end{tabularx}
+\column{0.47\textwidth}
+\subhead{Heading}\smallskip
+\begin{tabularx}{\linewidth}{@{}Ycc@{}}
+\toprule
+Row & Value & (SE)\\
+\midrule
+Row & 0.00 & (0.00)\\
+Row & 0.00 & (0.00)\\
+Row & 0.00 & (0.00)\\
+\bottomrule
+\end{tabularx}
+\end{columns}
+
+\bigskip
+\thinrule\smallskip
+\bodysize\textbf{Label:} text.
+\end{frame}
+
+% ===== Full-width figure =====
+\begin{frame}{Figure Slide}
+\begin{center}
+\figplaceholder{8.0}{4.0}   % replace with \includegraphics[width=0.8\linewidth]{figures/file.png}
+\end{center}
+{\raggedright\bodysize Text.\par}
+\fignote{Notes: text.}
+\end{frame}
+
+% ===== Figure with side column, linked to an appendix slide =====
+\begin{frame}[label=figside]{Figure and Text Slide}
+\begin{columns}[T,onlytextwidth]
+\column{0.64\textwidth}
+\centering\figplaceholder{6.4}{3.8}\par   % replace with \includegraphics[width=0.95\linewidth]{figures/file.png}
+\column{0.33\textwidth}
+\tablesize
+\subhead{Heading}
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item Point.
+\item Point.
+\end{itemize}
+\subhead{Heading}
+Text.
+\end{columns}
+\smallskip
+\fignote{Notes: text.}
+\backup{appone}
+\end{frame}
+
+% ===== Three-column table with line breaks in cells =====
+\begin{frame}{Structured Table Slide}
+\tablesize
+\renewcommand{\arraystretch}{1.05}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.20\linewidth}>{\raggedright\arraybackslash}p{0.29\linewidth}Y@{}}
+\toprule
+Item & Description & Details\\
+\midrule
+\textbf{Item 1} & Text. & \textbf{Label:} text.\newline \textbf{Label:} text.\\
+\midrule
+\textbf{Item 2} & Text. & \textbf{Label:} text.\newline \textbf{Label:} text.\\
+\midrule
+\textbf{Item 3} & Text. & \textbf{Label:} text.\\
+\bottomrule
+\end{tabularx}
+\end{frame}
+
+% ===== Numbered list =====
+\begin{frame}{Numbered List Slide}
+\bodysize
+\begin{enumerate}
+\item First item.
+\item Second item.
+\item Third item.
+\end{enumerate}
+\thinrule
+\subhead{Sub-heading}
+\begin{itemize}
+\item Point.
+\end{itemize}
+\end{frame}
+
+% ===== References (auto-shrinks) =====
+\begin{frame}[t,shrink=15]{References}
+\notesize
+Author, A. (Year). Title. \emph{Journal} 1(1), 1--10.\par
+Author, B. (Year). Title. \emph{Journal} 2(2), 11--20.\par
+\end{frame}
+
+% ===== Closing =====
+\begin{frame}[c]
+\centering
+{\Huge\color{accent}\textbf{Thank You}}\par
+\bigskip
+{\bodysize\color{muted}Contact line}
+\end{frame}
+
+% ===== Appendix: page numbers restart from 1 =====
+\appendix
+
+\begin{frame}[label=appone]{Appendix}
+\framesubtitle{Subtitle}
+\bodysize
+\begin{itemize}
+\item Point.
+\item Point.
+\end{itemize}
+\goback{figside}
+\end{frame}
+
+\end{document}
