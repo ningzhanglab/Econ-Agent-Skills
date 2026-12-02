@@ -90,7 +90,7 @@ All five skills promise the same five things:
 ### 1. A chat Project (easiest)
 
 1. Create a Project in your chat app (in Claude.ai: **Projects → New project**). The app must be able to open web links.
-2. Paste this into the Project's instructions:
+2. Paste this into the Project's instructions. The line is longer than the box, so use the copy button at its right:
 
    ```text
    Use the Econ Agent Skills: https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/econ-skills.md. For every message, later ones included, open the page that index lists for it (unless already opened in this chat) and follow it. Start each such reply with the page's `Skill:` line. Write all math in LaTeX, even single symbols.
