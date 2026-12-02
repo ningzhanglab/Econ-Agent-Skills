@@ -40,8 +40,7 @@ ROUTES = (
     ("term", "A term, concept, or screenshot of equations",
      "econ-learn", ("tasks/term-or-screenshot.md",)),
     ("homework", "Homework, a past exam, or exam prep",
-     "econ-learn", ("tasks/homework-exam.md", "tasks/deliver-file.md", "guides/macroeconomics.md",
-                    "guides/microeconomics.md", "guides/econometrics.md", "guides/time-series.md")),
+     "econ-learn", ("tasks/homework-exam.md", "tasks/deliver-file.md")),
     ("explain", "Why something holds, a mechanism, a derivation or proof",
      "econ-learn", ("tasks/explain.md", "tasks/derive.md")),
     ("paper", "A research paper or part of one",
@@ -66,6 +65,14 @@ ROUTES = (
      "econ-analysis", ("tasks/model-and-proofs.md", "tasks/measurement-and-data.md",
                        "tasks/estimation-and-simulation.md")),
 )
+# Pages served only by their own link, not bundled into a route: a request needs one of them,
+# so bundling all four made route/homework.md 47.5 KB and put Time Series last, where a
+# truncating reader would drop it (user request, 2026-12-02).
+LINKED_ONLY = {
+    "econ-learn": ("guides/macroeconomics.md", "guides/microeconomics.md",
+                   "guides/econometrics.md", "guides/time-series.md"),
+}
+
 # Combined pages from before the routes existed; they now point to their route.
 MOVED = {"econ-learn/term-or-screenshot.md": "term", "econ-learn/homework-exam.md": "homework"}
 

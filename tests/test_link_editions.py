@@ -88,9 +88,20 @@ class LinkEditionTests(unittest.TestCase):
         for name in le.bz.skill_names():
             skill = ROOT / "skills" / name
             routed = {rel for _, _, s, files in le.ROUTES if s == name for rel in files}
+            linked = set(le.LINKED_ONLY.get(name, ()))
             for folder in ("tasks", "guides"):
                 for path in sorted((skill / folder).glob("*.md")):
-                    self.assertIn(path.relative_to(skill).as_posix(), routed, f"{name}: add it to a route")
+                    rel = path.relative_to(skill).as_posix()
+                    self.assertIn(rel, routed | linked, f"{name}: add it to a route or LINKED_ONLY")
+            for rel in linked:
+                self.assertNotIn(rel, routed, f"{name}: {rel} is both bundled and linked-only")
+                self.assertTrue((ROOT / "link" / name / rel).is_file(), f"{name}: {rel} has no link page")
+
+    def test_homework_route_links_each_field_guide(self):
+        homework = (ROOT / "link/route/homework.md").read_text(encoding="utf-8")
+        for rel in le.LINKED_ONLY["econ-learn"]:
+            self.assertNotIn(f"## Included: {rel}", homework)
+            self.assertIn(f"{le.RAW_BASE}/link/econ-learn/{rel}", homework)
 
     def test_index_and_readme_router_list_every_route(self):
         index = le.render_index()
