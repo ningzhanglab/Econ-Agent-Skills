@@ -1,6 +1,6 @@
 # Econ Agent Skills
 
-Instructions that make an AI assistant work like a careful colleague in an economics PhD program. It explains your lectures in the lecturer's own notation and helps with homework step by step. It turns a paper into seminar slides and edits your writing without touching your math. It finds literature without inventing references and checks your proofs and code by actually rerunning them.
+Instructions that make an AI assistant work like a careful colleague in an economics PhD program. It explains your lectures in the lecturer's own notation and helps with homework step by step. It turns a paper into seminar slides and edits your writing without touching your math. It finds literature without inventing references, rederives your proofs and reruns your code.
 
 You do not need to code. The easiest setup is one paste into a chat Project, and it takes about a minute.
 
@@ -18,7 +18,7 @@ There are five skills. You do not pick one: ask your question normally, and the 
 It acts like a professor who knows your course, not a slide summarizer.
 
 - Explains a slide, a derivation or a paper in the **lecturer's own notation**: the answer first, then the steps, then what it means economically in plain words.
-- Solves homework and past exams with **the course's own method**, showing every necessary step, then names the trick you can reuse. It looks for the course's own slides and earlier answers first.
+- Solves homework and past exams with **the course's own method**, showing every necessary step, then names the trick you can reuse. It looks for the course's own lecture notes, handouts and worked examples first.
 - Draws a diagram when a picture helps, and checks intuition with sign checks, limiting cases and small examples.
 - Also works with no course at all: a bare term, a screenshot of equations or a paper you are reading.
 - On request: lecture notes as a LaTeX file and PDF, a map of a whole course, or a short study log.
@@ -61,7 +61,7 @@ It acts like a careful coauthor.
 - Keeps what the math or code shows apart from the assumptions an economic reading needs.
 - **Never changes your model to make a result work**, runs your code on a copy and asks before anything risky. Restricted data and unpublished results stay on your computer.
 
-This skill needs a setup that can run code: the [local agent](#2-clone-the-repository-and-chat-with-a-local-agent) setup is best.
+Checking proofs works in any setup. Rerunning code needs one that can run it: the [local agent](#2-clone-the-repository-and-chat-with-a-local-agent) setup is best.
 
 Try: *"Check the proofs in the appendix of `proposal.tex`."* · *"Rerun `run_experiments.py` and check every number in Table 1 against the output."*
 
@@ -85,7 +85,7 @@ All five skills promise the same five things:
 | --- | --- |
 | chat in a browser or on your phone and want no setup | [1. A chat Project](#1-a-chat-project-easiest) |
 | keep your course or project folders on your laptop and use Claude Code, Codex or Cursor | [2. A local agent](#2-clone-the-repository-and-chat-with-a-local-agent) |
-| want the skills to turn on by themselves in Claude.ai without a pasted prompt | [3. Install a skill](#3-install-a-skill) |
+| want the skills to turn on by themselves in Claude.ai without a pasted prompt | [3. Install a skill](#3-install-a-skill) (available after the first release) |
 
 ### 1. A chat Project (easiest)
 
@@ -141,7 +141,7 @@ Use the Econ Agent Skills in ~/Econ-Agent-Skills/skills. For every message, late
 
 Then ask as usual, for example *"Explain slide 12 of `Lecture 3.pdf` in the lecturer's notation."*
 
-- **Claude Code:** start it with `claude --add-dir ~/Econ-Agent-Skills` so it can read the copy. Or, to have the skills turn on by themselves, link them into your skills folder once; then no opening prompt is needed:
+- **Claude Code:** start it with `claude --add-dir ~/Econ-Agent-Skills` so it can read the copy. Or, to have the skills turn on by themselves, link them into your skills folder once; then no opening prompt is needed. If you installed a skill from a zip before, delete that folder first:
 
   ```bash
   mkdir -p ~/.claude/skills && ln -s ~/Econ-Agent-Skills/skills/econ-* ~/.claude/skills/
@@ -179,13 +179,13 @@ Installing only one skill is fine: each works on its own. When a question belong
 
 - **Answers come in chat.** A file is made only when you ask for one.
 - **Requested files go to your course or project folder's `Agent Outputs/`** (that exact name), never anywhere public. With no format named, notes and slides come as a LaTeX `.tex` file plus its PDF. Homework files follow the assignment's own format.
-- **Replies come in the language you write in,** with the English technical term in parentheses beside each translated term, for example the Chinese term for Euler equation followed by "(Euler equation)".
+- **Replies come in the language you write in,** with the English technical term in parentheses beside each translated term the first time it appears, for example the Chinese term for Euler equation followed by "(Euler equation)".
 - **Math is written in LaTeX.**
 - **To change a habit, just say so in the chat,** for example "shorter answers" or "no appendix slides". What you say overrides a default, and when you state a lasting preference the assistant tells you which default it replaces.
 
 ## Evidence so far
 
-- **Teaching:** in a blind comparison on three test cases, this version scored 41, the previous version 40 and no skill 37 out of 42 ([log](logs/2026-11-16-v2-rebuild-four-skills.md)). On a real assignment, only the skill looked for the course's own material ([log](logs/2026-11-17-econ-learn-homework-source-and-submission.md)).
+- **Teaching:** in a blind comparison on three test cases, the current design (v2) scored 41, the version before it 40 and no skill 37 out of 42 ([log](logs/2026-11-16-v2-rebuild-four-skills.md)). On a real assignment, only the skill looked for the course's own material ([log](logs/2026-11-17-econ-learn-homework-source-and-submission.md)).
 - **Slides:** on a published paper, decks built with the skill scored 14 and 15 out of 16, against 8 for no skill ([log](logs/2026-11-16-econ-present-real-paper-comparison.md)).
 - **Own research:** on one of the maintainer's own proposals, the `econ-analysis` procedure reproduced every printed simulation number and found five places where statements and proofs did not match ([log](logs/2026-11-29-own-research-pilot-runs.md)). The skill itself has not yet been compared with no skill.
 - **Setups:** the chat Project setup has worked in the maintainer's Project. The local agent and installed-skill setups have not yet been tested end to end.
