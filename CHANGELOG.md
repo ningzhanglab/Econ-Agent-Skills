@@ -4,6 +4,8 @@ A short, chronological summary of meaningful changes to the Econ Agent Skills re
 
 ## Unreleased
 
+- **Documentation (at the user's request):** the README is rewritten for economics PhD students who do not code: what each skill does for them with example requests, the five guarantees in plain words, a table for choosing a setup (chat Project, local agent, install) with step-by-step instructions, and files and preferences. Task pages, scripts, release steps and evaluation moved to "For the maintainer". The README is English only. No skill text changed.
+
 - **Documentation (installation, at the user's request):** the README describes a third way to use the skills: clone the repository and chat with a local agent (Claude Code, Codex, Cursor) started in the course or project folder, with an opening prompt, a Claude Code symlink option and `git pull` for updates. [Clone and chat](logs/2026-12-01-readme-clone-and-chat.md).
 
 - **Added:** an MIT `LICENSE` and a License section in the README naming the adapted projects and their licenses.
