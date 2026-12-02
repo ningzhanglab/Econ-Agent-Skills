@@ -65,8 +65,8 @@ ROUTES = (
      "econ-analysis", ("tasks/model-and-proofs.md", "tasks/measurement-and-data.md",
                        "tasks/estimation-and-simulation.md")),
 )
-# Pages served only by their own link, not bundled into a route: a request needs one of them,
-# so bundling all of them (four at the time) made route/homework.md 47.5 KB and put Time Series last, where a
+# Pages served only by their own link, not bundled into a route. A request needs one field
+# guide; bundling the first four made route/homework.md 47.5 KB with Time Series last, where a
 # truncating reader would drop it (user request, 2026-12-02).
 LINKED_ONLY = {
     "econ-learn": ("guides/macroeconomics.md", "guides/microeconomics.md",
