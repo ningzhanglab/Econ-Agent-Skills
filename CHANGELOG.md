@@ -4,6 +4,8 @@ A short, chronological summary of meaningful changes to the Econ Agent Skills re
 
 ## Unreleased
 
+- **Documentation (installation, at the user's request):** the README describes a third way to use the skills: clone the repository and chat with a local agent (Claude Code, Codex, Cursor) started in the course or project folder, with an opening prompt, a Claude Code symlink option and `git pull` for updates. [Clone and chat](logs/2026-12-01-readme-clone-and-chat.md).
+
 - **Added:** an MIT `LICENSE` and a License section in the README naming the adapted projects and their licenses.
 
 - **Added (econ-analysis, a fifth skill, at the user's request):** checks and runs the user's own models, proofs, data and code. Every number comes from a run, a shown derivation or the user's named output file; what the algebra or code shows is kept apart from the assumptions a reading needs; the user's code runs on a copy; restricted data stay local. Three task pages: models and proofs, measurement and data, estimation and simulation. `econ-learn`, `econ-research` and `econ-write` point to it, and a new `route/analysis.md` page serves it by link. **Re-paste the README router block** if you use it; the one-link setup needs no change. A same-day review added reading a script before running it, labels values chosen for a check, and removed rules stated twice. [New skill](logs/2026-11-29-econ-analysis-skill.md).

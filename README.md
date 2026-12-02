@@ -72,6 +72,31 @@ These links work only once a release has been published on the [Releases page](h
 
 Installing only one skill is fine: each is complete on its own. When a request belongs to a skill you have not installed, it says so in one line and helps only as far as its own rules allow; `econ-learn` alone never lists papers from memory.
 
+## Or clone the repository and chat with a local agent
+
+If you use an agent that works with files on your computer, such as Claude Code, Codex or Cursor, you can clone the repository once and let the agent read all five skills from disk. Nothing is fetched over the web during the chat, and one `git pull` updates every skill.
+
+```bash
+git clone https://github.com/ningzhanglab/Econ-Agent-Skills.git ~/Econ-Agent-Skills
+```
+
+Start the agent in your **course or project folder**, not in the clone. Your slides, homework and drafts stay there, requested files go to that folder's `Agent Outputs/`, and the agent does not mistake this repository's maintainer instructions ([AGENTS.md](AGENTS.md)) for instructions about your work. Begin the chat with:
+
+```text
+Use the Econ Agent Skills in ~/Econ-Agent-Skills/skills. For every message, later ones included, read the SKILL.md of the skill that fits it and the task page it points to (unless already read in this chat), and follow them. Say which skill and task page you used. Write all math in LaTeX, even single symbols.
+```
+
+Then ask as usual, for example "Explain slide 12 of `Lecture 3.pdf` in the lecturer's notation."
+
+- **Claude Code:** give it access to the clone with `claude --add-dir ~/Econ-Agent-Skills`. To have the skills turn on by themselves, as installed skills do, link them into your skills folder once instead; they then follow the clone, so `git pull` updates them too:
+
+  ```bash
+  mkdir -p ~/.claude/skills && ln -s ~/Econ-Agent-Skills/skills/econ-* ~/.claude/skills/
+  ```
+
+- **Other agents:** add the clone to the agent's workspace or allowed folders, or give the full path to a skill's `SKILL.md` in your first message.
+- **Update:** run `git -C ~/Econ-Agent-Skills pull`. Keep your own material out of the clone, so updating never touches it.
+
 ## What all five guarantee
 
 1. **The source's own form stays.** Symbols, terms, numbers, signs, timing and citations are kept exactly; a suspected error is flagged, not silently fixed.
