@@ -129,11 +129,6 @@ class LinkEditionTests(unittest.TestCase):
         self.assertIn("Files from a cloud drive: save outputs in `Agent Outputs` in their course or project folder. Uploaded files: no folder, give outputs in this chat.", readme)
         self.assertIn("Files from a cloud drive: save outputs in `Agent Outputs` in their course or project folder. Uploaded files: no folder, give outputs in this chat.", le.render_router())
 
-    def test_old_combined_pages_point_to_their_route(self):
-        for old, name in le.MOVED.items():
-            text = (ROOT / "link" / old).read_text(encoding="utf-8")
-            self.assertIn(le.route_url(name), text)
-
     def test_edition_code_is_shown_and_follows_every_file(self):
         for name in le.bz.skill_names():
             code = le.edition_code(ROOT / "skills" / name)

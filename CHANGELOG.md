@@ -4,6 +4,8 @@ A short, chronological summary of meaningful changes to the Econ Agent Skills re
 
 ## Unreleased
 
+- **Removed (link editions, at the user's request):** the four old-address pages `link/econ-teaching.md`, `link/econ-writing.md`, `link/econ-learn/term-or-screenshot.md` and `link/econ-learn/homework-exam.md`. **A setup that still uses one of these addresses stops working; re-paste the README prompt.** [Redirects removed](logs/2026-12-02-remove-old-address-redirects.md).
+
 - **Added (econ-learn, at the user's request):** two field guides. [Math Camp](skills/econ-learn/guides/math-camp.md) covers proofs, real analysis and optimization (KKT and constraint qualifications, compactness, envelope, implicit function and maximum theorems, fixed points) and is opened for a proof's mathematics in any field. [Finance](skills/econ-learn/guides/finance.md) covers asset pricing, no arbitrage, factor models, predictability and Modigliani–Miller. Both are linked from the homework route rather than bundled. [New guides](logs/2026-12-02-math-camp-and-finance-guides.md).
 
 - **Changed (link editions, at the user's request):** the homework route page no longer bundles the four field guides; it links each one, and a homework answer opens only its field's guide. The page drops from 47.5 KB to 27.4 KB, and the time-series guide no longer sits at the end of a page a web reader might cut off. A homework request in a web chat now takes one more fetch. [Homework route](logs/2026-12-02-homework-route-field-guides-linked.md).
