@@ -27,7 +27,7 @@ A good explanation should illuminate *why* the property is relevant (e.g. what i
 
 ## Common traps to anticipate
 
-These are general economics, not claims about the lecture. Use them as [Explain](../tasks/explain.md#common-traps) describes: in the Slide's notation and conventions, and only the trap that bears on the current question.
+These are general time-series results, not claims about the lecture. Use them as [Explain](../tasks/explain.md#common-traps) describes: in the Slide's notation and conventions, and only the trap that bears on the current question.
 
 - **The intercept read as the mean.** In a stationary autoregression with an intercept, the unconditional mean is the intercept divided by one minus the sum of the autoregressive coefficients, under the usual sign convention; check the Slide's convention.
 - **Stationarity and invertibility attached to the wrong polynomial.** Stationarity (causality) depends on the roots of the AR polynomial and invertibility on the roots of the MA polynomial. Whether the condition reads "outside" or "inside" the unit circle depends on whether roots of the lag polynomial or of the characteristic equation are used; follow the Slides.

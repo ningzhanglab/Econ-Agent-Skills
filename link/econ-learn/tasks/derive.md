@@ -25,7 +25,7 @@ Never silently swap a prime for $t+1$, a sequence constraint for a scalar constr
 - For derivatives, state what is held fixed; distinguish total, partial and envelope derivatives.
 - For dynamic models, keep continuation values, discount factors, integration and information sets as the source has them.
 - For first-order conditions, check necessary versus sufficient; discuss corners and complementary slackness where relevant. At a boundary, rederive the KKT conditions and multiplier signs in the source's constraint convention; do not apply an interior Euler equality automatically.
-- For stochastic models, keep the order of expectation and nonlinear functions; do not imply $E[f(X)] = f(E[X])$ without justification.
+- For stochastic models, keep the order of expectation and nonlinear functions; do not imply $\mathbb{E}[f(X)] = f(\mathbb{E}[X])$ without justification.
 - For general equilibrium, close markets and consistency conditions; do not infer an aggregate comparative static from a partial-equilibrium sign alone.
 - For computations, separate stopping criteria, theoretical bounds, Bellman residuals, policy or Euler errors and market clearing. They are not interchangeable evidence of correctness.
 

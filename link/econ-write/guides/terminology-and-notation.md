@@ -37,7 +37,7 @@ Change only running prose. Keep these exactly as they are:
 
 - Math in `$…$`, `\(…\)`, `\[…\]` and math environments (`equation`, `align`, `gather` and their starred forms).
 - Commands and their arguments that are not prose: `\label`, `\ref`, `\eqref`, `\cref`, `\cite`, `\citet`, `\citep` and their keys, `\input`, `\include`, `\includegraphics`, file paths and options.
-- User-defined macros and their names (`\E`, `\Var`, `\beta`), environments, preamble, comments (`% …`), tables' numeric content, `tikz` and `pgfplots` code, and code listings.
+- User-defined macros and their names (`\E`, `\Var`, `\R`), environments, preamble, comments (`% …`), tables' numeric content, `tikz` and `pgfplots` code, and code listings.
 - Non-breaking spaces and spacing commands such as `~` and `\,` before references and units.
 
 Prose inside `\section{}`, `\caption{}`, `\footnote{}` and `\emph{}` may be edited under the same terminology rules. Keep the braces balanced. After editing a file, compile it if the environment allows, and say so if it does not.
