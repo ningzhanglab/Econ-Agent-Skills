@@ -31,11 +31,11 @@ PREFERENCES = {
         "written for a reader meeting the topic for the first time",
     ],
     "econ-learn/tasks/whole-lecture.md": [
-        "they are not a summary, an overview or a glossary",
+        "not a summary, an overview or a glossary",
         "a sequence of steps with connecting parts",
         "Question, concrete case, formal statement, meaning",
         "Define every term and symbol at first use",
-        "Between steps,** a connecting passage",
+        "**Between steps,** a connecting passage",
         "Place each figure beside its explanation",
         "A step is a core idea on the storyline, not every term",
         "make the reader understand, not to write a book",
