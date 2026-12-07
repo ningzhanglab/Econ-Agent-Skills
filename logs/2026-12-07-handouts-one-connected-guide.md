@@ -22,6 +22,7 @@ What made v4 worse, traced to the merged rules: the Default "usually a few pages
   - Each step is now "problem, idea, worked example, picture, formula", replacing "question, concrete case, formal statement, meaning". The formula comes last, with each symbol explained in words.
   - One roadmap at the start and one recap at the end of the document, explicitly not repeated per chapter. Each chapter of a multi-chapter guide ends with its key idea, two or three check-yourself questions with answers, and a bridge to the next.
   - The whole-course mode is one guide built around the one question the course answers; the opening roadmap is the course map. The detailed mode no longer adds practice questions, since every multi-chapter guide has them.
+  - Kept from v4 at the user's request: its first page, a one-page visual map of the course. The roadmap of a multi-lecture guide is now a one-page visual map or table of each lecture, its question and how it leads to the next, and a new step rule uses a table or diagram where a comparison of models, methods or cases is the point.
 - `skills/econ-learn/SKILL.md`: the practice-questions Default says a guide's check-yourself questions, with answers, are part of the guide, so it does not conflict with "answer held back".
 - `tests/test_shared_and_defaults.py`: pinned phrases updated.
 

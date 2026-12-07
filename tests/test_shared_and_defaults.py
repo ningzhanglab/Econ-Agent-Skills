@@ -43,6 +43,7 @@ PREFERENCES = {
         "The same procedure scales; only the amount per step changes",
         "one connected guide, one chapter per lecture",
         "Do not repeat a roadmap box at the start of each chapter",
+        "make it a one-page visual map or table",
         "the steps posed as questions",
     ],
     "econ-learn/tasks/deliver-file.md": [
