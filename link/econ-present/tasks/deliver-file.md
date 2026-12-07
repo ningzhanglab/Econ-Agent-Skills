@@ -27,6 +27,7 @@ Source files stay in the user's own folders, and outputs never go to a public re
 
 - Start from the skill's own template and keep it simple: conventional structure, normal margins, the needed math packages, and `graphicx`, TikZ or PGFPlots when a useful figure needs them. Avoid decoration, not genuine economic visuals.
 - Keep the source's mathematical notation exactly, including primes, expectations, indices and sign conventions. Outside examples are labeled and mapped.
+- **Figures sit beside the text that explains them.** Put each `figure` environment right after the paragraph that first discusses it, with `[H]` from the `float` package or `[!htbp]`, so LaTeX does not float it to another section. Do not refer to a figure from a section far from it.
 - A brief document stays brief. A substantial one gets a table of contents when it helps navigation; no length or chapter structure is imposed.
 - **Chinese text** needs a Unicode setup: `ctexart` (or `ctexbeamer` for slides) with XeLaTeX. A plain Latin class with PDFLaTeX is not enough. If the fonts or packages are missing, report it; never drop the characters, show boxes, or present an uncompiled PDF.
 
@@ -43,7 +44,7 @@ A `.tex` that compiled once can still be unusable if it points to figures or sub
 
 1. Compile with an engine that is actually available: `latexmk -pdf` or `pdflatex` for Latin text, `xelatex` when Unicode or Chinese needs it, with enough passes to resolve references.
 2. Re-read each displayed formula against its source before treating the document as final.
-3. Confirm that compilation succeeded and that math, figures, fonts and references render. Look at the rendered pages when possible, especially Greek symbols, subscripts, tables and Chinese text; a file that merely exists is not checked. Fix problems and recompile.
+3. Confirm that compilation succeeded and that math, figures, fonts and references render, and that each figure landed on the page of the paragraph that discusses it or the next page. Look at the rendered pages when possible, especially Greek symbols, subscripts, tables and Chinese text; a file that merely exists is not checked. Fix problems and recompile.
 4. If compilation cannot run or fails, do not claim the PDF exists. Deliver the `.tex` if feasible and say why the PDF was not produced, what remains unverified and which dependency is missing.
 
 ## Upload and verify (a cloud folder)

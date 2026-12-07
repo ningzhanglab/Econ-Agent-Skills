@@ -28,6 +28,14 @@ PREFERENCES = {
         "economic meaning in plain words",
         "state the reusable method in one or two lines",
         "[notes template](templates/simple-notes.tex)",
+        "written for a reader meeting the topic for the first time",
+    ],
+    "econ-learn/tasks/whole-lecture.md": [
+        "it is not a summary or a glossary",
+        "Intuition, then formalism",
+        "Define every term and symbol at first use",
+        "Connect every section to the next",
+        "Place each figure beside its explanation",
     ],
     "econ-learn/tasks/deliver-file.md": [
         "a matching editable `.tex` and compiled `.pdf`",

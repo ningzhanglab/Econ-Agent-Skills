@@ -1,7 +1,8 @@
-# A Whole Lecture, Lecture Notes or a Handbook
+# A Whole Lecture, Lecture Notes, a Handbook or a Study Guide
 
 ## Defaults
 
+- **Reader:** someone meeting the topic for the first time, who knows the course's prerequisites but not this material, unless the user names another reader. Such a reader must be able to follow the document from start to finish without outside help.
 - **Order:** the instructor's order.
 - **Each block opens with its main result,** then derives it.
 - **Included:** only relevant Homework, extensions and self-checks. No fixed length, chapter structure or section list.
@@ -21,6 +22,20 @@ Design check, not headings:
 4. **Transfer.** If it genuinely helps, connect a verified Homework task or a second lecture ([Cross-lecture](cross-lecture.md)).
 5. **Trim and check.** Remove duplicate paragraphs, unnecessary background, boilerplate captions and status chatter. Confirm the central claim is correct under the stated assumptions, and surface the one limitation that matters rather than every caveat.
 
+## Write for understanding
+
+A handout or study guide teaches; it is not a summary or a glossary. A list of entries of the form "term: meaning, formula, example" is a reference card, and a newcomer cannot learn from it. Read the draft as that newcomer would, and fix it until each rule below holds.
+
+1. **Start each block from a question.** Open with the problem the idea solves, in plain words, before any formula. *Hypothetical example:* "Today's return was high. Does that tell us anything about tomorrow's?" comes before $\rho_k = \gamma_k / \gamma_0$.
+2. **Intuition, then formalism.** Give the idea with a concrete case (a small table of numbers, a picture, a two-period story) first, then the formal definition, then what each part of the formula does. A formula appears only after the reader knows what question it answers.
+3. **Define every term and symbol at first use,** in one plain sentence, where it first appears. Never use a term that is defined later in the document. A term the reader should already know from a prerequisite gets a half-sentence reminder the first time.
+4. **Work examples step by step.** Each central idea gets at least one worked example with every intermediate step shown, ending with what the result means. Where the source allows, carry one running example through the whole document, so the reader watches the same case change as each new idea arrives, rather than meeting a fresh example per term.
+5. **Connect every section to the next.** Open each section by saying what the previous one left unresolved and how this one answers it. Close it with what the reader can now do and what is still missing. If two sections could swap places without changing a word, the link between them is missing.
+6. **Place each figure beside its explanation.** A figure appears right after the paragraph that first discusses it, never sections away and never before its idea is introduced. The text tells the reader what to look at ("the second panel wanders off and never comes back: that is what non-stationarity looks like"), and the caption states the takeaway, not only the content. Do not point to a figure that sits in another section; repeat or redraw it where it is needed. In TeX, place figures as [Deliver a file](deliver-file.md#write-the-tex) says, and check the rendered pages.
+7. **End with a recap that connects,** not a list: one short paragraph or diagram that shows how the ideas fit together, so the reader can retell the story.
+
+Being complete does not mean writing more: drop a term the reader does not need to understand the main thread, rather than give it a one-line entry.
+
 ## Homework in a lecture
 
 When a course has Homework, read the relevant problem alongside its lecture when that helps, especially for conceptual review and exam preparation. Bring it into a focused explanation only when it sharpens the answer; in generated notes, include Homework connections where relevant, but do not reproduce a whole solution set unless that is the explicitly authorized task.
@@ -32,7 +47,7 @@ When a course has Homework, read the relevant problem alongside its lecture when
 
 ## Teaching from zero
 
-Spend the effort on definitions, transparent examples and justified intermediate steps before the general PhD-level claims. Rebuild missing prerequisites in the lecture's notation instead of giving a compressed technical summary.
+The rules in [Write for understanding](#write-for-understanding) apply with more weight: rebuild missing prerequisites in the lecture's notation, and justify each intermediate step before the general PhD-level claims, instead of giving a compressed technical summary.
 
 ## Coverage
 
