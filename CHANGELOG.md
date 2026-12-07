@@ -4,6 +4,8 @@ A short, chronological summary of meaningful changes to the Econ Agent Skills re
 
 ## Unreleased
 
+- **Added (econ-learn templates, at the user's request):** both notes templates define the study-guide boxes, `derivation`, `aside`, `\notesmark` and `notescheck`, so handouts look the same each time; the English notes template is now `econ-learn`'s own rather than a copy of the shared handout template. [Template boxes](logs/2026-12-07-notes-template-study-boxes.md).
+
 - **Fixed (econ-learn, whole-skill review):** seven conflicts or stale phrases fixed (hand example, a handout's lecture errors in Reading sources, labels by layout in `SKILL.md`, the proof-order exception, Figure Index only on need, a stale Why pointer, the undefined "Handbook") and nine repetitions removed (quick-step rule, indexes Default, check-yourself, the formula-opening rule, the Solve course-rules Default, generic text in the Time Series and Figures guides). [Review fixes](logs/2026-12-07-econ-learn-review-fixes.md).
 
 - **Changed (econ-learn study, at the user's request):** handouts default to the big idea first: what each idea is for, how it works and when it applies, with only the formulas the reader needs, short or omitted derivations (full ones in a detailed handout), no chapter opening with a formula, and generous figures and tiny hand examples. Check-yourself questions test the idea. The detailed handout is the medium level, close to the lecture's derivations, made on request and by default for a written exam review. [Big idea first](logs/2026-12-07-study-big-idea-first.md).

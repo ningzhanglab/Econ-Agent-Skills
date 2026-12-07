@@ -3,6 +3,15 @@
 % Compile this minimal Chinese-language template with XeLaTeX.
 \usepackage[letterpaper,left=.72in,right=.72in,top=.70in,bottom=.65in,nohead,footskip=.32in]{geometry}
 \usepackage{amsmath,amssymb}
+\usepackage{xcolor,framed,enumitem}
+
+% 讲义的框（用排版区分出处，见 study 任务）：不加标记 = 讲义；derivation = 推导；
+% aside = 补充（教科书变体、外部结论、类比、示意数字）；\notesmark{2.1} 标在更正处，章末用 notescheck
+\definecolor{shadecolor}{gray}{0.94}
+\newenvironment{derivation}[1][]{\par\begin{framed}\noindent\textbf{推导\if\relax\detokenize{#1}\relax\else：#1\fi}\par\nopagebreak}{\end{framed}}
+\newenvironment{aside}[1][]{\par\begin{shaded}\noindent\textbf{补充\if\relax\detokenize{#1}\relax\else：#1\fi}\par\nopagebreak}{\end{shaded}}
+\newcommand{\notesmark}[1]{\textsuperscript{[#1]}}
+\newenvironment{notescheck}{\par\medskip\noindent\textbf{讲义核对}\small\begin{description}[leftmargin=2.8em,labelwidth=2.4em,font=\normalfont]}{\end{description}\normalsize}
 % Add graphicx (and float, for [H] placement) only when including a figure.
 
 \pagestyle{plain}

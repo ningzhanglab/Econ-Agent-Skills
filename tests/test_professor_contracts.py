@@ -337,6 +337,23 @@ class CourseContracts(unittest.TestCase):
 
     @unittest.skipUnless(all(shutil.which(tool) for tool in ("latexmk", "pdflatex", "pdftoppm")),
                          "TeX or Poppler not available")
+    def test_study_boxes_in_english_template_compile(self):
+        body = (r"Text\notesmark{1.1}." "\n"
+                r"\begin{derivation}[Title] $a=b$ \end{derivation}" "\n"
+                r"\begin{derivation} untitled \end{derivation}" "\n"
+                r"\begin{aside}[Variant] text \end{aside}" "\n"
+                r"\begin{notescheck} \item[{[1.1]}] Notes: x. Correct: y. \end{notescheck}")
+        with tempfile.TemporaryDirectory() as tmp:
+            dest = Path(tmp) / "boxes.tex"
+            template = (SKILL / "templates/simple-notes.tex").read_text(encoding="utf-8")
+            self.assertIn("\nText.\n", template)
+            dest.write_text(template.replace("\nText.\n", "\n" + body + "\n"), encoding="utf-8")
+            command = ["latexmk", "-pdf", "-interaction=nonstopmode", "-halt-on-error", dest.name]
+            result = subprocess.run(command, cwd=dest.parent, capture_output=True, text=True, timeout=120)
+            self.assertEqual(result.returncode, 0, result.stdout[-2000:])
+
+    @unittest.skipUnless(all(shutil.which(tool) for tool in ("latexmk", "pdflatex", "pdftoppm")),
+                         "TeX or Poppler not available")
     def test_stale_pdf_fails_and_failed_build_preserves_previous_pdf(self):
         with tempfile.TemporaryDirectory() as tmp:
             tex = Path(tmp) / "notes.tex"

@@ -30,6 +30,18 @@
 \newtheorem{proposition}{Proposition}
 \newtheorem{lemma}{Lemma}
 
+% Study-guide boxes (the layout labels the source; see the study task):
+%   unmarked text  = the lecture
+%   derivation     = what is derived from it
+%   aside          = what is added (textbook variant, outside result, analogy, illustrative numbers)
+%   \notesmark{2.1} beside a corrected expression; notescheck at the chapter's end
+\usepackage{framed}
+\definecolor{shadecolor}{gray}{0.94}
+\newenvironment{derivation}[1][]{\par\begin{framed}\noindent\textbf{Derivation\if\relax\detokenize{#1}\relax\else: #1\fi}\par\nopagebreak}{\end{framed}}
+\newenvironment{aside}[1][]{\par\begin{shaded}\noindent\textbf{Aside\if\relax\detokenize{#1}\relax\else: #1\fi}\par\nopagebreak}{\end{shaded}}
+\newcommand{\notesmark}[1]{\textsuperscript{[#1]}}
+\newenvironment{notescheck}{\par\medskip\noindent\textbf{Notes check.}\small\begin{description}[leftmargin=2.8em,labelwidth=2.4em,font=\normalfont]}{\end{description}\normalsize}
+
 \pagestyle{plain}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{.4em}
@@ -41,7 +53,10 @@
 {\large Author --- Course or Project}
 
 % The sections come from the task, not from this template: a study guide's
-% roadmap and chapters, a talk's argument, or the structure of the user's report.
+% roadmap and chapters. Box usage:
+%   \begin{derivation}[MA(1) autocovariance] ... \end{derivation}
+%   \begin{aside}[A textbook variant] ... \end{aside}
+%   \begin{notescheck} \item[{[2.1]}] Notes: ... Correct: ... Reason: ... \end{notescheck}
 \section{First Section}
 Text.
 
