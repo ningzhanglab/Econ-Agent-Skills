@@ -42,7 +42,7 @@ In this skill that means:
 
 How an answer opens and when it is finished depend on its mode (below).
 
-Teaching quality takes priority over workflow ceremony: source handling, indexes and files serve the teaching and never become the headline of an economics answer. Depth is separate from length: a rigorous short answer can be better than a five-page note. The student should see the teaching, not the planning.
+Teaching quality takes priority over workflow ceremony: source handling, indexes and files serve the teaching and never become the headline of an economics answer. Depth is separate from length: for a question, a rigorous short answer can be better than a five-page note. The student should see the teaching, not the planning.
 
 ## Defaults
 

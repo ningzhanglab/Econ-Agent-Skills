@@ -96,7 +96,7 @@ Adopted at the user's request after a review of the handout changes. `econ-learn
 | `explain` | one point understood (a term, a step, why something holds, a derivation, a paper or part of one, a link between lectures) | the answer | the student could say it back and knows when it holds |
 | `solve` | a problem solved (Homework, a past-exam question, a coding problem set) | the matching Slide method | the steps can be reproduced and the method is named |
 | `check` | their own answer, understanding or course code judged, or practice questions | the verdict | the student has what they need to find the fix; corrections only on request |
-| `study` | a whole lecture, course or topic learned (notes, handout, study guide, exam review, teaching from zero) | the question | a variant of the target task can be solved from the text alone |
+| `study` | a whole lecture, course or topic learned (notes, handout, study guide, exam review, teaching from zero) | the question | a newcomer can follow it and retell the main idea |
 | `course` | a course mapped or indexed, or a study log | — | the map or log serves the next request |
 
 Why: rules that fit one mode were stated for every request in `SKILL.md` and needed exceptions ("answer first" against a handout's question-first roadmap; practice answers held back against a guide's check-yourself answers). Each mode's opening and finish line now sit with that mode. The kind of source decides how it is read and labeled, which stays in the guides.

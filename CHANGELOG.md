@@ -4,6 +4,8 @@ A short, chronological summary of meaningful changes to the Econ Agent Skills re
 
 ## Unreleased
 
+- **Changed (econ-learn study, at the user's request):** length has no upper limit but each idea gets room for its picture and hand example instead of compressing (a lecture often takes a few pages); the guide's question is posed about the main example in concrete terms so later chapters return to it. A review of the whole handout path also removed leftovers that contradicted earlier changes: the formula re-check in Deliver a file and the "short answer" line in `SKILL.md` no longer apply to study guides, the templates no longer put illustrative numbers in the Aside box, and README and DESIGN_V2 describe the current finish line. [Length and main question](logs/2026-12-07-study-length-main-question.md).
+
 - **Changed (econ-learn study, at the user's request):** four more fixed forms loosened: usually one chapter per lecture (a short lecture may join its neighbor, a long one take two); terms defined briefly, not in exactly one sentence; check-yourself questions in whatever form suits the material; the planning steps merged into one storyline the agent thinks through for itself. [Four forms loosened](logs/2026-12-07-study-four-forms-loosened.md).
 
 - **Changed (econ-learn study, at the user's request):** figures, tables and worked examples are used generously, planned per mechanism, comparison and idea; the remaining fixed pieces are loosened (the opening orients rather than following a set form, the recap's limitation only where one matters, the main example only where it fits, a second example and the per-turn variant question no longer fixed). [Visuals and loose structure](logs/2026-12-07-study-visuals-loose-structure.md).

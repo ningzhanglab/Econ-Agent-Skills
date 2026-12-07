@@ -6,7 +6,7 @@
 \usepackage{xcolor,framed,enumitem}
 
 % 讲义的框（用排版区分出处，见 study 任务）：不加标记 = 讲义；derivation = 推导；
-% aside = 补充（教科书变体、外部结论、类比、示意数字）；\notesmark{2.1} 标在更正处，章末用 notescheck
+% aside = 主线之外的补充（教科书变体、外部结论）；\notesmark{2.1} 标在更正处，章末用 notescheck
 \definecolor{shadecolor}{gray}{0.94}
 \newenvironment{derivation}[1][]{\par\begin{framed}\noindent\textbf{推导\if\relax\detokenize{#1}\relax\else：#1\fi}\par\nopagebreak}{\end{framed}}
 \newenvironment{aside}[1][]{\par\begin{shaded}\noindent\textbf{补充\if\relax\detokenize{#1}\relax\else：#1\fi}\par\nopagebreak}{\end{shaded}}

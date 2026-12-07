@@ -27,7 +27,7 @@ This hypothetical macroeconomics example shows the *shape* of one step in a defa
 >
 > **What it means and when it holds.** Capital, and with it income, converges to a steady state, fastest when far below it. This needs $\alpha < 1$ (with $\alpha = 1$ growth never slows), and it predicts convergence only among countries with the same $s$, $\delta$ and $\alpha$: *conditional* convergence, not convergence of every country to one level.
 
-**Check yourself** (in a chapter these come with the others, answers after all of them): raise the saving rate to $s = 0.3$. Which part of the step changes, and what is the new steady state? *Answer:* the curve moves up, so it meets the line later: $k^* = 3^2 = 9$, and growth at $k = 1$ doubles to 20%.
+**Check yourself:** raise the saving rate to $s = 0.3$. Which part of the step changes, and what is the new steady state? *Answer:* the curve moves up, so it meets the line later: $k^* = 3^2 = 9$, and growth at $k = 1$ doubles to 20%.
 
 ## What makes it gist-first
 

@@ -22,7 +22,7 @@ It acts like a professor who knows your course, not a slide summarizer. Each req
 - Checks your own answer, understanding or course code: it says where each error is and why, and leaves the fix to you unless you ask. It can also quiz you, one question at a time.
 - Draws a diagram when a picture helps, and checks intuition with sign checks, limiting cases and small examples.
 - Also works with no course at all: a bare term, a screenshot of equations or a paper you are reading.
-- Helps you study a whole lecture, course or topic: exam preparation, teaching a topic from zero one step at a time, or, on request, lecture notes, a handout or a study guide written for someone new to the topic (as a LaTeX file and PDF), each with practice variants you can solve from the text alone. It can also map a whole course or keep a short study log.
+- Helps you study a whole lecture, course or topic: exam preparation, teaching a topic from zero one step at a time, or, on request, lecture notes, a handout or a study guide written for someone new to the topic (as a LaTeX file and PDF): the big idea first, with figures, tables and worked examples. It can also map a whole course or keep a short study log.
 
 Try: *"Explain the intuition behind the Euler equation on slide 12, in the lecturer's notation."* · *"Solve PS2 part (b) using the method from the lecture."* · *"Explain the Bellman equation on slide 12 in Chinese, keeping the slides' notation."* · *"What is elasticity?"* · *"Is my answer to PS2 (b) right?"* · *"Make a study guide for Lectures 3–5."* · *"Why does 2SLS lean toward OLS when instruments are weak, in this paper's notation?"*
 

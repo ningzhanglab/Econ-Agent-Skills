@@ -6,7 +6,7 @@ Use for lecture notes, a handout, a study guide or handbook, exam preparation, o
 
 - **Reader:** new to the topic but with the course's prerequisites, unless the user names another reader. They must be able to follow the document alone, start to finish.
 - **Depth: the big idea first.** The reader should come away knowing what each idea is for, how it works and when it applies. Keep the few formulas needed to state the idea, each explained in words; derivations are short or left out. Use figures, tables and worked examples generously: wherever one would make an idea clearer, include it (from the course where it has one, otherwise drawn, tabulated or worked for the handout), and keep paragraphs short. A detailed handout (below) is made on request, and is the default for a written exam review.
-- **Length:** no target, for a lecture or a whole course.
+- **Length:** no upper limit, for a lecture or a whole course. Give each idea room for its picture and its hand example rather than compressing; a lecture often takes a few pages.
 - **Order:** the instructor's order across chapters; inside a chapter, the order a newcomer can follow. No chapter opens with a formula or a theorem.
 - **Several lectures:** one connected guide, usually one chapter per lecture (a short lecture may join its neighbor, a long one may take two). Separate handouts per lecture only on request.
 - **Included:** Homework only when the student attached it or asked for it; extensions only when relevant. No fixed chapter or section list.
@@ -20,7 +20,7 @@ Use for lecture notes, a handout, a study guide or handbook, exam preparation, o
 
 1. Read the source's notation, timing and assumptions ([Reading sources](../guides/reading-sources.md)).
 2. **Think through the storyline** (for yourself; it does not appear in the document): the question the material answers, the chain of ideas leading to the answer, what the reader will be able to do, and where a reader is likeliest to get stuck. A step is a core idea on the storyline, not every term; a lecture usually has a handful.
-3. **Pick one main example** and carry it through where it fits. Prefer one the course already uses (its data, output or worked example); switch only when it lacks a feature the chapter needs, and say why in one sentence.
+3. **Pick one main example** and carry it through where it fits. Prefer one the course already uses (its data, output or worked example), and pose the guide's question about it in concrete terms (for example, *what will this series do next, and how sure can we be?*), so later chapters come back to answer it. Switch only when it lacks a feature the chapter needs, and say why in one sentence.
 4. Plan the figures, tables and examples: a picture for each mechanism, a table where things are compared, a worked case for each idea a reader would otherwise take on faith ([Figures](../guides/figures.md)).
 
 **Write each step.**

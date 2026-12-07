@@ -46,7 +46,7 @@ A `.tex` that compiled once can still be unusable if it points to figures or sub
 ## Compile and check
 
 1. Compile with an engine that is actually available: `latexmk -pdf` or `pdflatex` for Latin text, `xelatex` when Unicode or Chinese needs it, with enough passes to resolve references.
-2. Re-read each displayed formula against its source before treating the document as final.
+2. Re-read each displayed formula against its source before treating the document as final; a study guide or learning handout instead quotes formulas as written, without a formula-by-formula re-check.
 3. Confirm that compilation succeeded and that math, figures, fonts and references render, and that each figure landed on the page of the paragraph that discusses it or the next page. Look at the rendered pages when possible, especially Greek symbols, subscripts, tables and Chinese text; a file that merely exists is not checked. Fix problems and recompile.
 4. If compilation cannot run or fails, do not claim the PDF exists. Deliver the `.tex` if feasible and say why the PDF was not produced, what remains unverified and which dependency is missing.
 
