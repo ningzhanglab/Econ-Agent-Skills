@@ -30,6 +30,7 @@ The mathematical checks are in [Derive](https://raw.githubusercontent.com/ningzh
 
 - First check the verified syllabus or instructor materials for whether the course has exams at all. If it has none, say so and prepare for its actual assessments (problem sets, presentation, report).
 - Use verified course scope and worked practice questions to reinforce the exact methods, derive shortcuts under their assumptions, and name the one or two traps most relevant to the covered material as likely mistakes. Do not assume past coverage predicts the exam.
+- A written review handout or study guide for the exam is built as [Whole lecture](https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/econ-learn/tasks/whole-lecture.md) (section "write-for-understanding") describes, with the points above as its content.
 - The practice item uses the same method on changed assumptions or parameters. Label it as Professor-constructed, not an actual exam question.
 
 ## Course integrity rules

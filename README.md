@@ -112,8 +112,8 @@ Econ Agent Skills. For every message, later ones included, open the page below t
 - Homework, a past exam, or exam prep: https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/route/homework.md
 - Why something holds, a mechanism, a derivation or proof: https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/route/explain.md
 - A research paper or part of one: https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/route/paper.md
-- A whole lecture, notes, linking lectures, or another file: https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/route/lecture.md
-- Organizing a course, or a study log: https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/route/course.md
+- A lecture, notes, a handout or study guide, linking lectures, or another file: https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/route/lecture.md
+- Mapping a course, or a study log: https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/route/course.md
 - Slides for an audience: https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/route/slides.md
 - Editing or reviewing my own writing: https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/route/writing.md
 - A research question, the literature, or checking references: https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/route/research.md
