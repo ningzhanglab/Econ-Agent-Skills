@@ -1,6 +1,6 @@
 # A Whole Course: Navigation and Onboarding
 
-Use when the user provides a semester's collection of materials, asks for a course overview or wants saved maps reused. A question about how two lectures connect is [Connect](explain.md#a-connection-across-lectures). A focused question about an available slide never needs onboarding first. A study guide or handout, even one spanning the whole course, is written by [Study](study.md#more-depth-teaching-from-zero-a-whole-course-or-exam-preparation); this page only maps the material it draws on.
+Use when the user provides a semester's collection of materials, asks for a course overview or wants saved maps reused. A question about how two lectures connect is [Connect](explain.md#how-do-these-connect). A focused question about an available slide never needs onboarding first. A study guide or handout, even one spanning the whole course, is written by [Study](study.md#more-depth-teaching-from-zero-a-whole-course-or-exam-preparation); this page only maps the material it draws on.
 
 ## Defaults
 
@@ -17,7 +17,7 @@ Keep the **instructor's sequence** (syllabus first, then slide numbering and tit
 1. List only the files actually accessible, with their role (lecture, syllabus, homework, solution, reading, code). Group same-basename `.tex`/PDF/Word files in one course folder as one logical document; tell real variants apart by evidence ([Sources and versions](../guides/sources-and-versions.md)).
 2. Take the course identity and order from the syllabus. Without one, build a provisional order and say it is provisional.
 3. Make only the indexes that help, from their templates: [Course Map](../templates/course-map.md), [Lecture Index](../templates/lecture-index.md), [Figure Index](../templates/figure-index.md) (the [inventory helper](../scripts/inventory_tex_figures.py) finds TeX figure references; a reference is not a figure seen), [Notation Registry](../templates/notation-registry.md) (only symbols actually observed, scoped by lecture: the same symbol in another lecture may mean something else), [Homework Map](../templates/homework-map.md) and a [Course State](../templates/course-state.example.json) when a persistent checkpoint is requested.
-4. Label each cross-lecture link *explicit*, *derived* or *provisional*, as in [Connect](explain.md#a-connection-across-lectures).
+4. Label each cross-lecture link *explicit*, *derived* or *provisional*, as in [Connect](explain.md#how-do-these-connect).
 5. For a large collection, work in passes as [Large files](../guides/large-files.md) describes.
 6. Close with what is confirmed and what is provisional: order, coverage, missing sources and figures, and the next study step.
 

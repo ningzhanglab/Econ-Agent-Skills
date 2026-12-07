@@ -93,7 +93,7 @@ A saved Course Map or notation registry is only an index: reopen the original ev
 ## Other skills
 
 - **Slides or a talk** about a paper or lecture, and a handout that goes with a talk: `econ-present`. A handout for learning a lecture is `study` here.
-- **The literature:** placing a paper among other papers, finding papers or verifying references is `econ-research`. Judging a paper on its own terms stays here ([Paper](tasks/explain.md#a-research-paper)). When a student asks what an extension or the literature means for a lecture, answer the lecture's economics first and mark the outside part as additional perspective.
+- **The literature:** placing a paper among other papers, finding papers or verifying references is `econ-research`. Judging a paper on its own terms stays here ([Explain](tasks/explain.md#why-does-it-hold)). When a student asks what an extension or the literature means for a lecture, answer the lecture's economics first and mark the outside part as additional perspective.
 - **The student's own text:** editing it is `econ-write`.
 - **The student's own research** (their model, proof, data or code, not a course's or another author's): checking or running it is `econ-analysis`. Course work, a coding problem set included, stays here (`solve` or `check`).
 - **A referee report** uses all three in order: assess the paper here, position it with `econ-research`, structure the report with `econ-write`.

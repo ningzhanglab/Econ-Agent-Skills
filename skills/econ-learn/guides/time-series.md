@@ -27,7 +27,7 @@ A good explanation should illuminate *why* the property is relevant (e.g. what i
 
 ## Common traps to anticipate
 
-These are general time-series results, not claims about the lecture. Use them as [Why](../tasks/explain.md#common-traps) describes: in the Slide's notation and conventions, and only the trap that bears on the current question.
+These are general time-series results, not claims about the lecture. Use them as [Explain](../tasks/explain.md#common-traps) describes: in the Slide's notation and conventions, and only the trap that bears on the current question.
 
 - **The intercept read as the mean.** In a stationary autoregression with an intercept, the unconditional mean is the intercept divided by one minus the sum of the autoregressive coefficients, under the usual sign convention; check the Slide's convention.
 - **Stationarity and invertibility attached to the wrong polynomial.** Stationarity (causality) depends on the roots of the AR polynomial and invertibility on the roots of the MA polynomial. Whether the condition reads "outside" or "inside" the unit circle depends on whether roots of the lag polynomial or of the characteristic equation are used; follow the Slides.
@@ -41,7 +41,7 @@ These are general time-series results, not claims about the lecture. Use them as
 
 ## Sources, examples and assignments
 
-Follow [Reading sources](reading-sources.md), [Derive](../tasks/explain.md#derivations-and-proofs), [Figures](figures.md) and [Solve](../tasks/solve.md). Determine source roles from the actual course: verified syllabus/order, authoritative instructor materials, specific assignments and any supplemental notes. Do not infer chronology solely from filenames.
+Follow [Reading sources](reading-sources.md), [Derive](../tasks/explain.md#how-is-it-derived), [Figures](figures.md) and [Solve](../tasks/solve.md). Determine source roles from the actual course: verified syllabus/order, authoritative instructor materials, specific assignments and any supplemental notes. Do not infer chronology solely from filenames.
 
 Keep the professor's stated result distinct from your derivation, any apparent correction, and a newly constructed example. Original figures require inspection; example figures and computed results need explicit provenance. Respect verified assignment constraints and the user's requested detail.
 

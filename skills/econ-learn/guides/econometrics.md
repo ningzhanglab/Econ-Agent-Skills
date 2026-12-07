@@ -20,7 +20,7 @@ Use this for probability/statistics, econometric theory, causal inference, time 
 
 ## Common traps to anticipate
 
-These are general economics, not claims about the lecture. Use them as [Why](../tasks/explain.md#common-traps) describes: in the Slide's notation and conventions, and only the trap that bears on the current question.
+These are general economics, not claims about the lecture. Use them as [Explain](../tasks/explain.md#common-traps) describes: in the Slide's notation and conventions, and only the trap that bears on the current question.
 
 - **A strong instrument taken to be a valid one.** Relevance and exclusion (exogeneity) are separate conditions; first-stage strength cannot test exclusion.
 - **IV taken to identify the average treatment effect.** With heterogeneous effects, a binary treatment and a binary instrument, under independence, exclusion and monotonicity it identifies a local average treatment effect for compliers.

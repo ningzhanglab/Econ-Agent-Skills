@@ -21,7 +21,7 @@ Use this for a math camp or mathematics-for-economists course and for the mathem
 
 ## Common traps to anticipate
 
-These are general mathematics as economists use it, not claims about the lecture. Use them as [Why](../tasks/explain.md#common-traps) describes: in the lecture's notation and conventions, and only the trap that bears on the current question.
+These are general mathematics as economists use it, not claims about the lecture. Use them as [Explain](../tasks/explain.md#common-traps) describes: in the lecture's notation and conventions, and only the trap that bears on the current question.
 
 - **A necessary condition used as sufficient.** A zero gradient is necessary at an interior optimum of a differentiable function, not sufficient: it also holds at saddle points and minima. A negative semidefinite Hessian is necessary for a local maximum, a negative definite one is sufficient for a strict local maximum, and semidefiniteness alone decides nothing ($x^3$ at $0$).
 - **KKT conditions without a constraint qualification.** At a constrained optimum the multipliers need not exist unless a constraint qualification holds (linear independence of the binding constraints' gradients, or Slater's condition in a convex problem). In the standard example, maximize $x$ subject to $y \le (1-x)^3$ and $y \ge 0$: the optimum is the point (1, 0), the binding constraints' gradients there are (0, 1) and (0, −1), and no multipliers satisfy the conditions.

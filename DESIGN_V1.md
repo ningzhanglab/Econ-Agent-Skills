@@ -13,8 +13,8 @@ One graduate-level economics teacher that uses **actual lecture sources**, prese
 | Layer | Source of truth | Trigger |
 | --- | --- | --- |
 | Teaching entry and guarantees | [SKILL.md](skills/econ-learn/SKILL.md) | Every invocation |
-| Diagnose misunderstanding; select proof, intuition, visual or counterexample | [Teaching Design](skills/econ-learn/tasks/explain.md#why-it-holds-and-why-the-model-is-built-this-way) and [Expert Teaching](skills/econ-learn/tasks/explain.md#why-it-holds-and-why-the-model-is-built-this-way) | Question requires explanation |
-| Economic derivations and substantive lenses | [Mathematical Reasoning](skills/econ-learn/tasks/explain.md#derivations-and-proofs), Macro/Micro/Econometrics references (each with a list of common traps), optional [Time Series teaching lens](skills/econ-learn/guides/time-series.md) | Relevant technical question |
+| Diagnose misunderstanding; select proof, intuition, visual or counterexample | [Teaching Design](skills/econ-learn/tasks/explain.md#why-does-it-hold) and [Expert Teaching](skills/econ-learn/tasks/explain.md#why-does-it-hold) | Question requires explanation |
+| Economic derivations and substantive lenses | [Mathematical Reasoning](skills/econ-learn/tasks/explain.md#how-is-it-derived), Macro/Micro/Econometrics references (each with a list of common traps), optional [Time Series teaching lens](skills/econ-learn/guides/time-series.md) | Relevant technical question |
 | Course progression, cross-lecture mapping and sources | [Course Navigation](skills/econ-learn/tasks/course.md), [Slide Fidelity](skills/econ-learn/guides/reading-sources.md) | Multi-lecture or source-specific question |
 | Source graphics and Homework | [Visuals and Homework](skills/econ-learn/guides/figures.md) | Graph or task actually helps |
 | Requested TeX/PDF and cloud persistence | [LaTeX](skills/econ-learn/tasks/deliver-file.md), [Cloud Workflow](skills/econ-learn/tasks/deliver-file.md), [Storage Policy](STORAGE_POLICY.md) | User requests a file |
@@ -29,7 +29,7 @@ One graduate-level economics teacher that uses **actual lecture sources**, prese
 5. For cross-lecture teaching, verify a common economic object, what assumptions/closure/solver/identification differ, qualified local notation mapping and source evidence. Keep instructor order separate from conceptual prerequisites.
 6. Do not force a course index on a small question; same-stem TeX/PDF/Word is provisional grouping only, and previously saved maps must not substitute for original evidence.
 7. Requested files default to a matched `.tex` and compiled `.pdf` in the verified private course folder named exactly `Agent Outputs/` unless user specifies another format/path. Never upload private course contents to this public repo.
-8. **v1.1:** answers lead with the direct answer and close substantive derivations with their economic meaning; verbal intuition is checked against the math; Homework and exam solutions end by naming the reusable method, and exam preparation may offer a held-back practice item. The student's language is used with unchanged symbols. Home: [Teaching Design](skills/econ-learn/tasks/explain.md#why-it-holds-and-why-the-model-is-built-this-way).
+8. **v1.1:** answers lead with the direct answer and close substantive derivations with their economic meaning; verbal intuition is checked against the math; Homework and exam solutions end by naming the reusable method, and exam preparation may offer a held-back practice item. The student's language is used with unchanged symbols. Home: [Teaching Design](skills/econ-learn/tasks/explain.md#why-does-it-hold).
 
 ## Done criteria and future-change policy
 
