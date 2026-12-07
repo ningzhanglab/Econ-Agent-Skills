@@ -2,7 +2,7 @@
 
 # A Whole Course: Navigation and Onboarding
 
-Use when the user provides a semester's collection of materials, asks for a course overview or wants saved maps reused. A question about how two lectures connect is [Connect](https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/econ-learn/tasks/explain-connect.md). A focused question about an available slide never needs onboarding first. A study guide or handout, even one spanning the whole course, is written by [Study](https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/econ-learn/tasks/study.md) (section "more-depth-teaching-from-zero-a-whole-course-or-an-exam"); this page only maps the material it draws on.
+Use when the user provides a semester's collection of materials, asks for a course overview or wants saved maps reused. A question about how two lectures connect is [Connect](https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/econ-learn/tasks/explain-connect.md). A focused question about an available slide never needs onboarding first. A study guide or handout, even one spanning the whole course, is written by [Study](https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/econ-learn/tasks/study.md) (section "more-depth-teaching-from-zero-a-whole-course-or-exam-preparation"); this page only maps the material it draws on.
 
 ## Defaults
 

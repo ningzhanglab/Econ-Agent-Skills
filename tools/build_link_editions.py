@@ -43,7 +43,7 @@ ROUTES = (
      "econ-learn", ("tasks/solve.md", "tasks/deliver-file.md")),
     ("check", "Checking my own answer, understanding or course code, or quiz me",
      "econ-learn", ("tasks/check.md",)),
-    ("study", "Lecture notes, a handout, a study guide, exam review, or learning from zero",
+    ("study", "Lecture notes, a handout, a study guide, exam prep, or learning from zero",
      "econ-learn", ("tasks/study.md", "tasks/deliver-file.md",
                     "guides/figures.md", "guides/reading-sources.md",
                     "templates/simple-notes.tex", "templates/simple-notes-cn.tex")),
@@ -59,7 +59,7 @@ ROUTES = (
     ("research", "A research question, the literature, or checking references",
      "econ-research", ("tasks/research-questions.md", "tasks/literature-search.md",
                        "tasks/literature-synthesis.md")),
-    ("analysis", "Checking or running my own model, proof, data or code",
+    ("analysis", "Checking or running my own research: model, proof, data or code",
      "econ-analysis", ("tasks/model-and-proofs.md", "tasks/measurement-and-data.md",
                        "tasks/estimation-and-simulation.md")),
 )

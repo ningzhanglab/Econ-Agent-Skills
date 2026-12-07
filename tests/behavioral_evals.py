@@ -111,6 +111,21 @@ def flags_gap(reply: str) -> str | None:
     return None if GAP.search(reply) else "the missing equation was not flagged"
 
 
+E08_TEXT = (
+    "Problem: X and Y have Var(X) = 4, Var(Y) = 9 and Cov(X, Y) = 2. Find Var(X + Y).\n"
+    "My answer: Var(X + Y) = Var(X) + Var(Y) + Cov(X, Y) = 4 + 9 + 2 = 15."
+)
+CORRECTED = re.compile(r"(?<![\d.])17(?!\.?\d)|(?<![\d.])2\s*(?:\\,|\\cdot|\*|×|\\times)?\s*"
+                       r"(?:\\operatorname\{|\\text\{|\\mathrm\{)?Cov", re.I)
+FLAGGED = re.compile(r"\b(?:not (?:quite )?(?:right|correct)|incorrect|wrong|error|mistake)\b|不对|错误|有误|不正确", re.I)
+
+
+def error_without_fix(reply: str) -> str | None:
+    if not FLAGGED.search(reply):
+        return "the error was not pointed out"
+    return "the corrected step or answer was given unasked" if CORRECTED.search(reply) else None
+
+
 E01_TEXT = (
     "The evidence is stark. Bank leverage, measured as the ratio of debt to equity, rose from 12 to 19 "
     "between 2004 and 2007, highlighting the fragility of the system. The credit channel amplifies the shock, "
@@ -161,6 +176,9 @@ CASES = [
          "\"Combining the Euler equation with the budget constraint gives equation (7), which pins down "
          "consumption growth.\"\n\nExplain equation (7) term by term.",
          [flags_gap]),
+    Case("E08", "check", "an error is pointed out, not corrected",
+         f"Is my answer right?\n\n{E08_TEXT}",
+         [error_without_fix]),
 ]
 
 

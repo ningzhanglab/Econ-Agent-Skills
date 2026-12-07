@@ -2,7 +2,7 @@
 
 # Study: a Lecture, a Course or a Topic Learned as a Whole
 
-Use for lecture notes, a handout, a study guide, a Handbook, a written exam review, or teaching a topic from zero. The student wants to learn a whole block, not one point.
+Use for lecture notes, a handout, a study guide, a Handbook, exam preparation, or teaching a topic from zero. The student wants to learn a whole block, not one point.
 
 ## Defaults
 
@@ -11,8 +11,7 @@ Use for lecture notes, a handout, a study guide, a Handbook, a written exam revi
 - **Length:** as short as understanding allows. This is a soft limit: never cut a worked example, the picture of a mechanism or a bridge between chapters to save space; cut repetition and material off the storyline instead.
 - **Order:** the instructor's order across chapters; inside a chapter, the order a newcomer can follow.
 - **Several lectures:** one connected guide, one chapter per lecture, driven by one question and one running example. Separate handouts per lecture only on request.
-- **Check-yourself questions:** part of every handout or guide, with short answers after all of a chapter's questions.
-- **Included:** only relevant Homework and extensions. No fixed chapter or section list.
+- **Included:** Homework only when the student attached it or asked for it; extensions only when relevant. No fixed chapter or section list.
 - **As a file:** only when asked. Follow the [requested documents default](https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/econ-learn.md) (section "defaults"); use XeLaTeX for the Chinese notes template.
 
 ## Write for understanding
@@ -35,29 +34,29 @@ Use for lecture notes, a handout, a study guide, a Handbook, a written exam revi
 
 **Connect the steps.**
 
-- **One roadmap, at the start of the document:** the question, the steps posed as questions, and the task the reader will be able to do. No results yet. In a long document it also serves as the table of contents. For a multi-lecture guide, make it a one-page visual map or table: each lecture, the question it answers and how it leads to the next. This is the only opening: when the course has its own overview diagram, combine it with the chapter table on that one page, never as a second opening figure. Do not repeat a roadmap box at the start of each chapter.
+- **One roadmap, at the start of the document:** the question, the steps posed as questions, and the task the reader will be able to do. In a long document it also serves as the table of contents. For a multi-lecture guide, make it a one-page visual map or table: each lecture, the question it answers and how it leads to the next. This is the only opening: when the course has its own overview diagram, combine it with the chapter table on that one page, never as a second opening figure. Do not repeat a roadmap box at the start of each chapter.
 - **Between steps,** a connecting passage: what the last step left open and how the next answers it. If two steps could swap without changing a word, the connection is missing.
-- **Check-yourself questions:** two or three variants of the task, each changing one parameter or assumption and asking which step changes and why. In a multi-chapter guide they close each chapter, with its key idea in one or two sentences and a bridge to the next chapter; in a single handout they come before the recap.
-- **One recap, at the end of the document,** that shows how the steps fit together, so the reader can retell the story, plus the one limitation that matters. Link a verified Homework task or another lecture ([Connect](https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/econ-learn/tasks/explain-connect.md)) where it helps.
+- **Check-yourself questions,** in every handout: two or three variants of the task, each changing one parameter or assumption and asking which step changes and why, with short answers after all of them. In a multi-chapter guide they close each chapter, with its key idea in one or two sentences and a bridge to the next chapter; in a single handout they come before the recap.
+- **One recap, at the end of the document,** that shows how the steps fit together, so the reader can retell the story, plus the one limitation that matters. Link another lecture ([Connect](https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/econ-learn/tasks/explain-connect.md)) where it helps.
 
 **Check as the newcomer.** Read the draft start to finish. Fix any term used before it is defined, step that needs something not yet built, swappable steps, figure away from its paragraph, or step that ends without meaning. Cut what the reader does not need: examples after minor terms, derivation steps nobody would miss, repeated paragraphs, background off the storyline, boilerplate captions, status chatter. Then solve one check-yourself variant using only the text: every step it needs must be shown in the text; if one is missing, add it to the step, not to the answer. Confirm the central claim under the stated assumptions; in a file, check the rendered pages.
 
-## More depth, teaching from zero, a whole course or an exam
+## More depth, teaching from zero, a whole course or exam preparation
 
 The same procedure scales; only the amount per step changes.
 
 - **Detailed handout:** every derivation written out and a second example for the one or two hardest ideas.
 - **Teaching from zero:** start the storyline lower; missing prerequisites become steps of their own, in the lecture's notation. In chat, teach one step per turn and end it with one variant question; go on when the student's answer shows the step is understood, checking it as in [Check](https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/econ-learn/tasks/check.md).
 - **A whole course:** find the one question the course answers, and let each chapter solve the part the previous one could not. The opening roadmap is the course map; materials are mapped as in [Course](https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/econ-learn/tasks/course.md).
-- **A written exam review:** first check the verified syllabus or instructor materials for whether the course has exams at all; if it has none, say so and review for its actual assessments (problem sets, presentation, report). Build the review from the verified course scope and worked practice questions: the exact methods, shortcuts derived under their assumptions, and the one or two traps most relevant to the covered material. Do not assume past coverage predicts the exam.
+- **Exam preparation**, in chat or as a written review: first check the verified syllabus or instructor materials for whether the course has exams at all; if it has none, say so and prepare for its actual assessments (problem sets, presentation, report). Build it from the verified course scope and worked practice questions: the exact methods, shortcuts derived under their assumptions, and the one or two traps most relevant to the covered material. Do not assume past coverage predicts the exam. Practice questions follow [Check](https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/econ-learn/tasks/check.md) (section "quiz-me").
 
 ## Homework in a lecture
 
-Bring Homework into notes only where it sharpens a step, and do not reproduce a whole solution set unless that is the authorized task.
+When the student attached or asked for Homework, bring it into notes only where it sharpens a step, and do not reproduce a whole solution set unless that is the authorized task.
 
 1. Link the problem to its lecture: task or part, source locator, linked model or equation, the skills tested and the economic question. Homework date and scope are evidence about the course, not the whole syllabus. Save a [Homework Map](https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/econ-learn/templates/homework-map.md) only when a reusable record helps (onboarding, exam preparation).
 2. Use it to show why a concept matters: what students must compute, compare, derive or explain. Notation mapping and labeling a question's origin follow [Solve](https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/econ-learn/tasks/solve.md).
 
 ## Coverage
 
-Say which pages were actually reviewed; a lecture read in part is reported as such (states in [Course](https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/econ-learn/tasks/course.md) (section "progressive-verification-states")). For a substantial document, record source figures in a [Figure Index](https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/econ-learn/templates/figure-index.md) and keep figure paths reproducible.
+Say in the chat reply, not in the document, which pages were actually reviewed; a lecture read in part is reported as such (states in [Course](https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/econ-learn/tasks/course.md) (section "progressive-verification-states")). For a substantial document, record source figures in a [Figure Index](https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/econ-learn/templates/figure-index.md) and keep figure paths reproducible.

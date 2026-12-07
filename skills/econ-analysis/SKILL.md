@@ -65,7 +65,7 @@ A quick question about one step needs no task page: check that step and answer.
 
 ## Other skills
 
-- **Material someone else wrote** (a lecture, a textbook, a homework problem, another author's paper), even when it involves a derivation or a regression: `econ-learn`.
+- **Material someone else wrote** (a lecture, a textbook, a homework problem, another author's paper), even when it involves a derivation or a regression: `econ-learn`. So is checking the student's own coursework (a homework answer or course code).
 - **References, published estimates or benchmark values** to compare against: `econ-research`.
 - **Writing up the results:** `econ-write`. Hand over each number with the run or file it came from and the claim's status (mechanical result or result under stated assumptions).
 - **Slides** about the results: `econ-present`.

@@ -57,11 +57,9 @@ Pick the most illuminating one or two:
 
 Do not flatten contested issues into fake consensus or fake equivalence. Separate what follows within a model from whether the model describes reality. If the student asks for a particular economist's view or a current empirical fact, verify it or say it is unverified.
 
-## Make the learning stick
+## Answer "why" with the reason
 
-1. **Answer first.** The first one or two sentences answer the question asked. For "why is this true?", the direct answer is the key reason in one sentence, not a restatement of the claim.
-2. **End with the economic meaning.** One plain sentence: which margin trades off against which, who responds, in which direction. If that sentence cannot be written, the explanation is not finished.
-3. **Anchor with a tiny example when the abstraction is hard.** Two periods, two agents or round numbers. Choose values that satisfy the model's assumptions, label them as illustrative, and check that the example reproduces the general result rather than a special case.
+For "why is this true?", the direct answer is the key reason in one sentence, not a restatement of the claim. When the abstraction is hard, anchor it with a tiny example as in [Derive](https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/econ-learn/tasks/explain-derive.md) (section "check-the-intuition").
 
 ## Common traps
 
