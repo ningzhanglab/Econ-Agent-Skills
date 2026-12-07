@@ -35,7 +35,7 @@ Use for lecture notes, a handout, a study guide or handbook, exam preparation, o
 **Connect the steps.**
 
 - **At the start,** one roadmap: the question, the steps posed as questions, and what the reader will be able to do. For several lectures it can be a one-page map or table: each lecture, its question, its example and how it leads to the next. Do not repeat a roadmap box at the start of each chapter.
-- **Between steps,** a connecting passage: what the last step left open and how the next answers it. If two steps could swap without changing a word, the connection is missing.
+- **Between steps,** a connecting passage, natural as in a good lecture: the next step grows out of what the last one left open, in ordinary prose, not a stock line such as "In the previous section we saw…". The same holds between chapters. If two steps could swap without changing a word, the connection is missing.
 - **Check-yourself questions** where they help: a few, each changing one parameter or assumption and asking what changes and why, with short answers after them. They test the idea, not a derivation the text left out.
 - **At the end,** a recap that shows how the steps fit together, so the reader can retell the story, plus the one limitation that matters.
 

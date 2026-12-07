@@ -55,6 +55,7 @@ PREFERENCES = {
         "Problem, idea, worked example, picture, formula",
         "Define every term and symbol at first use",
         "**Between steps,** a connecting passage",
+        "natural as in a good lecture",
         "Place each figure beside its explanation",
         "A step is a core idea on the storyline, not every term",
         "make the reader understand, not to write a book",
