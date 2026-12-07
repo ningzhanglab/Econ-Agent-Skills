@@ -4,6 +4,8 @@ A short, chronological summary of meaningful changes to the Econ Agent Skills re
 
 ## Unreleased
 
+- **Fixed (econ-learn, whole-skill review):** seven conflicts or stale phrases fixed (hand example, a handout's lecture errors in Reading sources, labels by layout in `SKILL.md`, the proof-order exception, Figure Index only on need, a stale Why pointer, the undefined "Handbook") and nine repetitions removed (quick-step rule, indexes Default, check-yourself, the formula-opening rule, the Solve course-rules Default, generic text in the Time Series and Figures guides). [Review fixes](logs/2026-12-07-econ-learn-review-fixes.md).
+
 - **Changed (econ-learn study, at the user's request):** handouts default to the big idea first: what each idea is for, how it works and when it applies, with only the formulas the reader needs, short or omitted derivations (full ones in a detailed handout), no chapter opening with a formula, and generous figures and tiny hand examples. Check-yourself questions test the idea. The detailed handout is the medium level, close to the lecture's derivations, made on request and by default for a written exam review. [Big idea first](logs/2026-12-07-study-big-idea-first.md).
 
 - **Changed (econ-learn study, at the user's request):** a lecture built around its own example leads its chapter with that example even when the main example fits; the main example appears briefly for comparison and the roadmap names both. An incidental lecture example is only pointed to. [Lecture's own example](logs/2026-12-07-study-lecture-own-example.md).

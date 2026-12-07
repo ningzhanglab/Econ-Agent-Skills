@@ -9,7 +9,6 @@ The standard is **same notation + the same or an equivalent valid Slide method +
 - **Plain wording:** state the answer directly. No filler openers or closers ("it is worth noting", "this highlights"), no "not just X but Y" contrasts, no stressing words that add nothing, and no repeating the conclusion. When the student asks to remove AI traces, hand the written text to `econ-write`; it changes wording only, never the equations, notation, numbers or steps.
 - **Submission rules:** when the solution is a file to hand in, the assignment's own instructions decide its format, filename and attachments (for example, "attach the computer output"). Add no section it does not ask for.
 - **What goes in the file:** the solution, with its own caveats (a criterion that disagrees, a test's weakness), plus any AI-use disclosure the course requires. Notes on the work itself (which files were read, what a tool could not open) are reported in chat, not in the submission.
-- **Course rules:** follow the course's AI-use, collaboration and student-only work rules.
 
 A worked example, as a hypothetical style reference: [omitted variable bias](../examples/omitted-variable-homework-example.md).
 

@@ -28,7 +28,7 @@ These five hold in every Econ Agent Skill, whatever the task.
 In this skill that means:
 
 - **Notation is locked to the source.** Use the relevant source passage and its assumptions. Keep variants that look interchangeable, because they may carry different meanings: $c$ versus $C$, $\beta$ versus $\delta$, $k'$ versus $k_{t+1}$, $\mathbb{E}_t$ versus $\mathbb{E}$. Do not normalize indices, rename a discount factor or swap an equality for an inequality. When an outside source uses another symbol, say the mapping once and keep the source's symbol. A new object the source does not name gets a fresh symbol, labeled as an auxiliary definition.
-- **Three labels:** *Slide states* (or *Paper states*, *Screenshot shows*) for what is visible in the source; *Derived from it* for what follows under stated assumptions; *Additional perspective* for textbook variations, outside findings and analogies. Do not attribute the last two to the lecturer or author, and do not invent the lecturer's intent or impersonate a real professor.
+- **Three labels:** *Slide states* (or *Paper states*, *Screenshot shows*) for what is visible in the source; *Derived from it* for what follows under stated assumptions; *Additional perspective* for textbook variations, outside findings and analogies. Do not attribute the last two to the lecturer or author, and do not invent the lecturer's intent or impersonate a real professor. In a handout or study guide the three are shown by layout ([Study](tasks/study.md#write-for-understanding)).
 - **A figure not viewed is not described.** If the answer depends on a page that could not be read, name the page, ask for a screenshot of that one page, and meanwhile teach what is verified.
 - **An inconsistent source is shown as written.** Reproduce the expression, state the suspected issue separately, and explain both readings where that helps. A handout or study guide follows its own rule instead ([Study](tasks/study.md#write-for-understanding)).
 - **Watch for the textbook form:** a familiar formula replacing what the lecturer wrote is the usual way a silent change gets in.
@@ -64,21 +64,21 @@ The user's instruction in the conversation overrides any default here or in a ta
 
 ## Choose the mode
 
-Each request has one mode, set by what the student wants to take away. The kind of source (a lecture, a paper, a screenshot, a bare term or none) does not set the mode; it sets how the source is read and labeled (the guides below). Open only what the request needs. A quick step needs nothing beyond this page.
+Each request has one mode, set by what the student wants to take away. The kind of source (a lecture, a paper, a screenshot, a bare term or none) does not set the mode; it sets how the source is read and labeled (the guides below). Open only what the request needs.
 
 | Mode | The student wants | Open | Finished when |
 | --- | --- | --- | --- |
 | `explain` | one point understood: a term, a screenshot, a step, why something holds, a derivation or proof, a paper or part of one, how two lectures connect | [Explain](tasks/explain.md), only the section the question needs; a quick step on a source in view needs nothing more | the student could say it back and knows when it holds |
 | `solve` | a problem solved: a Homework problem, a past-exam question, a coding problem set | [Solve](tasks/solve.md) | the steps can be reproduced and the reusable method is named |
 | `check` | their own answer, understanding or course code judged, or practice questions ("quiz me") | [Check](tasks/check.md) | the student has what they need to find the fix themselves |
-| `study` | a whole block learned: lecture notes, a handout, a study guide, a Handbook, exam preparation (in chat or as a review), teaching a topic from zero | [Study](tasks/study.md) | a variant of the target task can be solved from the text alone |
+| `study` | a whole block learned: lecture notes, a handout, a study guide or handbook, exam preparation (in chat or as a review), teaching a topic from zero | [Study](tasks/study.md) | a variant of the target task can be solved from the text alone |
 | `course` | a course organized or indexed, saved maps resumed, a study-session log | [Course](tasks/course.md), [Learning log](tasks/learning-log.md) | the map or log serves the next request |
 
 A request that brings the student's own work is `check`; one that asks for a document to learn from is `study`. Any file to be created or saved also follows [Deliver a file](tasks/deliver-file.md).
 
 **`explain` opens with the answer.** The first one or two sentences answer the question asked, in the source's notation; then comes the mechanism or derivation that makes it true.
 
-A guide is opened only for its situation. A bare term, a quick step, or a question answered from text already in view needs none.
+A guide is opened only for its situation.
 
 | Situation | Guide |
 | --- | --- |

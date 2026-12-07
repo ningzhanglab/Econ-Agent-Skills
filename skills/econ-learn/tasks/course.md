@@ -4,7 +4,6 @@ Use when the user provides a semester's collection of materials, asks for a cour
 
 ## Defaults
 
-- **Indexes:** none is mandatory. A Course Map, Lecture Index, Notation Registry, Homework Map, Figure Index or Course State is made only when it helps the task or the user asks.
 - **Depth during onboarding:** inventory and map, not deep commentary on every page.
 - **Saved files:** only when requested, in the course's output folder as [Deliver a file](deliver-file.md) describes, private, never a public repository.
 

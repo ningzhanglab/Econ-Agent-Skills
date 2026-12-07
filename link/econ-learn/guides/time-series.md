@@ -4,15 +4,6 @@
 
 This guide is optional, not a fixed teaching script. Use it only when a Time Series question benefits from domain-specific reasoning. It applies to statistics and econometrics; do not force economic or causal interpretations onto a statistical result.
 
-## Start from the real learning task
-
-Identify what the user is trying to understand: an intuition, one notation sign, a derivation, interpretation of a plot, comparison of models, analysis of software output, an assignment, exam preparation, or a larger lesson. Match the depth, prerequisites, representation and level of explanation to the current request and the material actually available.
-
-- For a narrow technical question, answer directly and justify the decisive step.
-- For a conceptual or multi-step question, motivate the statistical object, define what matters, derive the relevant relationships and interpret the result with a useful example or visual when it improves understanding.
-- For a requested course lesson, keep the instructor's verified sequence while bridging important prerequisites if needed.
-- The order of intuition, example, definition, derivation and graph follows the question, and so do the starting level and the length. Correctness, clarity and source fidelity matter more than any format.
-
 ## Domain-specific reasoning checks
 
 Apply only the checks relevant to the actual problem, and retain the source's symbols and conventions.
@@ -43,8 +34,6 @@ These are general time-series results, not claims about the lecture. Use them as
 
 ## Sources, examples and assignments
 
-Follow [Reading sources](https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/econ-learn/guides/reading-sources.md), [Derive](https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/econ-learn/tasks/explain.md) (section "how-is-it-derived"), [Figures](https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/econ-learn/guides/figures.md) and [Solve](https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/econ-learn/tasks/solve.md). Determine source roles from the actual course: verified syllabus/order, authoritative instructor materials, specific assignments and any supplemental notes. Do not infer chronology solely from filenames.
-
-Keep the professor's stated result distinct from your derivation, any apparent correction, and a newly constructed example. Original figures require inspection; example figures and computed results need explicit provenance. Respect verified assignment constraints and the user's requested detail.
+Determine source roles from the actual course (verified syllabus and order, instructor materials, assignments, supplemental notes); do not infer chronology from filenames alone.
 
 Materials generated earlier for a course (a handbook, a study guide) are learning aids, not authority over the original lectures, and one course's conventions do not carry over to another.

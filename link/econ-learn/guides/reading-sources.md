@@ -26,7 +26,7 @@ Keep an internal ledger when the notation is dense:
 
 When slides use macro aliases for symbols, resolve the definitions before asserting notation; leave unresolved aliases as such.
 
-**Re-read every displayed formula against the source before delivering.** In a requested file or a long answer, go through the displayed formulas one by one with the source open and compare symbols, indices, signs and limits. Where a formula differs from the source, restore the source's version, or keep the other and say so beside the formula and in the list of suspected errors. This check is for delivered documents and long derivations, not for a one-line answer that quotes a single equation.
+**Re-read every displayed formula against the source before delivering.** In a requested file or a long answer, go through the displayed formulas one by one with the source open and compare symbols, indices, signs and limits. Where a formula differs from the source, restore the source's version, or keep the other and say so beside the formula and in the list of suspected errors. In a handout or study guide, [Study](https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/econ-learn/tasks/study.md) (section "write-for-understanding")'s rule for an error in the lecture applies instead. This check is for delivered documents and long derivations, not for a one-line answer that quotes a single equation.
 
 ## Images, PDFs and Word files
 

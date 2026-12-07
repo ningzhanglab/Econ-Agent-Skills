@@ -2,7 +2,7 @@
 
 ## Visual-first when it helps
 
-Mathematics, economic intuition and diagrams are complementary teaching tools. Do not require prose or equations to fail before considering a figure. Proactively ask whether visualizing the mechanism would help; there is no figure minimum or maximum. Create a new chart only when it adds pedagogical value, not decorative variety.
+Consider a figure proactively, as How to teach says; create a new chart only when it adds pedagogical value, not decorative variety. The usual fits:
 
 - **Short algebra or notation repair:** usually answer directly; a diagram may distract.
 - **Constraints, intertemporal trade-offs, corner solutions, policy and value functions, comparative statics, welfare, market clearing:** consider a correctly annotated graph or qualitative schematic.
@@ -27,7 +27,7 @@ For tables, preserve labels, sample definitions, units, signs, significance conv
 
 1. Inspect the original image files when accessible. In TeX sources, inspect the referenced `\includegraphics` assets, nested inputs and the actual course folder.
 2. If a referenced image is unavailable, check the corresponding rendered lecture handout PDF page; presenter PDFs may differ. Do not infer page numbers from TeX frame indices.
-3. When a reusable record helps (a whole lecture, a Handbook, course onboarding), list the figures in a source-grounded [Figure Index](../templates/figure-index.md); a focused question does not need one. The optional [figure inventory helper](../scripts/inventory_tex_figures.py) finds static references but cannot see image content.
+3. When a reusable record helps (a study guide, course onboarding), list the figures in a source-grounded [Figure Index](../templates/figure-index.md); a focused question does not need one. The optional [figure inventory helper](../scripts/inventory_tex_figures.py) finds static references but cannot see image content.
 4. If the original asset and the rendered PDF are both inaccessible, record the figure as not viewed or blocked. A new independent schematic may still be used to teach the model, but it must not pretend to reproduce the unseen source plot.
 
 ## Label generated visuals correctly

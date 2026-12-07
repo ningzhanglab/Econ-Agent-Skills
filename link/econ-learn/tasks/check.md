@@ -21,7 +21,7 @@ Use when the student brings their own work on course material and wants it judge
 
 ## "Is my understanding right?"
 
-Split the student's statement into its claims. Say which hold, which do not, and which hold only under a condition the student left out, and why, in the source's notation. Do not restate the whole concept; the [Why](https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/econ-learn/tasks/explain.md) (section "why-does-it-hold") page is for that, when the student asks.
+Split the student's statement into its claims. Say which hold, which do not, and which hold only under a condition the student left out, and why, in the source's notation. Do not restate the whole concept; that is [Explain](https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/econ-learn/tasks/explain.md) (section "why-does-it-hold"), when the student asks.
 
 ## Code
 
