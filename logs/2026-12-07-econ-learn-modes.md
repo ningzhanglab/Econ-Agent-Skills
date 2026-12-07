@@ -59,7 +59,7 @@ The user proposed regrouping the skill by direction (homework, questions, handou
 | File / syntax inspection | Pass | Re-read the changed pages and links |
 | Automated structural validation | Pass | `python3 tools/check_all.py`: build, structural validation, unit tests and whitespace all pass |
 | Templates compile | Pass | English template with `latexmk -pdf`, Chinese with `latexmk -xelatex` |
-| Real slide / domain evaluation | Not run | No request has been run with these pages; cases 61–62 and route cases 9–10 are written but not run |
+| Real slide / domain evaluation | Not run at commit time | Run afterwards: see [the evaluation log](2026-12-07-econ-learn-modes-evaluation.md) |
 | GitHub Actions or other CI | See PR | Runs on the pull request |
 
 ## Known limitations and risks
