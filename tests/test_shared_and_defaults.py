@@ -45,6 +45,7 @@ PREFERENCES = {
         "the text uses the corrected form, marked",
         "switch only when it lacks a feature the chapter needs",
         "Depth: the big idea first",
+        "Use figures, tables and worked examples generously",
         "Simplify the wording, never the result",
         "Skip a part that does not fit",
         "No chapter opens with a formula or a theorem",

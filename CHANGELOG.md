@@ -4,6 +4,8 @@ A short, chronological summary of meaningful changes to the Econ Agent Skills re
 
 ## Unreleased
 
+- **Changed (econ-learn study, at the user's request):** figures, tables and worked examples are used generously, planned per mechanism, comparison and idea; the remaining fixed pieces are loosened (the opening orients rather than following a set form, the recap's limitation only where one matters, the main example only where it fits, a second example and the per-turn variant question no longer fixed). [Visuals and loose structure](logs/2026-12-07-study-visuals-loose-structure.md).
+
 - **Changed (econ-learn study, at the user's request):** transitions between steps and chapters read naturally, as in a good lecture: the next step grows out of what the last left open, without stock lines. [Natural transitions](logs/2026-12-07-study-natural-transitions.md).
 
 - **Changed (econ-learn study, at the user's request):** the handout rules go back to the short version that produced the preferred handout, keeping every preference the user set; the `study` route bundles the Figures and Reading sources guides again (figures had dropped after they became links); the newcomer check no longer adds left-out derivations back; illustrative numbers stay in the step, not in an Aside. The page is now habits, not a checklist: parts of a step are skipped when they do not fit, check-yourself questions and the Notes check appear only where they help, and a handout no longer gets the formula-by-formula re-check (understanding, not auditing the lecture). [Back to short rules](logs/2026-12-07-study-back-to-short-rules.md).
