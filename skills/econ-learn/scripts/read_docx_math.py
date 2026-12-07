@@ -14,8 +14,11 @@ Standard library only; the source file is opened read-only and never changed.
 
 What it cannot do:
 - Pictures and older embedded equation objects are images. They are marked
-  [IMAGE name] or [EMBEDDED OBJECT name] and must be viewed before anything is
-  said about them. The summary line on stderr counts them.
+  [IMAGE name], [EQUATION OBJECT name] (legacy Equation Editor or MathType,
+  usually a WMF preview) or [EMBEDDED OBJECT name] and must be viewed before
+  anything is said about them. Handwritten ink is marked [INK] and counted
+  apart: it is pen annotation, not missing typed math. The summary line on
+  stderr counts each kind.
 - The output is a reading aid, not typeset mathematics. Fractions print as
   (num)/(den), matrices as [matrix: a & b ; c & d]. Check a few equations
   against a rendered PDF of the same file when one exists.
@@ -35,6 +38,8 @@ M = "{http://schemas.openxmlformats.org/officeDocument/2006/math}"
 R = "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}"
 A = "{http://schemas.openxmlformats.org/drawingml/2006/main}"
 V = "{urn:schemas-microsoft-com:vml}"
+O = "{urn:schemas-microsoft-com:office:office}"
+MC = "{http://schemas.openxmlformats.org/markup-compatibility/2006}"
 
 ACCENTS = {
     "̂": "\\hat", "^": "\\hat",
@@ -129,6 +134,16 @@ class _Reader:
         self.equations = 0
         self.images = 0
         self.objects = 0
+        self.equation_objects = 0
+        self.ink = 0
+
+    @staticmethod
+    def _is_ink(node: ET.Element) -> bool:
+        return any(e.tag.endswith("}contentPart") or e.tag == O + "ink" for e in node.iter())
+
+    def _object_name(self, node: ET.Element) -> str:
+        data = node.find(".//" + V + "imagedata")
+        return self.relationships.get(data.get(R + "id"), "?") if data is not None else "?"
 
     def _walk(self, node: ET.Element, out: list[str]) -> None:
         for c in node:
@@ -137,6 +152,17 @@ class _Reader:
                 for one in maths:
                     self.equations += 1
                     out.append(" $" + math_to_text(one) + "$ ")
+            elif c.tag == MC + "AlternateContent" and self._is_ink(c):
+                self.ink += 1
+                out.append(" [INK] ")
+            elif c.tag.endswith("}contentPart") or (c.tag == W + "pict" and self._is_ink(c)):
+                self.ink += 1
+                out.append(" [INK] ")
+            elif c.tag == W + "object" and any(
+                (e.get("ProgID") or "").startswith(("Equation", "MathType")) for e in c.iter(O + "OLEObject")
+            ):
+                self.equation_objects += 1
+                out.append(" [EQUATION OBJECT " + self._object_name(c) + "] ")
             elif c.tag == W + "t":
                 out.append(c.text or "")
             elif c.tag == W + "tab":
@@ -170,7 +196,7 @@ class _Reader:
 
 
 def read_docx(path: str | Path) -> tuple[str, dict[str, int]]:
-    """Return (text, counts) where counts has equations, images and embedded_objects."""
+    """Return (text, counts): equations, images, embedded_objects, equation_objects and ink."""
     with zipfile.ZipFile(path) as archive:
         relationships: dict[str, str] = {}
         if "word/_rels/document.xml.rels" in archive.namelist():
@@ -183,7 +209,8 @@ def read_docx(path: str | Path) -> tuple[str, dict[str, int]]:
     if body is not None:
         reader.block(body, lines)
     text = re.sub(r"\n{3,}", "\n\n", "\n".join(lines))
-    counts = {"equations": reader.equations, "images": reader.images, "embedded_objects": reader.objects}
+    counts = {"equations": reader.equations, "images": reader.images, "embedded_objects": reader.objects,
+              "equation_objects": reader.equation_objects, "ink": reader.ink}
     return text, counts
 
 
@@ -202,8 +229,9 @@ def main() -> int:
     else:
         sys.stdout.write(text + "\n")
     print(
-        f"{counts['equations']} equation(s) read; {counts['images']} image(s) and "
-        f"{counts['embedded_objects']} embedded object(s) NOT read and need viewing.",
+        f"{counts['equations']} equation(s) read; {counts['equation_objects']} equation object(s), "
+        f"{counts['images']} image(s) and {counts['embedded_objects']} other embedded object(s) NOT read "
+        f"and need viewing; {counts['ink']} handwritten ink annotation(s) skipped.",
         file=sys.stderr,
     )
     return 0
