@@ -46,6 +46,8 @@ PREFERENCES = {
         "the text uses the corrected form, marked",
         "Switch only when it lacks a feature the chapter needs",
         "Depth: the big idea first",
+        "Do not compress to save space",
+        "the idea of a proof is part of the big idea",
         "Use figures, tables and worked examples generously",
         "Simplify the wording, never the result",
         "Skip a part that does not fit",
