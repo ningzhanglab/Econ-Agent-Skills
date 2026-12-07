@@ -4,6 +4,8 @@ A short, chronological summary of meaningful changes to the Econ Agent Skills re
 
 ## Unreleased
 
+- **Changed (econ-learn study, at the user's request):** the handout rules go back to the short version that produced the preferred handout, keeping every preference the user set; the `study` route bundles the Figures and Reading sources guides again (figures had dropped after they became links); the newcomer check no longer adds left-out derivations back; illustrative numbers stay in the step, not in an Aside. [Back to short rules](logs/2026-12-07-study-back-to-short-rules.md).
+
 - **Fixed (econ-learn study):** simplifying a handout never drops a condition the result needs (a trim had removed this, and a generated handout lost a theorem's condition); before switching examples, check whether the course applies the main example to the chapter's topic; a hypothetical gist-first step in `examples/` calibrates the default style. [Conditions and example](logs/2026-12-07-study-conditions-and-example.md).
 
 - **Added (econ-learn templates, at the user's request):** both notes templates define the study-guide boxes, `derivation`, `aside`, `\notesmark` and `notescheck`, so handouts look the same each time; the English notes template is now `econ-learn`'s own rather than a copy of the shared handout template. [Template boxes](logs/2026-12-07-notes-template-study-boxes.md).
