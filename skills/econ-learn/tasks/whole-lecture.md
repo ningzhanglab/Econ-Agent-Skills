@@ -5,10 +5,13 @@
 - **Reader:** someone meeting the topic for the first time, who knows the course's prerequisites but not this material, unless the user names another reader. Such a reader must be able to follow the document from start to finish without outside help.
 - **Order:** the instructor's order across blocks; inside a block, the order in which a newcomer can follow it (below).
 - **Each block says where it is heading** (its main result, in words) at its start, then builds to it step by step.
-- **Included:** only relevant Homework, extensions and self-checks. No fixed length, chapter structure or section list.
+- **Length:** usually a few pages per lecture; go longer only when the material truly needs it or the user asks. No fixed chapter structure or section list.
+- **Included:** only relevant Homework, extensions and self-checks.
 - **As a file:** only when asked. Follow the [requested documents default](../SKILL.md#defaults) and use XeLaTeX for the Chinese notes template.
 
 ## Write for understanding
+
+**The job is to make the reader understand, not to write a book.** Every rule below serves that. When a rule would add length without adding understanding, leave it out: brevity wins.
 
 Lecture notes, a handout or a study guide teach; they are not a summary, an overview or a glossary. The backbone is **a sequence of steps with connecting parts**: the reader climbs one step at a time, each step uses only what earlier steps built, and a connecting passage between steps says why the next one is needed. A newcomer cannot learn from a page that states every result at once, or from entries of the form "term: meaning, formula, example". Organize by model blocks, not by slide, and do not replace a course with a file inventory.
 

@@ -38,6 +38,8 @@ PREFERENCES = {
         "Between steps,** a connecting passage",
         "Place each figure beside its explanation",
         "A step is a core idea on the storyline, not every term",
+        "make the reader understand, not to write a book",
+        "usually a few pages per lecture",
         "the steps posed as questions",
     ],
     "econ-learn/tasks/deliver-file.md": [
