@@ -1,6 +1,6 @@
 # A Whole Course: Navigation and Onboarding
 
-Use when the user provides a semester's collection of materials, asks for a course overview or wants saved maps reused. A question about how two lectures connect is [Cross-lecture](cross-lecture.md). A focused question about an available slide never needs onboarding first. A study guide or handout that teaches the course's ideas is written by [Whole lecture](whole-lecture.md#write-for-understanding), even when it spans many lectures; this page only maps the material it draws on.
+Use when the user provides a semester's collection of materials, asks for a course overview or wants saved maps reused. A question about how two lectures connect is [Cross-lecture](cross-lecture.md). A focused question about an available slide never needs onboarding first. A study guide or handout that teaches the course's ideas is written by [Whole lecture](whole-lecture.md#write-for-understanding), even when it spans many lectures; this page only maps the material it draws on. For a student learning the whole course, see [Whole lecture](whole-lecture.md#more-depth-teaching-from-zero-or-a-whole-course).
 
 ## Defaults
 

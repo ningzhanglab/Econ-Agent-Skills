@@ -40,6 +40,7 @@ PREFERENCES = {
         "A step is a core idea on the storyline, not every term",
         "make the reader understand, not to write a book",
         "usually a few pages per lecture",
+        "The same procedure scales; only the amount per step changes",
         "the steps posed as questions",
     ],
     "econ-learn/tasks/deliver-file.md": [

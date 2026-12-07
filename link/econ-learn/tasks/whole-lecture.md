@@ -51,9 +51,13 @@ When a course has Homework, read the relevant problem alongside its lecture when
 3. Slides define the model and the local notation. Homework may use another parameterization: map it explicitly, and where the two genuinely differ, say so and what it changes.
 4. Label whether a question actually appears in the Homework, is inferred from its structure, or is an extra exercise; do not claim to have read solutions that were not accessible. If no relevant Homework is accessible, teach from the verified Slides without pretending to have reviewed assignments.
 
-## Teaching from zero
+## More depth, teaching from zero, or a whole course
 
-[Write for understanding](#write-for-understanding) applies with more weight: the storyline starts lower, missing prerequisites become steps of their own in the lecture's notation, and each intermediate step is justified before the general PhD-level claims.
+The same procedure scales; only the amount per step changes. Understanding still sets the length.
+
+- **A detailed handout:** the same steps and storyline, with every derivation written out, a second worked example for the one or two hardest ideas, and a few check-yourself questions at the end of a step, answers collected at the back of the document.
+- **Teaching from zero:** the storyline starts lower: missing prerequisites become steps of their own in the lecture's notation, and each intermediate step is justified before the general PhD-level claims.
+- **Learning a whole course:** first a one-page [Course Map](https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/econ-learn/templates/course-map.md) as the roadmap of the course: the question each lecture answers and how each builds on the last, mapped as [Course](https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/econ-learn/tasks/course.md) describes. Then one handout per lecture, in the instructor's order, each following this page. Each handout opens by recalling, in a sentence or two, what the previous lecture gave the reader, and carries the course's running example forward where the source allows. Deliver them one lecture at a time unless the user asks for all at once.
 
 ## Coverage
 
