@@ -45,6 +45,7 @@ PREFERENCES = {
         "Label by layout, explained once",
         "the text uses the corrected form, marked",
         "Switch only when the main example lacks a feature",
+        "When a lecture is built around its own example",
         "a marked derivation box right after the step",
         "not a summary, an overview or a glossary",
         "a sequence of steps with connecting parts",

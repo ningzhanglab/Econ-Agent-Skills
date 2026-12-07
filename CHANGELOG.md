@@ -4,6 +4,8 @@ A short, chronological summary of meaningful changes to the Econ Agent Skills re
 
 ## Unreleased
 
+- **Changed (econ-learn study, at the user's request):** a lecture built around its own example leads its chapter with that example even when the main example fits; the main example appears briefly for comparison and the roadmap names both. An incidental lecture example is only pointed to. [Lecture's own example](logs/2026-12-07-study-lecture-own-example.md).
+
 - **Changed (econ-learn study, at the user's request):** in a handout, source labels are set by layout and explained once (unmarked = the lecture, derivation box = derived, Aside = added); a checked error in the lecture is corrected in the text with a footnote mark, and each chapter's Notes check gives the lecture's form, the correction and the reason; one main example runs through as many chapters as it fits and is switched only for a missing feature, with the reason given and each chapter's example in the roadmap. [Labels, errors, main example](logs/2026-12-07-study-labels-errors-main-example.md).
 
 - **Changed (econ-learn study, at the user's request):** handouts stay readable for a newcomer under the guarantees: the guarantees decide what is said, not how it is taught; the running example prefers the course's own data, output or worked example; source labels go at the switches, not on every sentence, with a suspected error noted beside its expression; long algebra goes in a derivation box after its step, and the check-yourself test counts those boxes. The `study` route links the Figures and Reading sources guides instead of bundling them (about 6,100 to 5,100 words). [Readable handouts](logs/2026-12-07-study-readable-for-newcomers.md).
