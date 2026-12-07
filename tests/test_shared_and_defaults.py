@@ -37,6 +37,8 @@ PREFERENCES = {
         "Define every term and symbol at first use",
         "Between steps,** a connecting passage",
         "Place each figure beside its explanation",
+        "A step is a core idea on the storyline, not every term",
+        "the steps posed as questions",
     ],
     "econ-learn/tasks/deliver-file.md": [
         "a matching editable `.tex` and compiled `.pdf`",
