@@ -44,7 +44,6 @@ ROUTES = (
      "econ-learn", ("tasks/check.md",)),
     ("study", "Lecture notes, a handout, a study guide, exam prep, or learning from zero",
      "econ-learn", ("tasks/study.md", "tasks/deliver-file.md",
-                    "guides/figures.md", "guides/reading-sources.md",
                     "templates/simple-notes.tex", "templates/simple-notes-cn.tex")),
     ("course", "Mapping a course, or a study log",
      "econ-learn", ("tasks/course.md", "tasks/learning-log.md", "tasks/deliver-file.md",
@@ -68,7 +67,8 @@ ROUTES = (
 LINKED_ONLY = {
     "econ-learn": ("guides/macroeconomics.md", "guides/microeconomics.md",
                    "guides/econometrics.md", "guides/time-series.md",
-                   "guides/finance.md", "guides/math-camp.md"),
+                   "guides/finance.md", "guides/math-camp.md",
+                   "guides/figures.md", "guides/reading-sources.md"),
 }
 
 # Relative Markdown links. Leave web links and anchors on the current page alone.

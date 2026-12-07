@@ -99,7 +99,8 @@ class LinkEditionTests(unittest.TestCase):
 
     def test_homework_route_links_each_field_guide(self):
         homework = (ROOT / "link/route/solve.md").read_text(encoding="utf-8")
-        for rel in le.LINKED_ONLY["econ-learn"]:
+        fields = ("macroeconomics", "microeconomics", "econometrics", "time-series", "finance", "math-camp")
+        for rel in (f"guides/{field}.md" for field in fields):
             self.assertNotIn(f"## Included: {rel}", homework)
             self.assertIn(f"{le.RAW_BASE}/link/econ-learn/{rel}", homework)
 
