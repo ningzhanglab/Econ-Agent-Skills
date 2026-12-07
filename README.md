@@ -215,7 +215,7 @@ Econ-Agent-Skills/
 └── logs/        dated development logs (not student learning logs)
 ```
 
-- After any edit under `skills/` or `shared/`, run `python3 tools/check_all.py`. It copies `shared/` into the skills, rebuilds `link/` and the router block above, then runs validation, the unit tests and a whitespace check. A new task page or guide must be added to a route in `ROUTES` in `tools/build_link_editions.py`; a test fails otherwise.
+- After any edit under `skills/` or `shared/`, run `python3 tools/check_all.py`. It copies `shared/` into the skills, rebuilds `link/` and the router block above, then runs validation, the unit tests and a whitespace check. It ends by listing generated files that differ from the last commit: commit them with the sources, or CI fails. A new task page or guide must be added to a route in `ROUTES` in `tools/build_link_editions.py`; a test fails otherwise.
 - The [link/](link/) pages are generated: one per kind of request in [link/route/](link/route/), the index [link/econ-skills.md](link/econ-skills.md), and one main page per skill as a fallback.
 - `python3 tools/list_defaults.py` prints every default.
 - [AGENTS.md](AGENTS.md) says where a change goes and how to record it; [DESIGN_V2.md](DESIGN_V2.md) explains the layout ([DESIGN_V1.md](DESIGN_V1.md) is history). Changes are summarized in [CHANGELOG.md](CHANGELOG.md), with details in [logs/](logs/README.md).

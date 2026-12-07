@@ -6,6 +6,8 @@ Usage:
   python3 tools/check_all.py --check  # same, but fail instead of rewriting stale copies (CI)
 
 Each step's outcome is printed; the exit status is nonzero if any step failed.
+Without --check, it then lists generated files that differ from the last commit,
+so they are committed together with the sources that produced them.
 Standard library only.
 """
 from __future__ import annotations
@@ -15,6 +17,33 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
+
+
+def generated_paths() -> list[Path]:
+    """Files written only by the generators: whole-file shared copies and link/ pages.
+
+    SKILL.md and README.md are left out: they are also edited by hand.
+    """
+    import build_link_editions
+    import sync_shared
+
+    copies = [sync_shared.SKILLS / target
+              for targets in sync_shared.FILES.values() for target in targets]
+    return sorted(set(copies) | set(build_link_editions.generated_pages())
+                  | set(build_link_editions.OUT.rglob("*.md")))
+
+
+def uncommitted(paths: list[Path], root: Path = ROOT) -> list[str]:
+    """Paths among `paths` that differ from HEAD, are untracked or were deleted."""
+    if not paths:
+        return []
+    rel = [str(p.relative_to(root)) for p in paths]
+    result = subprocess.run(["git", "status", "--porcelain", "--untracked-files=all", "--", *rel],
+                            cwd=root, capture_output=True, text=True)
+    if result.returncode != 0:
+        return []
+    return sorted(line[3:] for line in result.stdout.splitlines() if line.strip())
 
 
 def steps(check_only: bool) -> list[tuple[str, list[str]]]:
@@ -39,6 +68,12 @@ def main(argv: list[str] | None = None) -> int:
             failed.append(name)
             print((result.stdout + result.stderr).rstrip()[-4000:])
     print("All checks passed." if not failed else f"Failed: {', '.join(failed)}")
+    if not check_only:
+        pending = uncommitted(generated_paths())
+        if pending:
+            print(f"NOTE  {len(pending)} generated file(s) differ from the last commit; "
+                  "commit them with their sources, or CI's --check fails:")
+            print("\n".join(f"  {path}" for path in pending))
     return 1 if failed else 0
 
 

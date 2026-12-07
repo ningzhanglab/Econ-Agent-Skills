@@ -4,6 +4,8 @@ A short, chronological summary of meaningful changes to the Econ Agent Skills re
 
 ## Unreleased
 
+- **Fixed (repository tools):** `efcdf11` changed the link generator without committing the regenerated `link/` pages, so CI's `build_all.py --check` failed on `main` while `tools/check_all.py` passed locally (it rebuilds first). The pages are regenerated, and `check_all.py` now ends with a note listing generated files (link pages and whole-file shared copies) that differ from the last commit. [Uncommitted generated files](logs/2026-12-07-check-all-uncommitted-generated.md).
+
 - **Fixed (econ-learn, whole-skill review):** the Codex/OpenAI agent card no longer frames every request as an explanation (it named only explaining and prompted "answer first, then the missing bridge"); numerical-methods detail from one kind of course moved from the general Explain page to the Macroeconomics guide; in a statistics course an explanation closes with the statistical meaning when there is no economic one; stale "Derive" and "Connect" link labels renamed. [Review fixes](logs/2026-12-07-econ-learn-review-agent-card-numerics.md).
 
 - **Changed (econ-learn study, at the user's request):** the Length Default only says not to compress (no page reference, no picture and example required per idea); in a theory course the idea of a proof counts as part of the big idea, with the full proof in a derivation box or the detailed handout; the main-question example adds a theory question. [Length and theory courses](logs/2026-12-07-study-length-theory-courses.md).
