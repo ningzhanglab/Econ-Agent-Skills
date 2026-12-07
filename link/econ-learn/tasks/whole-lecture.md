@@ -31,7 +31,7 @@
 
 **Connect the steps.**
 
-- **One roadmap, at the start of the document:** the question, the steps posed as questions, and what the reader will be able to do. No results yet. For a multi-lecture guide, make it a one-page visual map or table: each lecture, the question it answers and how it leads to the next. Do not repeat a roadmap box at the start of each chapter.
+- **One roadmap, at the start of the document:** the question, the steps posed as questions, and what the reader will be able to do. No results yet. For a multi-lecture guide, make it a one-page visual map or table: each lecture, the question it answers and how it leads to the next. This is the only opening: when the course has an overview diagram (such as a modeling cycle), combine it with the chapter table on that one page, never as a second opening figure. Do not repeat a roadmap box at the start of each chapter.
 - **Between steps,** a connecting passage: what the last step left open and how the next answers it. If two sections could swap without changing a word, the connection is missing.
 - **At the end of each chapter** of a multi-chapter guide: the key idea in one or two sentences, two or three check-yourself questions with their answers, and a bridge to the next chapter.
 - **One recap, at the end of the document,** that shows how the steps fit together, so the reader can retell the story, plus the one limitation that matters. Link a verified Homework task or another lecture ([Cross-lecture](https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/econ-learn/tasks/cross-lecture.md)) where it helps.

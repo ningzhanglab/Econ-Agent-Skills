@@ -44,6 +44,7 @@ PREFERENCES = {
         "one connected guide, one chapter per lecture",
         "Do not repeat a roadmap box at the start of each chapter",
         "make it a one-page visual map or table",
+        "never as a second opening figure",
         "the steps posed as questions",
     ],
     "econ-learn/tasks/deliver-file.md": [
