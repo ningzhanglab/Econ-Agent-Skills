@@ -4,7 +4,7 @@ A short, chronological summary of meaningful changes to the Econ Agent Skills re
 
 ## Unreleased
 
-- **Changed (econ-learn study, at the user's request):** the handout rules go back to the short version that produced the preferred handout, keeping every preference the user set; the `study` route bundles the Figures and Reading sources guides again (figures had dropped after they became links); the newcomer check no longer adds left-out derivations back; illustrative numbers stay in the step, not in an Aside. [Back to short rules](logs/2026-12-07-study-back-to-short-rules.md).
+- **Changed (econ-learn study, at the user's request):** the handout rules go back to the short version that produced the preferred handout, keeping every preference the user set; the `study` route bundles the Figures and Reading sources guides again (figures had dropped after they became links); the newcomer check no longer adds left-out derivations back; illustrative numbers stay in the step, not in an Aside. The page is now habits, not a checklist: parts of a step are skipped when they do not fit, check-yourself questions and the Notes check appear only where they help, and a handout no longer gets the formula-by-formula re-check (understanding, not auditing the lecture). [Back to short rules](logs/2026-12-07-study-back-to-short-rules.md).
 
 - **Fixed (econ-learn study):** simplifying a handout never drops a condition the result needs (a trim had removed this, and a generated handout lost a theorem's condition); before switching examples, check whether the course applies the main example to the chapter's topic; a hypothetical gist-first step in `examples/` calibrates the default style. [Conditions and example](logs/2026-12-07-study-conditions-and-example.md).
 

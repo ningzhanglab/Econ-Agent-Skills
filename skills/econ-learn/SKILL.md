@@ -71,7 +71,7 @@ Each request has one mode, set by what the student wants to take away. The kind 
 | `explain` | one point understood: a term, a screenshot, a step, why something holds, a derivation or proof, a paper or part of one, how two lectures connect | [Explain](tasks/explain.md), only the section the question needs; a quick step on a source in view needs nothing more | the student could say it back and knows when it holds |
 | `solve` | a problem solved: a Homework problem, a past-exam question, a coding problem set | [Solve](tasks/solve.md) | the steps can be reproduced and the reusable method is named |
 | `check` | their own answer, understanding or course code judged, or practice questions ("quiz me") | [Check](tasks/check.md) | the student has what they need to find the fix themselves |
-| `study` | a whole block learned: lecture notes, a handout, a study guide or handbook, exam preparation (in chat or as a review), teaching a topic from zero | [Study](tasks/study.md) | a variant of the target task can be solved from the text alone |
+| `study` | a whole block learned: lecture notes, a handout, a study guide or handbook, exam preparation (in chat or as a review), teaching a topic from zero | [Study](tasks/study.md) | a newcomer can follow it and retell the main idea |
 | `course` | a course organized or indexed, saved maps resumed, a study-session log | [Course](tasks/course.md), [Learning log](tasks/learning-log.md) | the map or log serves the next request |
 
 A request that brings the student's own work is `check`; one that asks for a document to learn from is `study`. Any file to be created or saved also follows [Deliver a file](tasks/deliver-file.md).
