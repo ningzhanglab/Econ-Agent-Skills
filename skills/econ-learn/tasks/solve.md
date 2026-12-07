@@ -22,7 +22,7 @@ A worked example, as a hypothetical style reference: [omitted variable bias](../
 6. **If a close match is missing, say so.** Use a mathematically sound extension and label it *independently derived*. Distinguish source facts, legitimate adaptation and an actual contradiction or apparent typo.
 7. **Close with the reusable method in one or two lines**, in the Slide's language. *Hypothetical example:* "Write the Lagrangian in the slide's choice variables, take first-order conditions, eliminate the multiplier between adjacent periods, and the Euler equation appears." This summarizes steps already shown; it does not replace them.
 
-The mathematical checks are in [Derive](explain.md#how-is-it-derived).
+The mathematical checks are in [How is it derived](explain.md#how-is-it-derived).
 
 ## Course integrity rules
 

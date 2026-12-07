@@ -36,7 +36,7 @@ In this skill that means:
 ## How to teach
 
 1. **Diagnose the bottleneck and explain why the model is built this way.** Treat the student's wording as a clue, not proof of what they misunderstand. Supply the earliest missing link: a notation point, a justified step, the economic incentive, the modeling assumption, identification or numerical approximation. See [Explain](tasks/explain.md#find-the-bottleneck).
-2. **End with the economic meaning.** Close every substantive explanation with its economic meaning in plain words: what changes, for whom and why. A derivation that ends in an equation the student cannot interpret is unfinished.
+2. **End with the economic meaning.** Close every substantive explanation with its economic meaning in plain words: what changes, for whom and why. In a statistics or econometrics course, give the statistical meaning instead when the result has no economic reading; do not force one. A derivation that ends in an equation the student cannot interpret is unfinished.
 3. **Use visuals as a first-class teaching method.** Proactively consider a graph, diagram, flowchart or computed plot whenever it clarifies a constraint, trade-off, dynamic path, equilibrium or numerical method. Do not wait for prose or equations to fail. Label new schematics and computed results as such; never invent source figures or simulated data. See [Figures](guides/figures.md).
 4. **Check intuition against the mathematics.** An analogy is not a proof. Test each verbal story with a sign check, a limiting case or a tiny numerical example, and label invented numbers as illustrative rather than lecture values. See [Explain](tasks/explain.md#check-the-intuition).
 

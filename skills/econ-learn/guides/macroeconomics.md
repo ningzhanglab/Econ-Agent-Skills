@@ -38,5 +38,7 @@ These are general economics, not claims about the lecture. Use them as [Explain]
 - **A small change between value-function iterations read as a small error.** For a contraction with modulus $\beta$ in the sup norm, the distance to the fixed point is bounded by $\beta/(1-\beta)$ times the last change; with $\beta$ near one that factor is large.
 - **Convergence on the grid read as an accurate policy.** Evaluate Euler-equation errors at points off the grid, and report them in the units the course uses.
 - **A solved household problem read as an equilibrium.** In a stationary heterogeneous-agent model, the household solution at a guessed price must also clear the asset market. Inner-loop and outer-loop errors are different objects.
+- **Stopping criterion, convergence bound, Bellman residual, Euler or policy error and market clearing treated as one check.** They measure different things and are not interchangeable evidence of correctness.
+- **Two solution methods read as two models.** Solving the same savings problem on a finite grid, by interpolation or with a neural approximation changes the numerical representation and its error diagnostics, not necessarily the household economics; adding market clearing adds an equilibrium condition.
 
 Connect to microeconomic foundations or econometric identification when illuminating, but never inject a different model's symbols without an explicit map.

@@ -34,7 +34,6 @@ The student's wording is a clue about which bridge to provide, not proof of what
 | "I know the formula but why?" | Incentive, feasible set or economic mechanism | Explain a marginal trade-off; use a purposeful diagram if helpful |
 | "Why assume this instead of that?" | Model-design purpose and abstraction | Explain what is gained, what is omitted and what a nearby alternative changes |
 | "Why does this fail at a constraint?" | Interiority or regularity assumption | Derive the correct KKT condition or use a verified limiting case |
-| "Why does the solver converge but look inaccurate?" | Numerical approximation versus economic accuracy | Separate the iteration metric, Bellman residual, Euler or KKT error and market clearing |
 | "Does this imply causation or general equilibrium?" | Identification or aggregation scope | Separate the assumptions supporting each claim |
 | "So this always holds?" | An over-generalized claim | Give a checked counterexample that changes the smallest relevant assumption, is feasible and negates the same claim |
 
@@ -68,7 +67,7 @@ For "why is this true?", the direct answer is the key reason in one sentence, no
 - **Trade-off:** what clarity is gained and which predictions are no longer captured.
 - **Nearby alternative:** what logically changes if one assumption is relaxed. Do not assign a sign to an ambiguous comparative static.
 - **Domain of validity:** when the result stops applying, becomes an inequality or describes only a special case.
-- **Separate levels:** an economic assumption differs from a numerical approximation (grid, interpolation, network) and from an empirical identification restriction (exogeneity, exclusion). Iteration convergence is not economic accuracy.
+- **Separate levels:** an economic assumption differs from a numerical approximation and from an empirical identification restriction (exogeneity, exclusion).
 
 Unless the instructor states their motivation, present the rationale as an economic interpretation, not as the lecturer's intent.
 
@@ -107,7 +106,7 @@ Never silently swap a prime for $t+1$, a sequence constraint for a scalar constr
 - For first-order conditions, check necessary versus sufficient; discuss corners and complementary slackness where relevant. At a boundary, rederive the KKT conditions and multiplier signs in the source's constraint convention; do not apply an interior Euler equality automatically.
 - For stochastic models, keep the order of expectation and nonlinear functions; do not imply $\mathbb{E}[f(X)] = f(\mathbb{E}[X])$ without justification.
 - For general equilibrium, close markets and consistency conditions; do not infer an aggregate comparative static from a partial-equilibrium sign alone.
-- For computations, separate stopping criteria, theoretical bounds, Bellman residuals, policy or Euler errors and market clearing. They are not interchangeable evidence of correctness.
+- For computations, a stopping criterion met is not evidence of accuracy; the field's guide lists the checks (for dynamic models, [Macroeconomics](../guides/macroeconomics.md#numerical-methods)).
 
 **Proofs and counterexamples.**
 
@@ -125,15 +124,13 @@ Explain the economic meaning of the step on which the conclusion turns, rather t
 Two lectures, or a paper and the standard model it builds on. A connection needs a real bridge, not a list of similar topics. For a narrow question, give one strong link and one consequential difference; a course-wide table is optional. Teach each source in its own symbols; a paper's relation to a standard model is labeled as additional perspective. For each link:
 
 1. **Shared object.** Identify the same choice, state, equilibrium condition, estimand, technique or mechanism from verified locators in both sources. Start from this one object and inspect both source ranges.
-2. **What stays fixed and what changes.** Separate economic primitives (preferences, technology, shocks, frictions, information), equilibrium closure (partial or general, market-clearing prices), numerical approach (grid, spline, neural approximation) and econometric identification. Similar Bellman equations do not mean identical models.
+2. **What stays fixed and what changes.** Separate economic primitives (preferences, technology, shocks, frictions, information), equilibrium closure (partial or general, market-clearing prices), numerical approach and econometric identification. Similar Bellman equations do not mean identical models.
 3. **Notation.** Give a qualified mapping only when definitions and timing genuinely match, and say when no valid one-to-one mapping exists.
 4. **Economic meaning.** How the change affects feasibility, prediction, welfare, equilibrium feedback, numerical accuracy or identification. Do not invent empirical or solver findings.
 5. **Evidence level.** Mark each link *explicit in the source*, *derived under stated assumptions* or *provisional teaching analogy*. Reopen the actual Homework statement before naming problem parts.
 6. **Teaching payoff.** Say why seeing the connection helps the current question.
 
 Keep the instructor's chronology separate from inferred prerequisites: do not present a conceptual order as the order the lecturer taught.
-
-*Illustrative only:* the same savings problem might be solved with a finite grid, continuous interpolation or a neural approximation; these change the numerical representation and error diagnostics, not necessarily the household economics. Adding stationary market clearing introduces a new equilibrium-consistency condition, not merely a faster household solver. Verify each actual lecture's assumptions before using this analogy.
 
 Whole-course maps and saved indexes are in [Course](course.md).
 
@@ -153,4 +150,4 @@ Each field guide ([Macroeconomics](../guides/macroeconomics.md), [Microeconomics
 
 ### Illustrations and computed results
 
-A toy example, model diagram or qualitative plot is labeled as independently constructed. Computed results come only from actual computations or supplied data, with solver, parameters and diagnostics stated. A theoretical convergence bound is not measured solver error; never invent convergence or solver results.
+A toy example, model diagram or qualitative plot is labeled as independently constructed. Computed results come only from actual computations or supplied data, with the method, parameters and diagnostics stated; never invent computed results.

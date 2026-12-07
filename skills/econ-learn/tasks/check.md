@@ -13,7 +13,7 @@ Use when the student brings their own work on course material and wants it judge
 
 1. Read the student's whole answer before judging it. It is the student's work, not a source: keep their symbols, and map them to the course's once if they differ.
 2. Find the matching source: the question, the Slide method or theorem it calls for, and the assumptions it needs ([Solve](solve.md) step 1).
-3. Go through it step by step against that method. For each error give its place (line, equation or part), its kind (notation, algebra or sign, a step that does not follow, a missing or wrong assumption, the economic reading) and why it fails, for example with a sign check or a limiting case that the student's line gets wrong ([Derive](explain.md#how-is-it-derived)), or a known trap from the field's guide ([Solve](solve.md) step 4 lists them). Steps after an error are checked as if the error were fixed, and errors that only carry it forward are not counted twice.
+3. Go through it step by step against that method. For each error give its place (line, equation or part), its kind (notation, algebra or sign, a step that does not follow, a missing or wrong assumption, the economic reading) and why it fails, for example with a sign check or a limiting case that the student's line gets wrong ([How is it derived](explain.md#how-is-it-derived)), or a known trap from the field's guide ([Solve](solve.md) step 4 lists them). Steps after an error are checked as if the error were fixed, and errors that only carry it forward are not counted twice.
 4. Say what is right, briefly and specifically, so the student knows what to keep.
 5. When the student revises, check the new version the same way.
 
