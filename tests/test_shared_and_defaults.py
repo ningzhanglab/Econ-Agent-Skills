@@ -47,6 +47,8 @@ PREFERENCES = {
         "Switch only when the main example lacks a feature",
         "When a lecture is built around its own example",
         "Depth: the big idea first",
+        "Simplify the wording, never the result",
+        "check whether the course itself applies the main example",
         "No chapter opens with a formula or a theorem",
         "the default for a written exam review",
         "a marked derivation box right after the step",
