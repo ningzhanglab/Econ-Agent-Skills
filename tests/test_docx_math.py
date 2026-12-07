@@ -102,6 +102,32 @@ class DocxMathReader(unittest.TestCase):
         self.assertIn("[EMBEDDED OBJECT media/image2.wmf]", text)
         self.assertEqual((counts["images"], counts["embedded_objects"]), (1, 1))
 
+    def test_legacy_equation_objects_and_ink_are_counted_apart(self):
+        body = (
+            '<w:p><w:r><w:object><v:shape><v:imagedata r:id="rIdEq"/></v:shape>'
+            '<o:OLEObject ProgID="Equation.3" r:id="rIdOle"/></w:object></w:r></w:p>'
+            '<w:p><w:r><mc:AlternateContent><mc:Choice Requires="wpi"><w14:contentPart r:id="rIdInk"/></mc:Choice>'
+            '<mc:Fallback><w:pict><v:shape><v:imagedata r:id="rIdInkPng"/></v:shape></w:pict></mc:Fallback>'
+            '</mc:AlternateContent></w:r></w:p>'
+            '<w:p><w:r><w:pict><v:shape><o:ink i="AA"/></v:shape></w:pict></w:r></w:p>'
+        )
+        ns = (NS + ' xmlns:o="urn:schemas-microsoft-com:office:office"'
+              ' xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"'
+              ' xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml"')
+        rels = ('<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
+                '<Relationship Id="rIdEq" Target="media/image9.wmf"/>'
+                '<Relationship Id="rIdInkPng" Target="media/image10.png"/></Relationships>')
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "legacy.docx"
+            with zipfile.ZipFile(path, "w") as archive:
+                archive.writestr("word/document.xml", f"<w:document {ns}><w:body>{body}</w:body></w:document>")
+                archive.writestr("word/_rels/document.xml.rels", rels)
+            text, counts = reader.read_docx(path)
+        self.assertIn("[EQUATION OBJECT media/image9.wmf]", text)
+        self.assertEqual(text.count("[INK]"), 2)
+        self.assertEqual((counts["equation_objects"], counts["ink"], counts["embedded_objects"], counts["images"]),
+                         (1, 2, 0, 0))
+
     def test_table_rows_are_joined_in_order(self):
         with tempfile.TemporaryDirectory() as folder:
             text, _ = reader.read_docx(make_docx(folder))

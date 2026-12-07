@@ -8,7 +8,7 @@ Use for lecture notes, a handout, a study guide, a Handbook, exam preparation, o
 
 - **Reader:** new to the topic but with the course's prerequisites, unless the user names another reader. They must be able to follow the document alone, start to finish.
 - **Opening:** the question the material answers, not its result. Results come in the steps and the recap.
-- **Length:** as short as understanding allows. This is a soft limit: never cut a worked example, the picture of a mechanism or a bridge between chapters to save space; cut repetition and material off the storyline instead.
+- **Length:** no target, for a lecture or a whole course. Cut repetition and material off the storyline; never cut a worked example, the picture of a mechanism or a bridge between chapters.
 - **Order:** the instructor's order across chapters; inside a chapter, the order a newcomer can follow.
 - **Several lectures:** one connected guide, one chapter per lecture, driven by one question and one running example. Separate handouts per lecture only on request.
 - **Included:** Homework only when the student attached it or asked for it; extensions only when relevant. No fixed chapter or section list.
