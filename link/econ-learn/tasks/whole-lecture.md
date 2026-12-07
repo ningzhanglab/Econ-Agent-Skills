@@ -6,7 +6,6 @@
 
 - **Reader:** someone meeting the topic for the first time, who knows the course's prerequisites but not this material, unless the user names another reader. Such a reader must be able to follow the document from start to finish without outside help.
 - **Order:** the instructor's order across blocks; inside a block, the order in which a newcomer can follow it (below).
-- **Each block says where it is heading** (its main result, in words) at its start, then builds to it step by step.
 - **Length:** usually a few pages per lecture; go longer only when the material truly needs it or the user asks. No fixed chapter structure or section list.
 - **Included:** only relevant Homework, extensions and self-checks.
 - **As a file:** only when asked. Follow the [requested documents default](https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/econ-learn.md) (section "defaults") and use XeLaTeX for the Chinese notes template.
@@ -15,7 +14,7 @@
 
 **The job is to make the reader understand, not to write a book.** Every rule below serves that. When a rule would add length without adding understanding, leave it out: brevity wins.
 
-Lecture notes, a handout or a study guide teach; they are not a summary, an overview or a glossary. The backbone is **a sequence of steps with connecting parts**: the reader climbs one step at a time, each step uses only what earlier steps built, and a connecting passage between steps says why the next one is needed. A newcomer cannot learn from a page that states every result at once, or from entries of the form "term: meaning, formula, example". Organize by model blocks, not by slide, and do not replace a course with a file inventory.
+Lecture notes, a handout or a study guide teach; they are not a summary, an overview or a glossary. The backbone is **a sequence of steps with connecting parts**: the reader climbs one step at a time, each step uses only what earlier steps built, and a connecting passage says why the next one is needed. A newcomer cannot learn from a page that states every result at once, or from entries of the form "term: meaning, formula, example". Organize by model blocks, not by slide, and do not replace a course with a file inventory.
 
 ### Plan the steps before writing
 
@@ -23,12 +22,12 @@ Lecture notes, a handout or a study guide teach; they are not a summary, an over
 2. **Write the storyline** in a few sentences: the question the material answers and the chain of ideas that leads to the answer. Each link in the chain becomes a step. An idea not on the chain is dropped, or goes in a short aside after the main thread; it does not get a one-line entry of its own.
 3. **For each step,** note what it needs from earlier steps or prerequisites and the misconception most likely there. A step that needs something not yet built means a step is missing.
 4. **Choose one running example** that can be carried through the whole document where the source allows, so the reader watches the same case change as each idea arrives, and choose the figures that show the mechanism ([Figures](https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/econ-learn/guides/figures.md)).
-5. **Keep it in proportion.** A step is a core idea on the storyline, not every term: a lecture usually has a handful. Only those get the full treatment below, and they share the running example rather than each getting a new one. A supporting term gets a one-line plain definition where it is used. The length follows the source and the steps, not a template: a short lecture gives a short handout.
+5. **Keep it in proportion.** A step is a core idea on the storyline, not every term: a lecture usually has a handful. Only those get the full treatment below, and they share the running example. A supporting term gets a one-line plain definition where it is used, with no example of its own.
 
 ### Write each step
 
 1. **Question, concrete case, formal statement, meaning.** Open with the problem the idea solves, in plain words. Show it on a concrete case, usually the running example: a small table of numbers, a picture, a two-period story. Then give the formal definition or derivation, showing the intermediate steps a newcomer could not fill in and explaining the parts of the formula that carry the idea. Close with what the result means economically. *Hypothetical example:* "Today's return was high. Does that tell us anything about tomorrow's?" comes before $\rho_k = \gamma_k / \gamma_0$, and the step ends with what a small $\rho_1$ says about predictability.
-2. **Define every term and symbol at first use,** in one plain sentence, where it first appears; a supporting term needs no example of its own. Never use a term that is defined later. A term the reader should know from a prerequisite gets a half-sentence reminder the first time.
+2. **Define every term and symbol at first use,** in one plain sentence, where it first appears. Never use a term that is defined later. A term the reader should know from a prerequisite gets a half-sentence reminder the first time.
 3. **Keep equations, words and figures together.** They explain one another, so do not split a step into separate "intuition", "derivation" and "figure" parts. The most instructive order may begin with a picture.
 4. **Place each figure beside its explanation:** right after the paragraph that first discusses it, never sections away or before its idea is introduced. The text tells the reader what to look at ("the second panel wanders off and never comes back"), and the caption states the takeaway, not only the content. Do not point to a figure in another section; repeat or redraw it where it is needed. In TeX, place figures as [Deliver a file](https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/econ-learn/tasks/deliver-file.md) (section "write-the-tex") says.
 
@@ -40,7 +39,7 @@ Lecture notes, a handout or a study guide teach; they are not a summary, an over
 
 ### Check as the newcomer
 
-Read the draft from start to finish as the reader would. Is any term used before it is defined? Does any step need something not yet built? Could two sections swap? Is every figure next to its paragraph, with text saying what to see? Does every step end in meaning? Remove duplicate paragraphs, background off the storyline, boilerplate captions and status chatter, and confirm the central claim under the stated assumptions. Is anything longer than the reader needs: an example after a minor term, a derivation step nobody would miss, a section that repeats an earlier one? Being complete does not mean writing more. In a file, check the rendered pages as well.
+Read the draft from start to finish as the reader would. Is any term used before it is defined? Does any step need something not yet built? Could two sections swap? Is every figure next to its paragraph, with text saying what to see? Does every step end in meaning? Cut what is longer than the reader needs: an example after a minor term, a derivation step nobody would miss, a repeated paragraph, background off the storyline, boilerplate captions, status chatter. Confirm the central claim under the stated assumptions. In a file, check the rendered pages as well.
 
 ## Homework in a lecture
 
@@ -55,7 +54,7 @@ When a course has Homework, read the relevant problem alongside its lecture when
 
 The same procedure scales; only the amount per step changes. Understanding still sets the length.
 
-- **A detailed handout:** the same steps and storyline, with every derivation written out, a second worked example for the one or two hardest ideas, and a few check-yourself questions at the end of a step, answers collected at the back of the document.
+- **A detailed handout:** the same steps and storyline, with every derivation written out, a second worked example for the one or two hardest ideas, and a few check-yourself questions at the end of a step, answers collected at the back of the document (asking for a detailed handout counts as asking for practice questions).
 - **Teaching from zero:** the storyline starts lower: missing prerequisites become steps of their own in the lecture's notation, and each intermediate step is justified before the general PhD-level claims.
 - **Learning a whole course:** first a one-page [Course Map](https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/econ-learn/templates/course-map.md) as the roadmap of the course: the question each lecture answers and how each builds on the last, mapped as [Course](https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/econ-learn/tasks/course.md) describes. Then one handout per lecture, in the instructor's order, each following this page. Each handout opens by recalling, in a sentence or two, what the previous lecture gave the reader, and carries the course's running example forward where the source allows. Deliver them one lecture at a time unless the user asks for all at once.
 
@@ -63,4 +62,4 @@ The same procedure scales; only the amount per step changes. Understanding still
 
 Say which pages were actually reviewed. A lecture read in part is reported as read in part; the states DISCOVERED, INDEXED, REVIEWED and BLOCKED are defined in [Course](https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/econ-learn/tasks/course.md) (section "progressive-verification-states").
 
-For a substantial document, plan the diagrams together with the equations and Homework connections, record source figures in a [Figure Index](https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/econ-learn/templates/figure-index.md), and keep figure paths reproducible.
+For a substantial document, record source figures in a [Figure Index](https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/econ-learn/templates/figure-index.md), and keep figure paths reproducible.
