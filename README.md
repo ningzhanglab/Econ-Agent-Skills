@@ -17,14 +17,14 @@ There are five skills. You do not pick one: ask your question normally, and the 
 
 It acts like a professor who knows your course, not a slide summarizer. Each request has one of four modes: **explain** one point, **solve** a problem, **check** your own work, or **study** a whole lecture or course. Mapping a course and keeping a study log are handled alongside them.
 
-- Explains a slide, a derivation or a paper in the **lecturer's own notation**: the answer first, then the steps, then what it means economically in plain words.
+- Explains one point in the **lecturer's own notation**: what something is, why it holds, how it is derived, or how two lectures connect. The answer comes first, then the steps, then what it means economically in plain words. A paper is treated like a lecture: it says which version it read and keeps the paper's notation.
 - Solves homework and past exams with **the course's own method**, showing every necessary step, then names the trick you can reuse. It looks for the course's own lecture notes, handouts and worked examples first.
 - Checks your own answer, understanding or course code: it says where each error is and why, and leaves the fix to you unless you ask. It can also quiz you, one question at a time.
 - Draws a diagram when a picture helps, and checks intuition with sign checks, limiting cases and small examples.
 - Also works with no course at all: a bare term, a screenshot of equations or a paper you are reading.
-- On request: lecture notes, a handout or a study guide written for someone new to the topic (as a LaTeX file and PDF), a map of a whole course, or a short study log.
+- Helps you study a whole lecture, course or topic: exam preparation, teaching a topic from zero one step at a time, or, on request, lecture notes, a handout or a study guide written for someone new to the topic (as a LaTeX file and PDF), each with practice variants you can solve from the text alone. It can also map a whole course or keep a short study log.
 
-Try: *"Explain the intuition behind the Euler equation on slide 12, in the lecturer's notation."* · *"Solve PS2 part (b) using the method from the lecture."* · *"Explain the Bellman equation on slide 12 in Chinese, keeping the slides' notation."* · *"What is elasticity?"* · *"Is my answer to PS2 (b) right?"* · *"Make a study guide for Lectures 3–5."*
+Try: *"Explain the intuition behind the Euler equation on slide 12, in the lecturer's notation."* · *"Solve PS2 part (b) using the method from the lecture."* · *"Explain the Bellman equation on slide 12 in Chinese, keeping the slides' notation."* · *"What is elasticity?"* · *"Is my answer to PS2 (b) right?"* · *"Make a study guide for Lectures 3–5."* · *"Why does 2SLS lean toward OLS when instruments are weak, in this paper's notation?"*
 
 ### Present a paper or lecture: `econ-present`
 
@@ -50,6 +50,7 @@ Try: *"Tighten the introduction in `paper.tex`, keep all terms as they are."* ·
 - **Never lists a paper from memory.** Every reference is checked against a bibliographic database or marked **UNVERIFIED**.
 - Says what it actually read: the full paper, only the abstract or only the title and authors.
 - Checks the references in your `.bib` file.
+- To understand one paper (what it says, why its result holds, how an equation is derived), `econ-learn` is used; this skill places papers among each other.
 
 Try: *"What's the literature on minimum wages and employment? Ten most important papers."* · *"Check the references in `paper.bib`."*
 
@@ -101,7 +102,7 @@ All five skills promise the same five things:
 
 The link always points to the newest version, so there is nothing to update. Without a Project, paste the same text at the start of a chat, followed by your question.
 
-**How to tell it worked.** Every reply that used a skill starts with one line such as `Skill: homework · f1a201`: the page it followed and that page's code. If a reply about economics has no such line, ask it to use the skills. If the code differs from the one on line 3 of the page, the chat app read an older cached copy.
+**How to tell it worked.** Every reply that used a skill starts with one line such as `Skill: solve · f1a201`: the page it followed and that page's code. If a reply about economics has no such line, ask it to use the skills. If the code differs from the one on line 3 of the page, the chat app read an older cached copy.
 
 **If the link often fails to open,** paste this longer block instead. It lists the pages directly, but you need to paste it again when the [change log](CHANGELOG.md) says the router changed.
 
@@ -188,6 +189,7 @@ Installing only one skill is fine: each works on its own. When a question belong
 - **Teaching:** in a blind comparison on three test cases, the current design (v2) scored 41, the version before it 40 and no skill 37 out of 42 ([log](logs/2026-11-16-v2-rebuild-four-skills.md)). On a real assignment, only the skill looked for the course's own material ([log](logs/2026-11-17-econ-learn-homework-source-and-submission.md)).
 - **Slides:** on a published paper, decks built with the skill scored 14 and 15 out of 16, against 8 for no skill ([log](logs/2026-11-16-econ-present-real-paper-comparison.md)).
 - **Own research:** on one of the maintainer's own proposals, the `econ-analysis` procedure reproduced every printed simulation number and found five places where statements and proofs did not match ([log](logs/2026-11-29-own-research-pilot-runs.md)). The skill itself has not yet been compared with no skill.
+- **Learning modes:** one real request per mode on two of the maintainer's courses, graded blind. The current pages ranked first for checking your own answer (the only version that left the fix to the student), explaining and study guides (32 of 35, against 27 for the previous pages and 22 for no skill), and second for solving, where both skill versions were correct ([log](logs/2026-12-07-econ-learn-modes-evaluation.md)).
 - **Setups:** the chat Project setup has worked in the maintainer's Project. The local agent and installed-skill setups have not yet been tested end to end.
 
 ## For the maintainer
@@ -224,9 +226,9 @@ Econ-Agent-Skills/
 
 - Publish the first release, so the download links work, and check that an installed skill is chosen on its own in a real client.
 - Try the local agent setup on a real course folder.
-- Repeat the teaching comparison on real lectures and homework, with more than one run per case.
+- Repeat the teaching comparison with more than one run per case and a theory course (macro or micro), including an `explain` question about a paper.
 - Run the writing and research evaluation cases on real drafts and topics, including writing cases 8 and 9 (AI patterns and restraint).
-- Run the [red-line checks](tests/behavioral_evals.py) with the current pages, the previous commit's and no skill, and add a case for `econ-analysis`.
+- Run the [red-line checks](tests/behavioral_evals.py), including the new `check` case E08, with the current pages, the previous commit's and no skill, and add a case for `econ-analysis`.
 - Compare `econ-analysis` with no skill on new material of the user's: the [own-research pilot](tests/own-research-pilot.md) runs were done before the skill existed.
 
 ## License
