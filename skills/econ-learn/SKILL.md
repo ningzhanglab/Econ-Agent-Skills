@@ -59,7 +59,7 @@ The user's instruction in the conversation overrides any default here or in a ta
 - **Written notes, handouts and study guides:** written for a reader meeting the topic for the first time, to build understanding, not to summarize. See [Whole lecture](tasks/whole-lecture.md#write-for-understanding).
 - **Depth:** match the question. A short algebra question gets a short answer; "teach from zero" rebuilds the missing prerequisites and justifies intermediate steps.
 - **Visuals:** no minimum and no maximum number of figures.
-- **Practice questions:** only in exam preparation or on request; one fresh item with its answer held back until the student asks. Never withhold an answer the student requested.
+- **Practice questions:** only in exam preparation or on request; one fresh item with its answer held back until the student asks. Never withhold an answer the student requested. A multi-chapter guide's check-yourself questions, with their answers, are part of the guide ([Whole lecture](tasks/whole-lecture.md#write-for-understanding)).
 - **Indexes and logs:** a Course Map, Figure Index, Homework Map or Learning Log is made only when it helps a course-wide task or the student asks for it.
 - For [file delivery](tasks/deliver-file.md), adapt the [notes template](templates/simple-notes.tex) or [Chinese template](templates/simple-notes-cn.tex).
 

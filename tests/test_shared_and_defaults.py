@@ -33,14 +33,16 @@ PREFERENCES = {
     "econ-learn/tasks/whole-lecture.md": [
         "not a summary, an overview or a glossary",
         "a sequence of steps with connecting parts",
-        "Question, concrete case, formal statement, meaning",
+        "Problem, idea, worked example, picture, formula",
         "Define every term and symbol at first use",
         "**Between steps,** a connecting passage",
         "Place each figure beside its explanation",
         "A step is a core idea on the storyline, not every term",
         "make the reader understand, not to write a book",
-        "usually a few pages per lecture",
+        "This is a soft limit: never cut a worked example",
         "The same procedure scales; only the amount per step changes",
+        "one connected guide, one chapter per lecture",
+        "Do not repeat a roadmap box at the start of each chapter",
         "the steps posed as questions",
     ],
     "econ-learn/tasks/deliver-file.md": [

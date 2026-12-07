@@ -5,9 +5,10 @@
 ## Defaults
 
 - **Reader:** new to the topic but with the course's prerequisites, unless the user names another reader. They must be able to follow the document alone, start to finish.
-- **Length:** usually a few pages per lecture; longer only when the material needs it or the user asks.
+- **Length:** as short as understanding allows. This is a soft limit: never cut a worked example, the picture of a mechanism or a bridge between chapters to save space; cut repetition and material off the storyline instead.
 - **Order:** the instructor's order across blocks; inside a block, the order a newcomer can follow.
-- **Included:** only relevant Homework, extensions and self-checks. No fixed chapter or section list.
+- **Several lectures:** one connected guide, one chapter per lecture, driven by one question and one running example. Separate handouts per lecture only on request.
+- **Included:** only relevant Homework and extensions. No fixed chapter or section list.
 - **As a file:** only when asked. Follow the [requested documents default](https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/econ-learn.md) (section "defaults"); use XeLaTeX for the Chinese notes template.
 
 ## Write for understanding
@@ -23,15 +24,16 @@
 
 **Write each step.**
 
-1. **Question, concrete case, formal statement, meaning.** Open with the problem in plain words. Show it on the running example (numbers, a picture, a two-period story). Then the definition or derivation, with the intermediate steps a newcomer could not fill in. Close with the economic meaning. *Hypothetical:* "Today's return was high. Does that say anything about tomorrow's?" comes before $\rho_k = \gamma_k / \gamma_0$.
+1. **Problem, idea, worked example, picture, formula.** Open with the problem the reader cannot yet solve, in plain words. Give the idea that solves it. Work it by hand on a small case of the running example, with numbers. Show the picture, where one helps. Give the formula last, with each symbol explained in words and the intermediate steps a newcomer could not fill in. Close with the economic meaning. *Hypothetical:* "Today's return was high. Does that say anything about tomorrow's?" comes before $\rho_k = \gamma_k / \gamma_0$.
 2. **Define every term and symbol at first use** in one plain sentence. Never use a term defined later. Supporting terms get that one line and no example; a prerequisite term gets a half-sentence reminder.
 3. **Place each figure beside its explanation:** right after the paragraph that first discusses it, with the text saying what to look at and the caption stating the takeaway. Keep equations, words and figures in the same step, not split into "intuition", "derivation" and "figure" parts. Never point to a figure in another section; redraw it. In TeX, see [Deliver a file](https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/econ-learn/tasks/deliver-file.md) (section "write-the-tex").
 
 **Connect the steps.**
 
-- **At the start,** a short roadmap: the question, the steps posed as questions, and what the reader will be able to do. No results yet.
+- **One roadmap, at the start of the document:** the question, the steps posed as questions, and what the reader will be able to do. No results yet. Do not repeat a roadmap box at the start of each chapter.
 - **Between steps,** a connecting passage: what the last step left open and how the next answers it. If two sections could swap without changing a word, the connection is missing.
-- **At the end,** a recap that shows how the steps fit together, so the reader can retell the story, plus the one limitation that matters. Link a verified Homework task or another lecture ([Cross-lecture](https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/econ-learn/tasks/cross-lecture.md)) where it helps.
+- **At the end of each chapter** of a multi-chapter guide: the key idea in one or two sentences, two or three check-yourself questions with their answers, and a bridge to the next chapter.
+- **One recap, at the end of the document,** that shows how the steps fit together, so the reader can retell the story, plus the one limitation that matters. Link a verified Homework task or another lecture ([Cross-lecture](https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/econ-learn/tasks/cross-lecture.md)) where it helps.
 
 **Check as the newcomer.** Read the draft start to finish. Fix any term used before it is defined, step that needs something not yet built, swappable sections, figure away from its paragraph, or step that ends without meaning. Cut what the reader does not need: examples after minor terms, derivation steps nobody would miss, repeated paragraphs, background off the storyline, boilerplate captions, status chatter. Confirm the central claim under the stated assumptions; in a file, check the rendered pages.
 
@@ -39,9 +41,9 @@
 
 The same procedure scales; only the amount per step changes.
 
-- **Detailed handout:** every derivation written out, a second example for the one or two hardest ideas, and a few check-yourself questions per step with answers at the back (asking for a detailed handout counts as asking for practice questions).
+- **Detailed handout:** every derivation written out and a second example for the one or two hardest ideas.
 - **Teaching from zero:** start the storyline lower; missing prerequisites become steps of their own, in the lecture's notation.
-- **A whole course:** first a one-page [Course Map](https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/econ-learn/templates/course-map.md) as the course's roadmap (the question each lecture answers and how it builds on the last; mapping as in [Course](https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/econ-learn/tasks/course.md)). Then one handout per lecture, in the instructor's order, each opening with what the previous lecture gave and carrying the running example forward. Deliver one lecture at a time unless the user asks for all.
+- **A whole course:** one guide, as the Several lectures default says, with one chapter per lecture in the instructor's order. Find the one question the course answers (for example, how to forecast one series), and let each chapter solve the part the previous one could not. The opening roadmap is the course map; materials are mapped as in [Course](https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/econ-learn/tasks/course.md).
 
 ## Homework in a lecture
 
