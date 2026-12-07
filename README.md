@@ -15,7 +15,7 @@ There are five skills. You do not pick one: ask your question normally, and the 
 
 ### Understand course material: `econ-learn`
 
-It acts like a professor who knows your course, not a slide summarizer. Each request has one of four modes: **explain** one point, **solve** a problem, **check** your own work, or **study** a whole lecture or course.
+It acts like a professor who knows your course, not a slide summarizer. Each request has one of four modes: **explain** one point, **solve** a problem, **check** your own work, or **study** a whole lecture or course. Mapping a course and keeping a study log are handled alongside them.
 
 - Explains a slide, a derivation or a paper in the **lecturer's own notation**: the answer first, then the steps, then what it means economically in plain words.
 - Solves homework and past exams with **the course's own method**, showing every necessary step, then names the trick you can reuse. It looks for the course's own lecture notes, handouts and worked examples first.
@@ -112,12 +112,12 @@ Econ Agent Skills. For every message, later ones included, open the page below t
 - Understanding a term, screenshot, step, mechanism, derivation or paper: https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/route/explain.md
 - Solving homework, a past-exam question or a coding problem: https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/route/solve.md
 - Checking my own answer, understanding or course code, or quiz me: https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/route/check.md
-- Lecture notes, a handout, a study guide, exam review, or learning from zero: https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/route/study.md
+- Lecture notes, a handout, a study guide, exam prep, or learning from zero: https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/route/study.md
 - Mapping a course, or a study log: https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/route/course.md
 - Slides for an audience: https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/route/slides.md
 - Editing or reviewing my own writing: https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/route/writing.md
 - A research question, the literature, or checking references: https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/route/research.md
-- Checking or running my own model, proof, data or code: https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/route/analysis.md
+- Checking or running my own research: model, proof, data or code: https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/route/analysis.md
 
 A message with several kinds of request: use each page, in order.
 ```

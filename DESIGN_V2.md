@@ -73,7 +73,7 @@ A skill must work when installed alone, so it cannot link outside its folder. Te
 5. Cross-lecture links need a verified common object and a statement of what differs; instructor order stays separate from conceptual prerequisites.
 6. A small question never forces a course index; saved maps never replace the original evidence.
 7. Requested files default to a matched `.tex` and compiled `.pdf` in one `<Topic>_Agent_Outputs/` for local work (at a course or project folder's root, or beside a lone source), or in the chat when there is no folder; in a web chat, `Agent Outputs` in the cloud course or project folder, or no folder for uploaded files, which the README's chat prompt states rather than the skills; private course content never enters this repository.
-8. Answers lead with the direct answer and close with the economic meaning; the user's language is used with unchanged symbols.
+8. Answers in chat lead with the direct answer and close with the economic meaning (a document to study opens with its question; see the 2026-12-07 amendment); the user's language is used with unchanged symbols.
 9. Edits to the user's own text keep every term, symbol, number, citation key and condition; nothing is invented.
 10. No reference is written from memory; what was read is stated; a paper's claims are kept apart from assessment.
 
@@ -103,4 +103,4 @@ Why: rules that fit one mode were stated for every request in `SKILL.md` and nee
 
 The mode names are also the link-edition route names and the `Skill:` line, and the task files carry them (`explain-*.md`, `solve.md`, `check.md`, `study.md`). `check` is new; the student's own research stays in `econ-analysis`. The five-skill table above is unchanged.
 
-Status at adoption: structural tests pass; the modes have not yet been run on real material. Whether the five `explain` pages should merge is left to that comparison.
+Status at adoption: structural tests pass. A first comparison on real material ([evaluation log](logs/2026-12-07-econ-learn-modes-evaluation.md)) ranked the new pages first for `check`, `explain` and `study` and second for `solve`. Whether the five `explain` pages should merge waits for a second run that includes a theory course.

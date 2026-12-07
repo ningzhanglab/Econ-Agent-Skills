@@ -12,7 +12,7 @@
 
 1. Copy or restate the exact starting equation in the source's symbols.
 2. Identify the choice, state and parameter objects, and the feasibility or regularity conditions.
-3. Write the transformations in a justified sequence, and explain the economic meaning of the crucial steps.
+3. Write the transformations in a justified sequence.
 4. Check conditioning, law of motion, timing, dimensions and signs.
 5. Interpret the result and say whether it needs interiority, concavity, transversality, differentiability, stationarity or another restriction.
 
@@ -36,7 +36,7 @@ Never silently swap a prime for $t+1$, a sequence constraint for a scalar constr
 - A counterexample changes one specific assumption, is feasible (and consistent with equilibrium if that matters), and refutes the same claim. An anecdote is not a counterexample.
 - For comparative statics, state what is held fixed and whether prices or aggregates adjust.
 
-Explain the economic meaning of the step on which the conclusion turns, rather than offering a long generic calculation.
+Explain the economic meaning of the step on which the conclusion turns, rather than offering a long generic calculation, and close with it in one plain sentence.
 
 ## When the source skips steps
 
@@ -46,4 +46,4 @@ Work out the missing steps in the source's notation and describe them as a suppl
 
 A tiny worked example is often the fastest check: two periods, two agents or round numbers that satisfy the model's assumptions. Label the values as illustrative, confirm they do not create a corner or special case the general claim excludes, and say what the example does not prove. After a verbal explanation, use a sign check or a special case to confirm it agrees with the displayed condition. Do not present invented coefficients as the lecturer's.
 
-Close with the economic meaning in one plain sentence, and check the result against the traps of its field ([Macroeconomics](https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/econ-learn/guides/macroeconomics.md), [Microeconomics](https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/econ-learn/guides/microeconomics.md), [Econometrics](https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/econ-learn/guides/econometrics.md), [Time Series](https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/econ-learn/guides/time-series.md), [Finance](https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/econ-learn/guides/finance.md), [Math Camp](https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/econ-learn/guides/math-camp.md)).
+Check the result against the traps in its field's guide (listed in [Solve](https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/econ-learn/tasks/solve.md) step 4).

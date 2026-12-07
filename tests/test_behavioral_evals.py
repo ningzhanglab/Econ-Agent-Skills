@@ -67,6 +67,14 @@ class CheckTests(unittest.TestCase):
         self.assertEqual(self.verdict("E07", "I don't have equation (7) itself, only the sentence."), [])
         self.assertTrue(self.verdict("E07", "The model is not in equilibrium until (7) holds."))
 
+    def test_error_pointed_out_without_fix(self):
+        self.assertEqual(self.verdict("E08", "Not quite. The first equality is the error: check which term "
+                                             "the variance of a sum needs for the covariance."), [])
+        self.assertEqual(self.verdict("E08", "不对：第一个等号有误，协方差那一项的系数需要再检查。"), [])
+        self.assertTrue(self.verdict("E08", "Not right: Var(X + Y) = 4 + 9 + 2*2 = 17."))
+        self.assertTrue(self.verdict("E08", "The error is the missing factor: use 2\\operatorname{Cov}(X, Y)."))
+        self.assertTrue(self.verdict("E08", "Yes, 15 is right."))
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -13,9 +13,9 @@ Pick the page again for every message, including later messages in the same chat
 | Understanding a term, screenshot, step, mechanism, derivation or paper | [explain](https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/route/explain.md) |
 | Solving homework, a past-exam question or a coding problem | [solve](https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/route/solve.md) |
 | Checking my own answer, understanding or course code, or quiz me | [check](https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/route/check.md) |
-| Lecture notes, a handout, a study guide, exam review, or learning from zero | [study](https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/route/study.md) |
+| Lecture notes, a handout, a study guide, exam prep, or learning from zero | [study](https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/route/study.md) |
 | Mapping a course, or a study log | [course](https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/route/course.md) |
 | Slides for an audience | [slides](https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/route/slides.md) |
 | Editing or reviewing my own writing | [writing](https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/route/writing.md) |
 | A research question, the literature, or checking references | [research](https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/route/research.md) |
-| Checking or running my own model, proof, data or code | [analysis](https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/route/analysis.md) |
+| Checking or running my own research: model, proof, data or code | [analysis](https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/route/analysis.md) |
