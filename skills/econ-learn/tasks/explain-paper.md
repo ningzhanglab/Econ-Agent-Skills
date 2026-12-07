@@ -1,4 +1,4 @@
-# A Research Paper
+# Explain a Research Paper
 
 The paper is the source: its notation, timing and assumptions are the local model, and the labels are *Paper states*, *Derived from it* and *Additional perspective*. When a lecture and a paper are both in use, the source the student is asking about sets the notation; the other is additional perspective.
 
@@ -26,7 +26,7 @@ Orient first:
 
 If it helps, add how the paper relates to a standard model, labeled as additional perspective.
 
-When the student is stuck, find the block with the bottleneck table in [Explain](explain.md). In papers the most common one is a method, model family or term the paper assumes the reader knows: rebuild just enough of it and return to the paper. After going deeper, close with the contribution in one plain sentence and, if useful, one reusable lesson for reading the next paper of this kind.
+When the student is stuck, find the block with the bottleneck table in [Why](explain-why.md). In papers the most common one is a method, model family or term the paper assumes the reader knows: rebuild just enough of it and return to the paper. After going deeper, close with the contribution in one plain sentence and, if useful, one reusable lesson for reading the next paper of this kind.
 
 ## Asking about one part
 

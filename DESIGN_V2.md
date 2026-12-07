@@ -86,3 +86,21 @@ A skill must work when installed alone, so it cannot link outside its folder. Te
 ## Status at adoption
 
 The rebuild moved and regrouped the v1 text; the slide rules were carried over almost word for word. It has passed the structural tests only. It has not been run on a real lecture, draft, topic or deck, and the comparison in the change policy has not been made.
+
+## Amendment, 2026-12-07: modes inside `econ-learn`
+
+Adopted at the user's request after a review of the handout changes. `econ-learn` routes each request by what the student wants to take away, not by the kind of source:
+
+| Mode | The student wants | Opens with | Finished when |
+| --- | --- | --- | --- |
+| `explain` | one point understood (a term, a step, why something holds, a derivation, a paper or part of one, a link between lectures) | the answer | the student could say it back and knows when it holds |
+| `solve` | a problem solved (Homework, a past-exam question, a coding problem set) | the matching Slide method | the steps can be reproduced and the method is named |
+| `check` | their own answer, understanding or course code judged, or practice questions | the verdict | the student has what they need to find the fix; corrections only on request |
+| `study` | a whole lecture, course or topic learned (notes, handout, study guide, exam review, teaching from zero) | the question | a variant of the target task can be solved from the text alone |
+| `course` | a course mapped or indexed, or a study log | — | the map or log serves the next request |
+
+Why: rules that fit one mode were stated for every request in `SKILL.md` and needed exceptions ("answer first" against a handout's question-first roadmap; practice answers held back against a guide's check-yourself answers). Each mode's opening and finish line now sit with that mode. The kind of source decides how it is read and labeled, which stays in the guides.
+
+The mode names are also the link-edition route names and the `Skill:` line, and the task files carry them (`explain-*.md`, `solve.md`, `check.md`, `study.md`). `check` is new; the student's own research stays in `econ-analysis`. The five-skill table above is unchanged.
+
+Status at adoption: structural tests pass; the modes have not yet been run on real material. Whether the five `explain` pages should merge is left to that comparison.

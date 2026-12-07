@@ -84,7 +84,7 @@ class CourseContracts(unittest.TestCase):
     def test_visual_first_policy_and_figure_index(self):
         skill = (SKILL / "SKILL.md").read_text(encoding="utf-8").lower()
         visual = (SKILL / "guides/figures.md").read_text(encoding="utf-8").lower()
-        expert = (SKILL / "tasks/explain.md").read_text(encoding="utf-8").lower()
+        expert = (SKILL / "tasks/explain-why.md").read_text(encoding="utf-8").lower()
         index = (SKILL / "templates/figure-index.md").read_text(encoding="utf-8")
         self.assertIn("visuals as a first-class", skill)
         self.assertIn("do not wait for prose", skill)
@@ -316,8 +316,8 @@ class CourseContracts(unittest.TestCase):
             self.assertEqual(bundle.validate(tex, compile_requested=True), [])
 
     def test_no_extra_chart_or_homework_without_source(self):
-        doc = (SKILL / "tasks/whole-lecture.md").read_text(encoding="utf-8").lower()
-        self.assertIn("only when it sharpens the answer", doc)
+        doc = (SKILL / "tasks/study.md").read_text(encoding="utf-8").lower()
+        self.assertIn("only where it sharpens a step", doc)
         self.assertIn("only when a reusable record helps", doc)
         self.assertIn("only when", (SKILL / "guides/figures.md").read_text(encoding="utf-8").lower())
         self.assertIn("homework", doc)

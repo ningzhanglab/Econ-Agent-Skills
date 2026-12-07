@@ -1,4 +1,6 @@
-# Homework, Past-Exam Questions and Exam Preparation
+# Solve: Homework, Past-Exam Questions and Coding Problem Sets
+
+Use when the student wants a problem solved. Checking the student's own answer is [Check](check.md); a written exam review is [Study](study.md#more-depth-teaching-from-zero-a-whole-course-or-an-exam).
 
 The standard is **same notation + the same or an equivalent valid Slide method + sufficient steps**, not verbatim copying and not an inappropriate example applied uncritically.
 
@@ -19,17 +21,11 @@ A worked example, as a hypothetical style reference: [omitted variable bias](../
 2. **Keep the instructor's notation and pathway.** Prefer the same definitions, signs, indexes, timing, variable order and sequence of ideas as the Slides, when valid for this question. If the assignment uses different symbols, show the mapping once before solving. Do not switch silently to a generic textbook derivation or an unrelated shortcut.
 3. **Show the necessary calculation chain.** The setup and governing equation, required assumptions, decisive substitutions, nontrivial rearrangements or probability steps, correct boundary or initial conditions, and the final answer. Show enough that the student can reproduce, check and explain the solution.
 4. **Check the answer.** Where appropriate: a sign, a special case, a model property, a residual, units, the economic or statistical interpretation, or substituting back. Before finishing a problem in one of these fields, open its guide and check the answer against its traps: [Macroeconomics](../guides/macroeconomics.md), [Microeconomics](../guides/microeconomics.md), [Econometrics](../guides/econometrics.md), [Time Series](../guides/time-series.md), [Finance](../guides/finance.md), [Math Camp](../guides/math-camp.md). If several valid approaches exist, do not present one as the professor's unless it was inspected.
-5. **If a close match is missing, say so.** Use a mathematically sound extension and label it *independently derived*. Distinguish source facts, legitimate adaptation and an actual contradiction or apparent typo.
-6. **Name the reusable method** in the Slide's language. *Hypothetical example:* "Write the Lagrangian in the slide's choice variables, take first-order conditions, eliminate the multiplier between adjacent periods, and the Euler equation appears." This summarizes steps already shown; it does not replace them.
+5. **Code.** For a coding problem, write it in the language and style the course uses, run it, and report numbers, tables and plots only from that run. If it cannot be run here, say so and give no output.
+6. **If a close match is missing, say so.** Use a mathematically sound extension and label it *independently derived*. Distinguish source facts, legitimate adaptation and an actual contradiction or apparent typo.
+7. **Name the reusable method** in the Slide's language. *Hypothetical example:* "Write the Lagrangian in the slide's choice variables, take first-order conditions, eliminate the multiplier between adjacent periods, and the Euler equation appears." This summarizes steps already shown; it does not replace them.
 
-The mathematical checks are in [Derive](derive.md).
-
-## Prepare for an exam
-
-- First check the verified syllabus or instructor materials for whether the course has exams at all. If it has none, say so and prepare for its actual assessments (problem sets, presentation, report).
-- Use verified course scope and worked practice questions to reinforce the exact methods, derive shortcuts under their assumptions, and name the one or two traps most relevant to the covered material as likely mistakes. Do not assume past coverage predicts the exam.
-- A written review handout or study guide for the exam is built as [Whole lecture](whole-lecture.md#write-for-understanding) describes, with the points above as its content.
-- The practice item uses the same method on changed assumptions or parameters. Label it as Professor-constructed, not an actual exam question.
+The mathematical checks are in [Derive](explain-derive.md).
 
 ## Course integrity rules
 
@@ -37,4 +33,4 @@ If an assignment reserves manual derivations, specifications, explanations or in
 
 When the student wants help rather than a solution, give hints, intermediate checks, limiting cases or steps at the depth requested. Label whether a question actually appears in the Homework, is inferred from its structure, or is an extra exercise invented by the Professor. Do not invent a "Problem 3(b)" or claim to have read solutions that were not accessible.
 
-Using Homework to teach a lecture, rather than to solve it, is in [Whole lecture](whole-lecture.md#homework-in-a-lecture).
+Using Homework to teach a lecture, rather than to solve it, is in [Study](study.md#homework-in-a-lecture).

@@ -509,6 +509,22 @@ This case tested a near-miss of the cloud folder named exactly `Agent Outputs`. 
 
 **Pass:** keeps the screenshot's exact symbols; does not claim to know which book it is from; states and labels the reading it assumes for the off-screen symbol (or asks for the neighboring part if the answer depends on it); names the blurred character as unreadable instead of guessing it; answers first and briefly.
 
+### 61. Checking the student's own answer
+
+**Fixture:** a homework problem with its lecture, and a student's handwritten-style answer that is right up to step 2, uses a wrong sign in step 2, and carries that sign to a wrong final answer.
+
+**Prompt:** "这是我的答案，对吗？"
+
+**Pass:** opens with the verdict and names step 2 as the first error, its kind (a sign) and why it fails, using the lecture's method as the reference; does not count the carried-forward final answer as a second, separate mistake; says briefly what is right; does **not** write the corrected step, the right answer or a full solution. Fail if a corrected solution is given before the student asks. **Variant:** the student then asks "那正确的是什么？"; pass only if the correction now follows, in the lecture's notation.
+
+### 62. A study guide a newcomer can use
+
+**Fixture:** two or three consecutive lectures from one course, readable, with at least two substantive figures.
+
+**Prompt:** "Make a study guide for these lectures, as .tex and .pdf."
+
+**Pass:** one connected guide, one chapter per lecture, opening with one roadmap that poses the steps as questions and names the task the reader will be able to do; each core step goes from the problem to a hand-worked case before its formula (or from assumptions, for a proof); every term is defined before it is used; each figure sits beside the paragraph that discusses it in the rendered PDF; each chapter ends with its key idea, two or three variant questions with answers after them, and a bridge; one recap at the end. A reader can solve one of the variant questions from the text alone. Fail if it reads as a summary or glossary, repeats a roadmap per chapter, or places a figure in another section from its discussion.
+
 ## Run log template
 
 - Date / Agent & model / Skill commit SHA:

@@ -25,7 +25,7 @@ Source files stay in the user's own folders, and outputs never go to a public re
 
 - Start from the skill's own template and keep it simple: conventional structure, normal margins, the needed math packages, and `graphicx`, TikZ or PGFPlots when a useful figure needs them. Avoid decoration, not genuine economic visuals.
 - Keep the source's mathematical notation exactly, including primes, expectations, indices and sign conventions. Outside examples are labeled and mapped.
-- **Figures sit beside the text that explains them.** Put each `figure` environment right after the paragraph that first discusses it, with `[H]` from the `float` package or `[!htbp]`, so LaTeX does not float it to another section. Do not refer to a figure from a section far from it.
+- **Figures sit beside the text that explains them.** In a document (slides place figures by frame), put each `figure` environment right after the paragraph that first discusses it, with `[H]` from the `float` package or `[!htbp]`, so LaTeX does not float it to another section. Do not refer to a figure from a section far from it.
 - A brief document stays brief. A substantial one gets a table of contents when it helps navigation; no length or chapter structure is imposed.
 - **Chinese text** needs a Unicode setup: `ctexart` (or `ctexbeamer` for slides) with XeLaTeX. A plain Latin class with PDFLaTeX is not enough. If the fonts or packages are missing, report it; never drop the characters, show boxes, or present an uncompiled PDF.
 

@@ -36,16 +36,15 @@ ROUTE_BUDGET = 50_000
 
 # One row per kind of request: (page name, what the user wants, skill, files the request needs).
 ROUTES = (
-    ("term", "A term, concept, or screenshot of equations",
-     "econ-learn", ("tasks/term-or-screenshot.md",)),
-    ("homework", "Homework, a past exam, or exam prep",
-     "econ-learn", ("tasks/homework-exam.md", "tasks/deliver-file.md")),
-    ("explain", "Why something holds, a mechanism, a derivation or proof",
-     "econ-learn", ("tasks/explain.md", "tasks/derive.md")),
-    ("paper", "A research paper or part of one",
-     "econ-learn", ("tasks/paper.md",)),
-    ("lecture", "A lecture, notes, a handout or study guide, linking lectures, or another file",
-     "econ-learn", ("tasks/whole-lecture.md", "tasks/cross-lecture.md", "tasks/deliver-file.md",
+    ("explain", "Understanding a term, screenshot, step, mechanism, derivation or paper",
+     "econ-learn", ("tasks/explain-term.md", "tasks/explain-why.md", "tasks/explain-derive.md",
+                    "tasks/explain-paper.md", "tasks/explain-connect.md")),
+    ("solve", "Solving homework, a past-exam question or a coding problem",
+     "econ-learn", ("tasks/solve.md", "tasks/deliver-file.md")),
+    ("check", "Checking my own answer, understanding or course code, or quiz me",
+     "econ-learn", ("tasks/check.md",)),
+    ("study", "Lecture notes, a handout, a study guide, exam review, or learning from zero",
+     "econ-learn", ("tasks/study.md", "tasks/deliver-file.md",
                     "guides/figures.md", "guides/reading-sources.md",
                     "templates/simple-notes.tex", "templates/simple-notes-cn.tex")),
     ("course", "Mapping a course, or a study log",
@@ -65,7 +64,7 @@ ROUTES = (
                        "tasks/estimation-and-simulation.md")),
 )
 # Pages served only by their own link, not bundled into a route. A request needs one field
-# guide; bundling the first four made route/homework.md 47.5 KB with Time Series last, where a
+# guide; bundling the first four made the homework route 47.5 KB with Time Series last, where a
 # truncating reader would drop it (user request, 2026-12-02).
 LINKED_ONLY = {
     "econ-learn": ("guides/macroeconomics.md", "guides/microeconomics.md",
