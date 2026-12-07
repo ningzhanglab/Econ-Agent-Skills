@@ -1,6 +1,6 @@
 ---
 name: econ-present
-description: Build, revise or check economics slides for a research seminar, reading group, class or job talk. Present a paper, the user's research, a lecture or a model through a clear argument grounded in the source. Deliver Beamer source and compiled PDF by default for requested deck files. Use econ-learn for explaining material to the user in chat.
+description: Build, revise or check economics slides for a research seminar, reading group, class or job talk. Present a paper, the user's research, a lecture or a model through a clear argument grounded in the source. Deliver Beamer source and compiled PDF by default for requested deck files. Use econ-learn for explaining material to the user and for handouts or study guides to learn from.
 ---
 
 # Econ Present
@@ -43,7 +43,7 @@ The user's instruction in the conversation overrides any default here or in a ta
 - **Figure layout:** center the figure and left-align the explanatory sentence below it by default. Place the explanation beside the figure when it helps the audience read it.
 - **Overlays:** no `\pause` or overlays, so the PDF has one page per slide; use them only on request.
 - **Extras, only on request:** a content file (`_content.md`), speaker notes, a handout version. The reply may mention in one line that a content file or speaker notes are available: at most once in a conversation, and not again after the user declined or did not take it up.
-- **Article handout:** For a requested prose handout, start from the [handout template](templates/simple-handout.tex). Replace the sample text with the presentation's content.
+- **Article handout:** a prose version of the talk, for its audience. Start from the [handout template](templates/simple-handout.tex) and fill it with the presentation's content. A handout or study guide for learning a lecture is `econ-learn`.
 - **Handover:** in chat, with math in LaTeX; a short `.md` beside the deck only if the user asks for a file.
 - **House style:** adapt the defaults when doing so improves the talk. Explain consequential choices in the handover.
 

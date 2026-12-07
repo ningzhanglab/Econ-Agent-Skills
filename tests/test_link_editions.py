@@ -34,7 +34,7 @@ class LinkEditionTests(unittest.TestCase):
                 self.assertTrue(path.is_file(), f"{target}: {url}")
 
     def test_homework_links_to_its_guide_and_example_directly(self):
-        page = ROOT / "link" / "econ-learn" / "tasks" / "homework-exam.md"
+        page = ROOT / "link" / "econ-learn" / "tasks" / "solve.md"
         text = page.read_text(encoding="utf-8")
         self.assertIn(f"{le.RAW_BASE}/link/econ-learn/guides/time-series.md", text)
         self.assertIn(f"{le.RAW_BASE}/link/econ-learn/examples/omitted-variable-homework-example.md", text)
@@ -76,9 +76,9 @@ class LinkEditionTests(unittest.TestCase):
                         self.assertIn(text.rstrip(), page)
 
     def test_routes_keep_local_defaults_and_delivery_on_the_page(self):
-        lecture = (ROOT / "link/route/lecture.md").read_text(encoding="utf-8")
+        lecture = (ROOT / "link/route/study.md").read_text(encoding="utf-8")
         course = (ROOT / "link/route/course.md").read_text(encoding="utf-8")
-        homework = (ROOT / "link/route/homework.md").read_text(encoding="utf-8")
+        homework = (ROOT / "link/route/solve.md").read_text(encoding="utf-8")
         self.assertIn('[requested documents default](#defaults)', lecture)
         self.assertIn('[Deliver a file](#included-tasks-deliver-file-md)', course)
         self.assertLess(len(homework.encode("utf-8")), 48_000)
@@ -98,7 +98,7 @@ class LinkEditionTests(unittest.TestCase):
                 self.assertTrue((ROOT / "link" / name / rel).is_file(), f"{name}: {rel} has no link page")
 
     def test_homework_route_links_each_field_guide(self):
-        homework = (ROOT / "link/route/homework.md").read_text(encoding="utf-8")
+        homework = (ROOT / "link/route/solve.md").read_text(encoding="utf-8")
         for rel in le.LINKED_ONLY["econ-learn"]:
             self.assertNotIn(f"## Included: {rel}", homework)
             self.assertIn(f"{le.RAW_BASE}/link/econ-learn/{rel}", homework)

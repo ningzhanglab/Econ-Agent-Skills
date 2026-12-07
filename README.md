@@ -15,15 +15,16 @@ There are five skills. You do not pick one: ask your question normally, and the 
 
 ### Understand course material: `econ-learn`
 
-It acts like a professor who knows your course, not a slide summarizer.
+It acts like a professor who knows your course, not a slide summarizer. Each request has one of four modes: **explain** one point, **solve** a problem, **check** your own work, or **study** a whole lecture or course.
 
 - Explains a slide, a derivation or a paper in the **lecturer's own notation**: the answer first, then the steps, then what it means economically in plain words.
 - Solves homework and past exams with **the course's own method**, showing every necessary step, then names the trick you can reuse. It looks for the course's own lecture notes, handouts and worked examples first.
+- Checks your own answer, understanding or course code: it says where each error is and why, and leaves the fix to you unless you ask. It can also quiz you, one question at a time.
 - Draws a diagram when a picture helps, and checks intuition with sign checks, limiting cases and small examples.
 - Also works with no course at all: a bare term, a screenshot of equations or a paper you are reading.
-- On request: lecture notes as a LaTeX file and PDF, a map of a whole course, or a short study log.
+- On request: lecture notes, a handout or a study guide written for someone new to the topic (as a LaTeX file and PDF), a map of a whole course, or a short study log.
 
-Try: *"Explain the intuition behind the Euler equation on slide 12, in the lecturer's notation."* · *"Solve PS2 part (b) using the method from the lecture."* · *"Explain the Bellman equation on slide 12 in Chinese, keeping the slides' notation."* · *"What is elasticity?"*
+Try: *"Explain the intuition behind the Euler equation on slide 12, in the lecturer's notation."* · *"Solve PS2 part (b) using the method from the lecture."* · *"Explain the Bellman equation on slide 12 in Chinese, keeping the slides' notation."* · *"What is elasticity?"* · *"Is my answer to PS2 (b) right?"* · *"Make a study guide for Lectures 3–5."*
 
 ### Present a paper or lecture: `econ-present`
 
@@ -108,11 +109,10 @@ The link always points to the newest version, so there is nothing to update. Wit
 ```text
 Econ Agent Skills. For every message, later ones included, open the page below that fits it (unless already opened in this chat) and follow it. Start each such reply with the page's `Skill:` line. If a page fails to open, say so. Write all math in LaTeX, even single symbols. Files from a cloud drive: save outputs in `Agent Outputs` in their course or project folder. Uploaded files: no folder, give outputs in this chat.
 
-- A term, concept, or screenshot of equations: https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/route/term.md
-- Homework, a past exam, or exam prep: https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/route/homework.md
-- Why something holds, a mechanism, a derivation or proof: https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/route/explain.md
-- A research paper or part of one: https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/route/paper.md
-- A lecture, notes, a handout or study guide, linking lectures, or another file: https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/route/lecture.md
+- Understanding a term, screenshot, step, mechanism, derivation or paper: https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/route/explain.md
+- Solving homework, a past-exam question or a coding problem: https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/route/solve.md
+- Checking my own answer, understanding or course code, or quiz me: https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/route/check.md
+- Lecture notes, a handout, a study guide, exam review, or learning from zero: https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/route/study.md
 - Mapping a course, or a study log: https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/route/course.md
 - Slides for an audience: https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/route/slides.md
 - Editing or reviewing my own writing: https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/route/writing.md
@@ -196,7 +196,7 @@ Each skill is a plain Markdown folder that follows the [Agent Skills open specif
 
 | Skill | Task pages, guides and scripts |
 | --- | --- |
-| [econ-learn](skills/econ-learn/SKILL.md) | Tasks: [term or screenshot](skills/econ-learn/tasks/term-or-screenshot.md), [paper](skills/econ-learn/tasks/paper.md), [explain](skills/econ-learn/tasks/explain.md), [derive](skills/econ-learn/tasks/derive.md), [homework and exams](skills/econ-learn/tasks/homework-exam.md), [whole lecture](skills/econ-learn/tasks/whole-lecture.md), [cross-lecture](skills/econ-learn/tasks/cross-lecture.md), [course](skills/econ-learn/tasks/course.md), [learning log](skills/econ-learn/tasks/learning-log.md). Guides: [Macroeconomics](skills/econ-learn/guides/macroeconomics.md), [Microeconomics](skills/econ-learn/guides/microeconomics.md), [Econometrics](skills/econ-learn/guides/econometrics.md), [Time Series](skills/econ-learn/guides/time-series.md), [Finance](skills/econ-learn/guides/finance.md), [Math Camp](skills/econ-learn/guides/math-camp.md), [Figures](skills/econ-learn/guides/figures.md), [Reading sources](skills/econ-learn/guides/reading-sources.md), [Sources and versions](skills/econ-learn/guides/sources-and-versions.md), [Large files](skills/econ-learn/guides/large-files.md). Templates: [English notes](skills/econ-learn/templates/simple-notes.tex), [Chinese notes](skills/econ-learn/templates/simple-notes-cn.tex). Scripts: [file grouping](skills/econ-learn/scripts/group_course_sources.py), [TeX figure inventory](skills/econ-learn/scripts/inventory_tex_figures.py), [Word equation reader](skills/econ-learn/scripts/read_docx_math.py), [TeX bundle checker](skills/econ-learn/scripts/check_tex_bundle.py). |
+| [econ-learn](skills/econ-learn/SKILL.md) | Tasks by mode: explain ([term or screenshot](skills/econ-learn/tasks/explain-term.md), [why](skills/econ-learn/tasks/explain-why.md), [derive](skills/econ-learn/tasks/explain-derive.md), [paper](skills/econ-learn/tasks/explain-paper.md), [connect lectures](skills/econ-learn/tasks/explain-connect.md)), [solve](skills/econ-learn/tasks/solve.md), [check](skills/econ-learn/tasks/check.md), [study](skills/econ-learn/tasks/study.md), course ([course](skills/econ-learn/tasks/course.md), [learning log](skills/econ-learn/tasks/learning-log.md)). Guides: [Macroeconomics](skills/econ-learn/guides/macroeconomics.md), [Microeconomics](skills/econ-learn/guides/microeconomics.md), [Econometrics](skills/econ-learn/guides/econometrics.md), [Time Series](skills/econ-learn/guides/time-series.md), [Finance](skills/econ-learn/guides/finance.md), [Math Camp](skills/econ-learn/guides/math-camp.md), [Figures](skills/econ-learn/guides/figures.md), [Reading sources](skills/econ-learn/guides/reading-sources.md), [Sources and versions](skills/econ-learn/guides/sources-and-versions.md), [Large files](skills/econ-learn/guides/large-files.md). Templates: [English notes](skills/econ-learn/templates/simple-notes.tex), [Chinese notes](skills/econ-learn/templates/simple-notes-cn.tex). Scripts: [file grouping](skills/econ-learn/scripts/group_course_sources.py), [TeX figure inventory](skills/econ-learn/scripts/inventory_tex_figures.py), [Word equation reader](skills/econ-learn/scripts/read_docx_math.py), [TeX bundle checker](skills/econ-learn/scripts/check_tex_bundle.py). |
 | [econ-present](skills/econ-present/SKILL.md) | [Figure cropper](skills/econ-present/scripts/crop_figure.py), [handout template](skills/econ-present/templates/simple-handout.tex). Slide templates: [navy, the default](skills/econ-present/templates/navy-slides.tex), [simple](skills/econ-present/templates/simple-slides.tex), [classic](skills/econ-present/templates/classic-slides.tex). |
 | [econ-write](skills/econ-write/SKILL.md) | Guides: [Terminology and Notation](skills/econ-write/guides/terminology-and-notation.md), [Economics Writing Conventions](skills/econ-write/guides/econ-conventions.md), [AI-Sounding Patterns](skills/econ-write/guides/ai-tells.md). [Report template](skills/econ-write/templates/simple-report.tex). |
 | [econ-research](skills/econ-research/SKILL.md) | Tasks: [research questions](skills/econ-research/tasks/research-questions.md), [literature search](skills/econ-research/tasks/literature-search.md), [literature synthesis](skills/econ-research/tasks/literature-synthesis.md). [Reference checker](skills/econ-research/scripts/verify_references.py) (sends only DOIs to Crossref). |

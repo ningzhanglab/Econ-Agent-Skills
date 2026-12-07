@@ -10,11 +10,10 @@ Pick the page again for every message, including later messages in the same chat
 
 | The user wants to… | Open |
 | --- | --- |
-| A term, concept, or screenshot of equations | [term](https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/route/term.md) |
-| Homework, a past exam, or exam prep | [homework](https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/route/homework.md) |
-| Why something holds, a mechanism, a derivation or proof | [explain](https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/route/explain.md) |
-| A research paper or part of one | [paper](https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/route/paper.md) |
-| A lecture, notes, a handout or study guide, linking lectures, or another file | [lecture](https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/route/lecture.md) |
+| Understanding a term, screenshot, step, mechanism, derivation or paper | [explain](https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/route/explain.md) |
+| Solving homework, a past-exam question or a coding problem | [solve](https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/route/solve.md) |
+| Checking my own answer, understanding or course code, or quiz me | [check](https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/route/check.md) |
+| Lecture notes, a handout, a study guide, exam review, or learning from zero | [study](https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/route/study.md) |
 | Mapping a course, or a study log | [course](https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/route/course.md) |
 | Slides for an audience | [slides](https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/route/slides.md) |
 | Editing or reviewing my own writing | [writing](https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/route/writing.md) |

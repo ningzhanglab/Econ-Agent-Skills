@@ -1,6 +1,6 @@
-# A Term or a Screenshot, With No Course Behind It
+# Explain a Term or a Screenshot, With No Course Behind It
 
-Many questions come with no course: a term, a screenshot from a book or website, a small step the student could not follow. **Whatever the student sends is the source.** Do not search for a course folder, build an index or ask for slides unless the student points to a course. A written handout or study guide, even one organized by key terms, is not this page: it follows [Whole lecture](whole-lecture.md#write-for-understanding).
+Many questions come with no course: a term, a screenshot from a book or website, a small step the student could not follow. **Whatever the student sends is the source.** Do not search for a course folder, build an index or ask for slides unless the student points to a course. A written handout or study guide, even one organized by key terms, is not this page: it follows [Study](study.md).
 
 ## Defaults
 
@@ -25,4 +25,4 @@ Many questions come with no course: a term, a screenshot from a book or website,
 
 ## A small step the student could not follow
 
-Answer the step directly, justify it in one line, and check the intuition against the math. A worked example, as a hypothetical style reference: [one sign in the Slutsky equation](../examples/slutsky-teaching-example.md). If the block turns out to be deeper (a missing method, a model the text assumes), continue with [Explain](explain.md).
+Answer the step directly, justify it in one line, and check the intuition against the math. A worked example, as a hypothetical style reference: [one sign in the Slutsky equation](../examples/slutsky-teaching-example.md). If the block turns out to be deeper (a missing method, a model the text assumes), continue with [Why](explain-why.md).
