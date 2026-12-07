@@ -4,6 +4,8 @@ A short, chronological summary of meaningful changes to the Econ Agent Skills re
 
 ## Unreleased
 
+- **Changed (econ-learn study, at the user's request):** four more fixed forms loosened: usually one chapter per lecture (a short lecture may join its neighbor, a long one take two); terms defined briefly, not in exactly one sentence; check-yourself questions in whatever form suits the material; the planning steps merged into one storyline the agent thinks through for itself. [Four forms loosened](logs/2026-12-07-study-four-forms-loosened.md).
+
 - **Changed (econ-learn study, at the user's request):** figures, tables and worked examples are used generously, planned per mechanism, comparison and idea; the remaining fixed pieces are loosened (the opening orients rather than following a set form, the recap's limitation only where one matters, the main example only where it fits, a second example and the per-turn variant question no longer fixed). [Visuals and loose structure](logs/2026-12-07-study-visuals-loose-structure.md).
 
 - **Changed (econ-learn study, at the user's request):** transitions between steps and chapters read naturally, as in a good lecture: the next step grows out of what the last left open, without stock lines. [Natural transitions](logs/2026-12-07-study-natural-transitions.md).
