@@ -25,7 +25,7 @@ Use this for asset pricing, financial economics, corporate finance, derivatives 
 
 ## Common traps to anticipate
 
-These are general finance, not claims about the lecture. Use them as [Why](https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/econ-learn/tasks/explain-why.md) (section "common-traps") describes: in the lecture's notation and conventions, and only the trap that bears on the current question.
+These are general finance, not claims about the lecture. Use them as [Why](https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/econ-learn/tasks/explain.md) (section "common-traps") describes: in the lecture's notation and conventions, and only the trap that bears on the current question.
 
 - **Risk-neutral probabilities read as beliefs.** They are state prices rescaled by the risk-free rate, so when the SDF is high in bad states, as in standard models, they put more weight on those states than investors' beliefs do. A forecast taken from option prices under the risk-neutral measure is not an expectation under the physical one.
 - **Volatility taken to earn a premium.** In these models only risk that covaries with the SDF is priced. Idiosyncratic risk that can be diversified away earns no premium; under the CAPM only the market beta does.

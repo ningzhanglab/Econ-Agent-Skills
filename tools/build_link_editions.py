@@ -37,8 +37,7 @@ ROUTE_BUDGET = 50_000
 # One row per kind of request: (page name, what the user wants, skill, files the request needs).
 ROUTES = (
     ("explain", "Understanding a term, screenshot, step, mechanism, derivation or paper",
-     "econ-learn", ("tasks/explain-term.md", "tasks/explain-why.md", "tasks/explain-derive.md",
-                    "tasks/explain-paper.md", "tasks/explain-connect.md")),
+     "econ-learn", ("tasks/explain.md",)),
     ("solve", "Solving homework, a past-exam question or a coding problem",
      "econ-learn", ("tasks/solve.md", "tasks/deliver-file.md")),
     ("check", "Checking my own answer, understanding or course code, or quiz me",

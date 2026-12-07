@@ -101,6 +101,6 @@ Adopted at the user's request after a review of the handout changes. `econ-learn
 
 Why: rules that fit one mode were stated for every request in `SKILL.md` and needed exceptions ("answer first" against a handout's question-first roadmap; practice answers held back against a guide's check-yourself answers). Each mode's opening and finish line now sit with that mode. The kind of source decides how it is read and labeled, which stays in the guides.
 
-The mode names are also the link-edition route names and the `Skill:` line, and the task files carry them (`explain-*.md`, `solve.md`, `check.md`, `study.md`). `check` is new; the student's own research stays in `econ-analysis`. The five-skill table above is unchanged.
+The mode names are also the link-edition route names and the `Skill:` line, and the task files carry them (`explain.md`, `solve.md`, `check.md`, `study.md`). `check` is new; the student's own research stays in `econ-analysis`. The five-skill table above is unchanged.
 
-Status at adoption: structural tests pass. A first comparison on real material ([evaluation log](logs/2026-12-07-econ-learn-modes-evaluation.md)) ranked the new pages first for `check`, `explain` and `study` and second for `solve`. Whether the five `explain` pages should merge waits for a second run that includes a theory course.
+Status at adoption: structural tests pass. A first comparison on real material ([evaluation log](logs/2026-12-07-econ-learn-modes-evaluation.md)) ranked the new pages first for `check`, `explain` and `study` and second for `solve`. At the user's request, the five `explain` pages were then merged into one `explain.md` with a section per kind of question, without waiting for a second run ([log](logs/2026-12-07-econ-learn-explain-one-page.md)).

@@ -4,6 +4,8 @@ A short, chronological summary of meaningful changes to the Econ Agent Skills re
 
 ## Unreleased
 
+- **Changed (econ-learn, at the user's request):** the five `explain` pages (term or screenshot, why, derive, paper, connect) are merged into one [explain.md](skills/econ-learn/tasks/explain.md) with a section per kind of question; the agent opens only the section it needs. Rules are unchanged; restatements between the pages were dropped. The `explain` route address is unchanged. [One page](logs/2026-12-07-econ-learn-explain-one-page.md).
+
 - **Fixed (econ-learn modes, review follow-up):** the two failures from the comparison run are fixed: a handout states which pages were read in the chat reply, not in the document, and brings in Homework only when the student attached or asked for it. `study` covers exam preparation in chat as well as in writing; `check` also tests an answer against the field's known traps; checking one's own coursework routes to `econ-learn`, not `econ-analysis`. Rules stated twice were trimmed (Why, Derive, Solve Defaults, the `SKILL.md` formula line), the `explain` page table merged into the mode table, and the description shortened. New behavioral case E08: a `check` reply points out the error without giving the correction. [Follow-up](logs/2026-12-07-econ-learn-modes-followup.md).
 
 - **Testing (econ-learn modes, first comparison run):** one real request per mode on two of the user's courses, each run with the new pages, the previous pages and no skill, graded blind. New ranked first for `check` (the only one to leave the fix to the student), `explain` and `study` (32/35 against 27 and 22: a running worked example, a question-first roadmap and variant questions), and second for `solve`, where both skill versions were correct. Two failures recorded but not yet fixed: process notes inside a handout and unrequested Homework mapping. [Evaluation](logs/2026-12-07-econ-learn-modes-evaluation.md).
@@ -572,7 +574,7 @@ _Chat LaTeX rule, wording now in force after the entries below: "Ordinary questi
 ### Design — Teach first, route workflows on demand
 
 - Reorganized `econ-phd-professor` around learner intent and six adaptive explanation modes rather than a fixed multi-step file/indexing process.
-- Added a focused [Teaching Design](skills/econ-learn/tasks/explain-why.md) reference integrating exact-notation mathematics, visual intuition, Homework and economics depth without mandatory headings or extra artifacts.
+- Added a focused [Teaching Design](skills/econ-learn/tasks/explain.md) reference integrating exact-notation mathematics, visual intuition, Homework and economics depth without mandatory headings or extra artifacts.
 - Simplified core reference routing while keeping all source integrity, original-figure provenance, course mapping, and exact private `Agent Outputs/` + default TeX/PDF requirements.
 - Added proportional evaluation guidance: preserve existing CI, but prioritize Skill design and limit new end-to-end or multi-file tests to significant changes.
 - Details: [2026-10-24-professor-teaching-first-design.md](logs/2026-10-24-professor-teaching-first-design.md).

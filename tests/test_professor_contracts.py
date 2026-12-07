@@ -84,7 +84,7 @@ class CourseContracts(unittest.TestCase):
     def test_visual_first_policy_and_figure_index(self):
         skill = (SKILL / "SKILL.md").read_text(encoding="utf-8").lower()
         visual = (SKILL / "guides/figures.md").read_text(encoding="utf-8").lower()
-        expert = (SKILL / "tasks/explain-why.md").read_text(encoding="utf-8").lower()
+        expert = (SKILL / "tasks/explain.md").read_text(encoding="utf-8").lower()
         index = (SKILL / "templates/figure-index.md").read_text(encoding="utf-8")
         self.assertIn("visuals as a first-class", skill)
         self.assertIn("do not wait for prose", skill)
