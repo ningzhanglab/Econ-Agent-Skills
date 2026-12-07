@@ -83,7 +83,7 @@ NOTE = """> **Edition code: `{code}`**
 
 ROUTE_NOTE = """> **Edition code: `{code}`**
 >
-> Use the workflow for this request. Read an included guide only when its situation applies and a delivery section or template only for the requested file. {listed} are on this page. Follow an external link only for a needed resource. If it cannot be opened, name it and pause the part that depends on it.
+> Use the workflow for this request. Read an included guide only when its situation applies and a delivery section or template only for the requested file. {listed} {verb} on this page. Follow an external link only for a needed resource. If it cannot be opened, name it and pause the part that depends on it.
 >
 > Start every reply that follows this page with the line `Skill: {name} · {code}`. This page covers one kind of request: when a later message in the chat asks for another kind, open that kind's page before answering.
 """
@@ -189,7 +189,8 @@ def render_route(name: str, skill: str, files: tuple[str, ...]) -> str:
     main = skill_dir / "SKILL.md"
     included = {(skill_dir / rel).resolve(): anchor_for(rel) for rel in ("SKILL.md", *files)}
     listed = ", ".join(f"`{rel}`" for rel in files)
-    note = ROUTE_NOTE.format(code=edition_code(skill_dir), listed=listed, name=name)
+    note = ROUTE_NOTE.format(code=edition_code(skill_dir), listed=listed, name=name,
+                             verb="is" if len(files) == 1 else "are")
     sections = []
     for rel in files:
         path = skill_dir / rel
