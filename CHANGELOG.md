@@ -4,6 +4,8 @@ A short, chronological summary of meaningful changes to the Econ Agent Skills re
 
 ## Unreleased
 
+- **Changed (econ-learn study, at the user's request):** handouts default to the big idea first: what each idea is for, how it works and when it applies, with only the formulas the reader needs, short or omitted derivations (full ones in a detailed handout), no chapter opening with a formula, and generous figures and tiny hand examples. Check-yourself questions test the idea. The detailed handout is the medium level, close to the lecture's derivations, made on request and by default for a written exam review. [Big idea first](logs/2026-12-07-study-big-idea-first.md).
+
 - **Changed (econ-learn study, at the user's request):** a lecture built around its own example leads its chapter with that example even when the main example fits; the main example appears briefly for comparison and the roadmap names both. An incidental lecture example is only pointed to. [Lecture's own example](logs/2026-12-07-study-lecture-own-example.md).
 
 - **Changed (econ-learn study, at the user's request):** in a handout, source labels are set by layout and explained once (unmarked = the lecture, derivation box = derived, Aside = added); a checked error in the lecture is corrected in the text with a footnote mark, and each chapter's Notes check gives the lecture's form, the correction and the reason; one main example runs through as many chapters as it fits and is switched only for a missing feature, with the reason given and each chapter's example in the roadmap. [Labels, errors, main example](logs/2026-12-07-study-labels-errors-main-example.md).
