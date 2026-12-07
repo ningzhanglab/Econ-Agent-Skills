@@ -31,11 +31,11 @@ PREFERENCES = {
         "written for a reader meeting the topic for the first time",
     ],
     "econ-learn/tasks/whole-lecture.md": [
-        "it is not a summary or a glossary",
-        "Its core is **steps and connecting parts**",
-        "Intuition, then formalism",
+        "they are not a summary, an overview or a glossary",
+        "a sequence of steps with connecting parts",
+        "Question, concrete case, formal statement, meaning",
         "Define every term and symbol at first use",
-        "Connect every section to the next",
+        "Between steps,** a connecting passage",
         "Place each figure beside its explanation",
     ],
     "econ-learn/tasks/deliver-file.md": [

@@ -3,38 +3,38 @@
 ## Defaults
 
 - **Reader:** someone meeting the topic for the first time, who knows the course's prerequisites but not this material, unless the user names another reader. Such a reader must be able to follow the document from start to finish without outside help.
-- **Order:** the instructor's order.
-- **Each block opens with its main result,** then derives it.
+- **Order:** the instructor's order across blocks; inside a block, the order in which a newcomer can follow it (below).
+- **Each block says where it is heading** (its main result, in words) at its start, then builds to it step by step.
 - **Included:** only relevant Homework, extensions and self-checks. No fixed length, chapter structure or section list.
 - **As a file:** only when asked. Follow the [requested documents default](../SKILL.md#defaults) and use XeLaTeX for the Chinese notes template.
 
-## Build the lesson
-
-Organize by coherent model blocks, not by slide. A lecture is a narrative: model motivation, prerequisites, mechanisms, sound derivations, figures integrated with equations, applications and recap. Do not replace a course with a file inventory, and do not pad with formula repetition.
-
-One possible thread: economic question → primitives and notation → key mechanism → diagram or equation → derivation or algorithm → what can go wrong → a verified Homework connection. Reorder or omit for the learner's actual need.
-
-Design check, not headings:
-
-1. **Anchor.** What is actually on the slides? Verify notation, timing, assumptions and source version ([Reading sources](../guides/reading-sources.md)).
-2. **Core idea.** What is being optimized or identified, what changes and why, and which misconception is most likely.
-3. **Representations together.** Equations, verbal intuition and figures are complementary ([Figures](../guides/figures.md)); the most instructive order can begin with a visual. Connect them instead of writing "intuition", "derivation" and "figure" as three disconnected sections.
-4. **Transfer.** If it genuinely helps, connect a verified Homework task or a second lecture ([Cross-lecture](cross-lecture.md)).
-5. **Trim and check.** Remove duplicate paragraphs, unnecessary background, boilerplate captions and status chatter. Confirm the central claim is correct under the stated assumptions, and surface the one limitation that matters rather than every caveat.
-
 ## Write for understanding
 
-A handout or study guide teaches; it is not a summary or a glossary. Its core is **steps and connecting parts**: the reader goes up one step at a time, each step uses only what earlier steps built, and a connecting passage between steps says why the next one is needed. A hard overview that states every result at once, or a list of entries of the form "term: meaning, formula, example", is a reference card, and a newcomer cannot learn from it. Read the draft as that newcomer would, and fix it until each rule below holds.
+Lecture notes, a handout or a study guide teach; they are not a summary, an overview or a glossary. The backbone is **a sequence of steps with connecting parts**: the reader climbs one step at a time, each step uses only what earlier steps built, and a connecting passage between steps says why the next one is needed. A newcomer cannot learn from a page that states every result at once, or from entries of the form "term: meaning, formula, example". Organize by model blocks, not by slide, and do not replace a course with a file inventory.
 
-1. **Start each block from a question.** Open with the problem the idea solves, in plain words, before any formula. *Hypothetical example:* "Today's return was high. Does that tell us anything about tomorrow's?" comes before $\rho_k = \gamma_k / \gamma_0$.
-2. **Intuition, then formalism.** Give the idea with a concrete case (a small table of numbers, a picture, a two-period story) first, then the formal definition, then what each part of the formula does. A formula appears only after the reader knows what question it answers.
-3. **Define every term and symbol at first use,** in one plain sentence, where it first appears. Never use a term that is defined later in the document. A term the reader should already know from a prerequisite gets a half-sentence reminder the first time.
-4. **Work examples step by step.** Each central idea gets at least one worked example with every intermediate step shown, ending with what the result means. Where the source allows, carry one running example through the whole document, so the reader watches the same case change as each new idea arrives, rather than meeting a fresh example per term.
-5. **Connect every section to the next.** Open each section by saying what the previous one left unresolved and how this one answers it. Close it with what the reader can now do and what is still missing. If two sections could swap places without changing a word, the link between them is missing.
-6. **Place each figure beside its explanation.** A figure appears right after the paragraph that first discusses it, never sections away and never before its idea is introduced. The text tells the reader what to look at ("the second panel wanders off and never comes back: that is what non-stationarity looks like"), and the caption states the takeaway, not only the content. Do not point to a figure that sits in another section; repeat or redraw it where it is needed. In TeX, place figures as [Deliver a file](deliver-file.md#write-the-tex) says, and check the rendered pages.
-7. **End with a recap that connects,** not a list: one short paragraph or diagram that shows how the ideas fit together, so the reader can retell the story.
+### Plan the steps before writing
 
-Being complete does not mean writing more: drop a term the reader does not need to understand the main thread, rather than give it a one-line entry.
+1. **Anchor.** Verify what is actually in the source: notation, timing, assumptions and version ([Reading sources](../guides/reading-sources.md)).
+2. **Write the storyline** in a few sentences: the question the material answers and the chain of ideas that leads to the answer. Each link in the chain becomes a step. An idea not on the chain is dropped, or goes in a short aside after the main thread; it does not get a one-line entry of its own.
+3. **For each step,** note what it needs from earlier steps or prerequisites and the misconception most likely there. A step that needs something not yet built means a step is missing.
+4. **Choose one running example** that can be carried through the whole document where the source allows, so the reader watches the same case change as each idea arrives, and choose the figures that show the mechanism ([Figures](../guides/figures.md)).
+
+### Write each step
+
+1. **Question, concrete case, formal statement, meaning.** Open with the problem the idea solves, in plain words. Show it on a concrete case: the running example, a small table of numbers, a picture, a two-period story. Then give the formal definition or derivation with every intermediate step shown and each part of the formula explained. Close with what the result means economically. *Hypothetical example:* "Today's return was high. Does that tell us anything about tomorrow's?" comes before $\rho_k = \gamma_k / \gamma_0$, and the step ends with what a small $\rho_1$ says about predictability.
+2. **Define every term and symbol at first use,** in one plain sentence, where it first appears. Never use a term that is defined later. A term the reader should know from a prerequisite gets a half-sentence reminder the first time.
+3. **Keep equations, words and figures together.** They explain one another, so do not split a step into separate "intuition", "derivation" and "figure" parts. The most instructive order may begin with a picture.
+4. **Place each figure beside its explanation:** right after the paragraph that first discusses it, never sections away or before its idea is introduced. The text tells the reader what to look at ("the second panel wanders off and never comes back"), and the caption states the takeaway, not only the content. Do not point to a figure in another section; repeat or redraw it where it is needed. In TeX, place figures as [Deliver a file](deliver-file.md#write-the-tex) says.
+
+### Connect the steps
+
+- **At the start,** a short roadmap: the question and the stops along the way.
+- **Between steps,** a connecting passage: what the last step left unresolved and how the next one answers it. If two sections could swap places without changing a word, the connection is missing.
+- **At the end,** a recap that connects rather than lists: a short paragraph or diagram showing how the steps fit together, so the reader can retell the story, plus the one limitation that matters. Where it genuinely helps, link a verified Homework task or another lecture ([Cross-lecture](cross-lecture.md)).
+
+### Check as the newcomer
+
+Read the draft from start to finish as the reader would. Is any term used before it is defined? Does any step need something not yet built? Could two sections swap? Is every figure next to its paragraph, with text saying what to see? Does every step end in meaning? Remove duplicate paragraphs, background off the storyline, boilerplate captions and status chatter, and confirm the central claim under the stated assumptions. Being complete does not mean writing more. In a file, check the rendered pages as well.
 
 ## Homework in a lecture
 
@@ -47,7 +47,7 @@ When a course has Homework, read the relevant problem alongside its lecture when
 
 ## Teaching from zero
 
-The rules in [Write for understanding](#write-for-understanding) apply with more weight: rebuild missing prerequisites in the lecture's notation, and justify each intermediate step before the general PhD-level claims, instead of giving a compressed technical summary.
+[Write for understanding](#write-for-understanding) applies with more weight: the storyline starts lower, missing prerequisites become steps of their own in the lecture's notation, and each intermediate step is justified before the general PhD-level claims.
 
 ## Coverage
 
