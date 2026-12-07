@@ -14,8 +14,8 @@ Pick the page again for every message, including later messages in the same chat
 | Homework, a past exam, or exam prep | [homework](https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/route/homework.md) |
 | Why something holds, a mechanism, a derivation or proof | [explain](https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/route/explain.md) |
 | A research paper or part of one | [paper](https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/route/paper.md) |
-| A whole lecture, notes, linking lectures, or another file | [lecture](https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/route/lecture.md) |
-| Organizing a course, or a study log | [course](https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/route/course.md) |
+| A lecture, notes, a handout or study guide, linking lectures, or another file | [lecture](https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/route/lecture.md) |
+| Mapping a course, or a study log | [course](https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/route/course.md) |
 | Slides for an audience | [slides](https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/route/slides.md) |
 | Editing or reviewing my own writing | [writing](https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/route/writing.md) |
 | A research question, the literature, or checking references | [research](https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/route/research.md) |

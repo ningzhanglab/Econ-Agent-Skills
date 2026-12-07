@@ -56,6 +56,7 @@ The user's instruction in the conversation overrides any default here or in a ta
 
 - **Math in chat:** all math in LaTeX from the first answer, even a single symbol in a sentence.
 - **Symbols and labels:** never translate variable names or equation labels.
+- **Written notes, handouts and study guides:** written for a reader meeting the topic for the first time, to build understanding, not to summarize. See [Whole lecture](tasks/whole-lecture.md#write-for-understanding).
 - **Depth:** match the question. A short algebra question gets a short answer; "teach from zero" rebuilds the missing prerequisites and justifies intermediate steps.
 - **Visuals:** no minimum and no maximum number of figures.
 - **Practice questions:** only in exam preparation or on request; one fresh item with its answer held back until the student asks. Never withhold an answer the student requested.
@@ -74,7 +75,7 @@ Open only what the request needs. A quick step needs nothing beyond this page.
 | Why something holds, the mechanism, why the model is built this way, a comparison of models or algorithms | [Explain](tasks/explain.md) |
 | A derivation, a proof, a skipped step, a counterexample | [Derive](tasks/derive.md) |
 | A Homework problem, a past-exam question, exam preparation | [Homework and exams](tasks/homework-exam.md) |
-| A whole lecture, lecture notes, a Handbook, teaching from zero | [Whole lecture](tasks/whole-lecture.md) |
+| A whole lecture, lecture notes, a Handbook, a handout or study guide (one lecture or several), teaching from zero | [Whole lecture](tasks/whole-lecture.md) |
 | How two lectures or models connect | [Cross-lecture](tasks/cross-lecture.md) |
 | Organizing a course, indexing a large collection, resuming from saved maps | [Course](tasks/course.md) |
 | Any file to be created or saved | [Deliver a file](tasks/deliver-file.md), together with the task's own page |

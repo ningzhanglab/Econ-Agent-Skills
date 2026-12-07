@@ -2,7 +2,7 @@
 
 # A Whole Course: Navigation and Onboarding
 
-Use when the user provides a semester's collection of materials, asks for a course overview or wants saved maps reused. A question about how two lectures connect is [Cross-lecture](https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/econ-learn/tasks/cross-lecture.md). A focused question about an available slide never needs onboarding first.
+Use when the user provides a semester's collection of materials, asks for a course overview or wants saved maps reused. A question about how two lectures connect is [Cross-lecture](https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/econ-learn/tasks/cross-lecture.md). A focused question about an available slide never needs onboarding first. A study guide or handout, even one spanning the whole course, is written by [Whole lecture](https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/econ-learn/tasks/whole-lecture.md) (section "more-depth-teaching-from-zero-or-a-whole-course"); this page only maps the material it draws on.
 
 ## Defaults
 

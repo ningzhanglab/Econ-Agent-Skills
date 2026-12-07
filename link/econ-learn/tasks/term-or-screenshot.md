@@ -2,7 +2,7 @@
 
 # A Term or a Screenshot, With No Course Behind It
 
-Many questions come with no course: a term, a screenshot from a book or website, a small step the student could not follow. **Whatever the student sends is the source.** Do not search for a course folder, build an index or ask for slides unless the student points to a course.
+Many questions come with no course: a term, a screenshot from a book or website, a small step the student could not follow. **Whatever the student sends is the source.** Do not search for a course folder, build an index or ask for slides unless the student points to a course. A written handout or study guide, even one organized by key terms, is not this page: it follows [Whole lecture](https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/econ-learn/tasks/whole-lecture.md) (section "write-for-understanding").
 
 ## Defaults
 
