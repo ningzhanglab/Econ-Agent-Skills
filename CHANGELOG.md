@@ -4,6 +4,8 @@ A short, chronological summary of meaningful changes to the Econ Agent Skills re
 
 ## Unreleased
 
+- **Changed (all skills, at the user's request):** three fixes from a test run of the handout rules. **Output folder:** the skills' file Defaults now state the cloud-drive rule the README prompt already gave (`Agent Outputs` inside the course or project folder), and an output folder that already exists for that course, even one named a little differently, is reused instead of making a second. **Document language:** a created document is in English unless the user asks otherwise; chat replies still follow the user's language. **Length (econ-learn study):** no length target for a lecture or a whole course. [Folder, language, length](logs/2026-12-07-output-folder-language-length.md).
+
 - **Changed (econ-learn, at the user's request):** [explain.md](skills/econ-learn/tasks/explain.md) is sorted by the question asked (what is it, why does it hold, how is it derived, how do these connect), after a section on reading the source first; the paper and screenshot sections are folded in, since the kind of source changes how it is read, not which section applies. No rule removed. [By question](logs/2026-12-07-econ-learn-explain-by-question.md).
 
 - **Changed (econ-learn, at the user's request):** the five `explain` pages (term or screenshot, why, derive, paper, connect) are merged into one [explain.md](skills/econ-learn/tasks/explain.md) with a section per kind of question; the agent opens only the section it needs. Rules are unchanged; restatements between the pages were dropped. The `explain` route address is unchanged. [One page](logs/2026-12-07-econ-learn-explain-one-page.md).

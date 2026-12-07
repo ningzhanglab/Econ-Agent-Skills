@@ -24,14 +24,15 @@ ECONS509/                         Downloads/
 
 ## Web chats
 
-In a chat in the browser or on a phone, this is stated in the README's chat prompt, not in the skills:
+In a chat in the browser or on a phone, the README's chat prompt states this, and the skills' file Defaults say the same, so a setup without the prompt behaves alike:
 
-- **Sources from a connected cloud drive:** requested files go in `Agent Outputs` inside the course or project folder the sources come from, and are checked by read-back, as [Deliver a file](skills/econ-learn/tasks/deliver-file.md) describes.
+- **Sources from a connected cloud drive:** requested files go in `Agent Outputs` inside the course or project folder the sources come from (an output folder already there for that course is reused, even if named a little differently), and are checked by read-back, as [Deliver a file](skills/econ-learn/tasks/deliver-file.md) describes.
 - **Uploaded files:** no output folder is needed; requested files are given in the chat. The skills also fall back to this whenever there is no folder to write to, so a setup without the README prompt behaves the same way.
 
 ## Always
 
 - A place the user names overrides the default.
+- Documents are written in English unless the user asks for another language; chat replies follow the user's language.
 - With no format named, files come as a matched `.tex` and compiled `.pdf`.
 - Nothing is overwritten silently, and nothing private goes anywhere public: course material, learning logs and course state never enter this repository.
 
