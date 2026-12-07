@@ -32,6 +32,7 @@ PREFERENCES = {
     ],
     "econ-learn/tasks/whole-lecture.md": [
         "it is not a summary or a glossary",
+        "Its core is **steps and connecting parts**",
         "Intuition, then formalism",
         "Define every term and symbol at first use",
         "Connect every section to the next",

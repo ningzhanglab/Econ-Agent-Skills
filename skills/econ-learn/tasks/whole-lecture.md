@@ -24,7 +24,7 @@ Design check, not headings:
 
 ## Write for understanding
 
-A handout or study guide teaches; it is not a summary or a glossary. A list of entries of the form "term: meaning, formula, example" is a reference card, and a newcomer cannot learn from it. Read the draft as that newcomer would, and fix it until each rule below holds.
+A handout or study guide teaches; it is not a summary or a glossary. Its core is **steps and connecting parts**: the reader goes up one step at a time, each step uses only what earlier steps built, and a connecting passage between steps says why the next one is needed. A hard overview that states every result at once, or a list of entries of the form "term: meaning, formula, example", is a reference card, and a newcomer cannot learn from it. Read the draft as that newcomer would, and fix it until each rule below holds.
 
 1. **Start each block from a question.** Open with the problem the idea solves, in plain words, before any formula. *Hypothetical example:* "Today's return was high. Does that tell us anything about tomorrow's?" comes before $\rho_k = \gamma_k / \gamma_0$.
 2. **Intuition, then formalism.** Give the idea with a concrete case (a small table of numbers, a picture, a two-period story) first, then the formal definition, then what each part of the formula does. A formula appears only after the reader knows what question it answers.
