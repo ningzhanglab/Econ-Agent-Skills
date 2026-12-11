@@ -123,6 +123,7 @@ PREFERENCES = {
         "the assignment's own instructions decide its format, filename and attachments",
         "the solution, with its own caveats",
         "reported in chat, not in the submission",
+        "A TeX file starts from the skill's [notes template](../templates/simple-notes.tex)",
     ],
     "econ-write/SKILL.md": [
         "Terminology stays exactly as written",
