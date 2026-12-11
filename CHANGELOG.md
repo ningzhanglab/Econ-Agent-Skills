@@ -4,6 +4,8 @@ A short, chronological summary of meaningful changes to the Econ Agent Skills re
 
 ## Unreleased
 
+- **Fixed (econ-learn solve):** when the course notes come back without their equations (a Drive reader dropped every equation from Word notes), the agent recovers them from the file itself before solving, or names the unseen notes; it no longer fills the gap with textbook notation and method. [Recover equations before solving](logs/2026-12-11-solve-recover-equations.md).
+
 - **Changed (econ-learn solve, at the user's request):** a homework file in TeX starts from the skill's simple notes template, like other files, without the study-guide boxes.
 
 - **Fixed (repository tools):** `efcdf11` changed the link generator without committing the regenerated `link/` pages, so CI's `build_all.py --check` failed on `main` while `tools/check_all.py` passed locally (it rebuilds first). The pages are regenerated, and `check_all.py` now ends with a note listing generated files (link pages and whole-file shared copies) that differ from the last commit. [Uncommitted generated files](logs/2026-12-07-check-all-uncommitted-generated.md).
