@@ -124,6 +124,7 @@ PREFERENCES = {
         "the solution, with its own caveats",
         "reported in chat, not in the submission",
         "A TeX file starts from the skill's [notes template](../templates/simple-notes.tex)",
+        "Concepts from outside the course are named in chat",
     ],
     "econ-write/SKILL.md": [
         "Terminology stays exactly as written",
