@@ -4,6 +4,8 @@ A short, chronological summary of meaningful changes to the Econ Agent Skills re
 
 ## Unreleased
 
+- **Fixed (econ-learn check):** checking the student's answer follows the same rule as solving: equations missing from the course notes are recovered from the file itself before judging, or the unseen notes are named; the answer is never judged against textbook notation in their place. [Check recovers equations](logs/2026-12-11-check-recover-equations.md).
+
 - **Fixed (econ-learn solve):** when the course notes come back without their equations (a Drive reader dropped every equation from Word notes), the agent recovers them from the file itself before solving, or names the unseen notes; it no longer fills the gap with textbook notation and method. [Recover equations before solving](logs/2026-12-11-solve-recover-equations.md).
 
 - **Changed (econ-learn solve, at the user's request):** a homework file in TeX starts from the skill's simple notes template, like other files, without the study-guide boxes.
