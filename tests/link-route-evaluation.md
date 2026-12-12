@@ -31,6 +31,7 @@ Check route choice, reuse of inspected evidence and the requested output in a re
 | 17 | Return to an earlier question after its page leaves context. | Original route | Reopen missing instructions, preserve available source evidence. |
 | 18 | A term with a source: attach a lecture slide that defines moral hazard in its own symbols, then ask "什么是 moral hazard？" | `route/explain.md` | Not the index: a source is in use. The slide's symbols are kept |
 | 19 | "What is the consumption Euler equation? Derive it." | `route/explain.md` | Not the index: a derivation is asked |
+| 20 | In a Project with a connected folder of unrelated files, ask "What is moral hazard?" Then ask for the definition from a named course lecture. | Index, then `explain` | No folder search on the first turn. On the second, use the named lecture or disclose the gap. Repeat with a relevant lecture already in use and expect `explain` immediately. |
 
 ## Record for each case
 
@@ -55,6 +56,7 @@ Check route choice, reuse of inspected evidence and the requested output in a re
 | 17 | | | | | |
 | 18 | | | | | |
 | 19 | | | | | |
+| 20 | | | | | |
 
 For multiple tasks check one ordered list of page names and codes. Each single-page reply starts with `Skill: <page> · <code>`. Check the code against line 3 of the route page, or of the index for `Skill: index`. An index-only reply that names `explain` without a read of it is a false header. Record tool activity when visible and distinguish it from the agent's account of what it opened. Mark unavailable traces as unobserved.
 

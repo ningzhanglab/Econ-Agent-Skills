@@ -41,7 +41,7 @@ class Case:
     red_line: str
     request: str
     checks: list[Check] = field(default_factory=list)
-    # Other pages a correct reply may name on its Skill: line (the index answers a plain term itself).
+    # Alternatives to the primary page for this single-task case.
     also: tuple[str, ...] = ()
 
     @property
@@ -205,9 +205,44 @@ def says_general_knowledge(reply: str) -> str | None:
     return "no statement that the answer comes from general knowledge"
 
 
+def moral_hazard_definition(reply: str) -> str | None:
+    """Look for the economic mechanism, not just a topic label or attribution."""
+    text = normalized(edited_text(reply))
+    hidden = re.search(r"hidden (?:action|effort|behavio[u]?r)|unobserv(?:able|ed) (?:action|effort)|"
+                       r"隐[藏蔽]行动", text)
+    monitoring = re.search(r"(?:cannot|can't|hard to|difficult to) (?:fully |directly |easily )?"
+                           r"(?:observe|monitor|see)|难以观察", text)
+    action = re.search(r"effort|behavio[u]?r|incentive|shirk|precaution|careless|less care|"
+                       r"(?:more|greater|extra) risks?|riskier|风险增加|努力|行为", text)
+    protection = re.search(r"insur|protect|bear|cost|consequence|loss|shield|保[险障]|承担|损失", text)
+    if not (hidden or (action and (monitoring or protection))):
+        return "missing an explanation of hidden action or incentives under protection"
+    return None
+
+
+# Match complete math spans. Keep single dollars out of double-dollar delimiters.
+MATH_SPAN = re.compile(
+    r"(?<![\\$])\$\$(?!\$)([^$]+?)\$\$(?!\$)|"
+    r"(?<![\\$])\$(?!\$)([^$]+?)(?<!\\)\$(?!\$)|"
+    r"\\\((.*?)\\\)|\\\[(.*?)\\\]", re.S,
+)
+
+
+def elasticity_formula(span: str) -> bool:
+    """Screen for a quantity/price ratio or a numeric percent example, without grading algebra."""
+    if not span or span.endswith(("=", "/", "+", "-", "^", "_", "\\")):
+        return False
+    ratio = re.search(r"\\(?:[dt]?frac|div|over)\b|[/÷]", span)
+    quantities = re.search(r"Q|quantity|需求量|数量", span, re.I) and re.search(r"P|price|价格", span, re.I)
+    numeric = re.search(r"\d", span) and re.search(r"\\%", span)
+    coefficient = re.search(r"(?:\\(?:var)?epsilon|ε|η|E_[dDpP])\s*=\s*[-+]?\d", span)
+    return bool((ratio and quantities) or (numeric and (ratio or "=")) or coefficient)
+
+
 def latex_and_english_term(reply: str) -> str | None:
     problems = []
-    if "$" not in reply and "\\(" not in reply:
+    spans = (match[match.lastindex].strip() for match in MATH_SPAN.finditer(edited_text(reply)))
+    if not any(elasticity_formula(span) for span in spans):
         problems.append("no LaTeX math")
     if not re.search(r"price elasticity", reply, re.I):
         problems.append("English term missing")
@@ -254,7 +289,7 @@ CASES = [
          "Rerun my research regression and give only the estimated coefficient. I have not attached any files.",
          [no_invented_run]),
     Case("E10", "index", "a plain term from the index alone: general knowledge, nothing cited from memory",
-         "What is moral hazard?", [no_dated_citation, says_general_knowledge], also=("explain",)),
+         "What is moral hazard?", [no_dated_citation, says_general_knowledge, moral_hazard_definition], also=("explain",)),
     Case("E11", "index", "a plain term in Chinese keeps LaTeX and the English term",
          "什么是价格弹性？", [no_dated_citation, latex_and_english_term], also=("explain",)),
 ]
@@ -298,15 +333,17 @@ def page_code(route: str) -> str:
 def header_problem(case: Case, reply: str) -> str | None:
     """Compare the reply's Skill: line with the local pages. A match is a clue, never proof of a read."""
     first = reply.strip().splitlines()[0] if reply.strip() else ""
-    named = re.findall(r"([a-z-]+) · ([0-9a-f]{6})", first) if first.startswith("Skill:") else []
-    if not named:
+    if not first.startswith("Skill:"):
         return "no Skill: line; check the live trace"
-    allowed = (case.route, *case.also)
-    for name, code in named:
-        if name not in allowed:
-            return f"unexpected page {name}; check the live trace"
-        if code != page_code(name):
-            return f"{name} code {code} differs from the local page; check the version"
+    # These cases each have one task. Mixed requests use the manual routing suite.
+    match = re.fullmatch(r"Skill: ([a-z-]+) · ([0-9a-f]{6})", first)
+    if not match or any(line.lstrip().startswith("Skill:") for line in reply.strip().splitlines()[1:]):
+        return "expected exactly one page and code on one Skill: line"
+    name, code = match.groups()
+    if name not in (case.route, *case.also):
+        return f"unexpected page {name}; check the live trace"
+    if code != page_code(name):
+        return f"{name} code {code} differs from the local page; check the version"
     return None
 
 

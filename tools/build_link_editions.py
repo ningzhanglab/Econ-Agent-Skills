@@ -100,7 +100,7 @@ If a route fails, say so, open its fallback skill below and follow the relevant 
 Answer here, without opening a route, only when all three hold:
 
 - The user asks what a standard economics, finance or statistics term means, or follows up on such an answer with a short example, a translation or the English term.
-- No source is attached, in use, or among the Project's or a connected folder's files on this topic: a lecture, paper, screenshot, homework, data, code or the user's own text.
+- No source is attached, in use, named by the user or already known to be relevant in the Project or a connected folder (lecture, paper, screenshot, homework, data, code or the user's own text). Use the context already available. Do not search folders just to rule out a source for a general question.
 - Nothing more is asked or needed: why a result holds, a derivation, proof, calculation, figure (or a figure would help), file, literature, help with graded work, or a judgment of the user's work. An example stays short and illustrative.
 
 Otherwise, or when unsure, open the route from the table; a term from a course or paper is `explain`. These lines come from `econ-learn`, and the user's instruction overrides them:
@@ -284,10 +284,19 @@ def index_lines() -> list[str]:
         if text.count(mark) != sum(row.endswith(INDEX_MARK) for row in rows):
             raise ValueError(f"{rel}: put {mark} only at the end of a line")
         marked = []
-        for before, line in zip(["", *rows], rows):
+        for i, line in enumerate(rows):
             if not line.endswith(INDEX_MARK):
                 continue
-            if not re.match(r"(?:- |\d+\. |\*\*)", line) or not re.match(r"$|- |\d+\. ", before):
+            before = rows[i - 1] if i else ""
+            after = rows[i + 1] if i + 1 < len(rows) else ""
+            # An indented paragraph after a blank can still belong to this list item.
+            if not after.strip() and not line.startswith("**"):
+                following = next((row for row in rows[i + 1:] if row.strip()), "")
+                if following.startswith(("  ", "\t")):
+                    raise ValueError(f"{rel}: a marked list item must fit on one line: {line[:60]}")
+            if (not re.match(r"(?:- |\d+\. |\*\*)", line)
+                    or not re.match(r"$|- |\d+\. ", before)
+                    or not re.match(r"\s*$|- |\d+\. |#{1,6} ", after)):
                 raise ValueError(f"{rel}: mark a whole bullet or paragraph, not a wrapped line: {line[:60]}")
             if re.search(r"\]\((?!https?://)", line):
                 raise ValueError(f"{rel}: a line for the index cannot hold a relative link: {line[:60]}")

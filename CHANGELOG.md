@@ -4,6 +4,8 @@ A short, chronological summary of meaningful changes to the Econ Agent Skills re
 
 ## Unreleased
 
+- **Fixed** the general-link guidance for plain definitions. Use known relevant sources without searching unrelated folders. Added checks for incomplete rules, definitions, math and edition headers. [Validation and limits](logs/2026-12-12-index-validation.md).
+
 - **Changed** the one-link index to answer a plain term itself ("What is moral hazard?", with no file or lecture and nothing beyond a definition), using `econ-learn`'s own lines; the reply shows `Skill: index · <code>`. Anything that needs a source, derivation, check, literature or file opens its full page as before. Same URL and pasted text, no re-paste. In a simulated Project a plain term read about 6 KB in one fetch instead of about 36 KB, with blind quality scores on par with the full page. [Evaluation and limits](logs/2026-12-12-index-plain-term.md).
 - **Changed** the one-link setup to coordinate follow-ups, mixed tasks and missing pages. Each task has its own edition code. After publication, replace the pasted Project instructions once to get index recovery and folder reuse. The URL stays the same.
 - **Fixed** equation grouping, economics guidance, reference checks, course code precautions, learning log consent and writing examples. Added a live-link evaluation option and regression tests. [Comparison and limitations](logs/2026-12-12-one-link-and-correctness.md).

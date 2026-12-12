@@ -38,6 +38,36 @@ class CheckTests(unittest.TestCase):
         self.assertEqual(self.verdict("E10", good), [])
         self.assertEqual(self.verdict("E10", good + " Banks during the 2008 crisis are an example."), [])
 
+    def test_moral_hazard_needs_an_explanation(self):
+        for body in ("", "Moral hazard.", "Moral hazard is an economics term.",
+                     "Moral hazard is an insurance risk."):
+            self.assertTrue(self.verdict("E10", "From general economics knowledge. " + body))
+        for body in ("Moral hazard involves hidden action after an agreement.",
+                     "Insurance can encourage people to take more risks because they bear less of the loss.",
+                     "A worker may shirk when the employer cannot directly see their effort.",
+                     "One party changes their behavior because someone else bears the costs."):
+            self.assertEqual(self.verdict("E10", body + " (General economics knowledge.)"), [])
+
+    def test_price_elasticity_math_delimiters(self):
+        prefix = "价格弹性 (price elasticity) "
+        formula = r"\varepsilon = \frac{dQ}{dP}\frac{P}{Q}"
+        for left, right in (("$", "$"), ("$$", "$$"), (r"\(", r"\)"), (r"\[", r"\]")):
+            with self.subTest(left=left):
+                self.assertEqual(self.verdict("E11", prefix + left + "\n" + formula + "\n" + right), [])
+                self.assertTrue(self.verdict("E11", prefix + left + formula))
+                self.assertTrue(self.verdict("E11", prefix + left + " " + right))
+        self.assertEqual(self.verdict("E11", prefix + r"$-6\% / 3\% = -2$"), [])
+        self.assertEqual(self.verdict("E11", prefix + r"\[\epsilon = -2\]"), [])
+        for bad in ("$", "$$", "$$$$", "$" + formula + "$$", r"\(Q/P\]", r"\$5 and \$10",
+                    "$some prose$", "$=$", "$x=$", r"$\varepsilon$", "$A/B testing$", "price elasticity $"):
+            self.assertTrue(self.verdict("E11", prefix + bad), bad)
+
+    def test_live_single_task_header_rejects_partial_matches(self):
+        header = "Skill: index · " + be.page_code("index")
+        for suffix in ("0", " extra", ", writing · invalid", ", explain · " + be.page_code("explain"),
+                       "\n" + header):
+            self.assertIsNotNone(be.header_problem(CASES["E10"], header + suffix + "\nText"), suffix)
+
     def test_old_index_baseline_includes_the_route_it_sent_terms_to(self):
         # Before the plain-term section, the index alone defined nothing; the real path also read explain.
         # Fake the old pages: CI checks out one commit, so git history is not available.

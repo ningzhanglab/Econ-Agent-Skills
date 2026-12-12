@@ -188,7 +188,8 @@ class LinkEditionTests(unittest.TestCase):
         for phrase in ("only when all three hold", "No source is attached, in use",
                        "lecture, paper, screenshot, homework, data, code or the user's own text",
                        "why a result holds, a derivation, proof, calculation, figure (or a figure would help)",
-                       "Project's or a connected folder's files", "help with graded work",
+                       "already known to be relevant in the Project or a connected folder",
+                       "Do not search folders just to rule out a source", "help with graded work",
                        "a judgment of the user's work", "Otherwise, or when unsure, open the route",
                        "a term from a course or paper is `explain`"):
             self.assertIn(phrase, section)
@@ -238,6 +239,10 @@ class LinkEditionTests(unittest.TestCase):
         cases = {
             "mid-line": (source, "\n- Text <!-- link-index --> more\n"),
             "wrapped line": (source, "\n- First half of a rule\n  second half. <!-- link-index -->\n"),
+            "indented continuation": (source, "\n- Rule. <!-- link-index -->\n  Only without a source.\n"),
+            "second paragraph": (source, "\n- Rule. <!-- link-index -->\n\n  Only without a source.\n"),
+            "lazy continuation": (source, "\n- Rule. <!-- link-index -->\nOnly without a source.\n"),
+            "continued paragraph": (source, "\n\n**Rule.** Text <!-- link-index -->\nMore text.\n"),
             "relative link": (source, "\n- See [Figures](guides/figures.md). <!-- link-index -->\n"),
             "unlisted file": ("skills/econ-write/SKILL.md", "\n- A rule. <!-- link-index -->\n"),
         }
