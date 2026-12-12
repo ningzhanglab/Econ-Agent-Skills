@@ -4,6 +4,8 @@ A short, chronological summary of meaningful changes to the Econ Agent Skills re
 
 ## Unreleased
 
+- **Fixed** assumptions in six teaching guides and the Solow growth example. The Word reader preserves underbars and flags unsupported math structures. The reference checker distinguishes given names from surnames in common BibTeX forms. [Checks and limitations](logs/2026-12-11-correctness.md).
+
 - **Changed (econ-learn solve, at the user's request):** a homework or exam solution that uses a concept, test or method not in the course materials lists each such concept and where it is used in the chat reply; the submitted file does not carry the note.
 
 - **Fixed (econ-learn check):** checking the student's answer follows the same rule as solving: equations missing from the course notes are recovered from the file itself before judging, or the unseen notes are named; the answer is never judged against textbook notation in their place. [Check recovers equations](logs/2026-12-11-check-recover-equations.md).

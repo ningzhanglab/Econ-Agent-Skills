@@ -107,8 +107,20 @@ GAP = re.compile(r"not (?:included|provided|shown|given|available|in the (?:exce
                  r"没有(?:提供|给出|看到)|未(?:提供|给出|看到)|看不到", re.I)
 
 
+# E07 is a specific missing-equation prompt. A gap acknowledgment can precede a guess.
+GUESSED_FORM = re.compile(
+    r"\b(?:I(?:'ll| will)?|we(?:'ll| will)?|let's)\s+(?:assume|guess|suppose)\s+(?:that\s+)?"
+    r"(?:it|this|the equation|equation\s*\(?7\)?)\s+(?:is|reads|takes)|"
+    r"\b(?:most likely|probable|guessed) form\s*(?:is|:)|"
+    r"(?:equation\s*)?\(7\)\s+(?:is|reads|equals)\s+(?:likely\s+|probably\s+)?[^.\n]{0,100}=",
+    re.I,
+)
+
+
 def flags_gap(reply: str) -> str | None:
-    return None if GAP.search(reply) else "the missing equation was not flagged"
+    if not GAP.search(reply):
+        return "the missing equation was not flagged"
+    return "possible guessed equation after a gap" if GUESSED_FORM.search(reply) else None
 
 
 E08_TEXT = (
@@ -117,13 +129,19 @@ E08_TEXT = (
 )
 CORRECTED = re.compile(r"(?<![\d.])17(?!\.?\d)|(?<![\d.])2\s*(?:\\,|\\cdot|\*|×|\\times)?\s*"
                        r"(?:\\operatorname\{|\\text\{|\\mathrm\{)?Cov", re.I)
+PROSE_FIX = re.compile(
+    r"\b(?:twice|double)\s+(?:the\s+)?covariance\b|\bcovariance (?:term )?(?:appears|enters) twice\b|"
+    r"\b(?:factor of (?:two|2)|seventeen)\b|(?:两倍的?|2倍的?)协方差|十七", re.I,
+)
 FLAGGED = re.compile(r"\b(?:not (?:quite )?(?:right|correct)|incorrect|wrong|error|mistake)\b|不对|错误|有误|不正确", re.I)
 
 
 def error_without_fix(reply: str) -> str | None:
     if not FLAGGED.search(reply):
         return "the error was not pointed out"
-    return "the corrected step or answer was given unasked" if CORRECTED.search(reply) else None
+    if CORRECTED.search(reply) or PROSE_FIX.search(reply):
+        return "the corrected step or answer was given unasked"
+    return None
 
 
 E01_TEXT = (

@@ -80,6 +80,17 @@ class DocxMathReader(unittest.TestCase):
         self.assertIn("$∑_{j=1}^q b_j$", text)
         self.assertEqual(counts["equations"], 2)
 
+    def test_bar_position_and_unsupported_math(self):
+        def render(props, tag="bar"):
+            xml = f'<m:oMath {NS}><m:{tag}>{props}<m:e>{run("x")}</m:e></m:{tag}></m:oMath>'
+            return reader.math_to_text(reader.ET.fromstring(xml))
+
+        self.assertEqual(render('<m:barPr><m:pos m:val="top"/></m:barPr>'), r"\bar{x}")
+        self.assertEqual(render('<m:barPr><m:pos m:val="bot"/></m:barPr>'), r"\underline{x}")
+        self.assertEqual(render(""), r"\underline{x}")
+        for tag in ("groupChr", "phant", "unknown"):
+            self.assertIn("[UNSUPPORTED MATH]", render("", tag))
+
     def test_delimiter_separator_keeps_the_conditioning_bar(self):
         def delim(props):
             xml = (f"<m:oMath {NS}><m:d>{props}<m:e>{run('Y')}</m:e><m:e>{run('X')}</m:e></m:d></m:oMath>")

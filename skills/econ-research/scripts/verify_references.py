@@ -299,10 +299,14 @@ def compare(fields: dict, rec: dict) -> tuple[str, list[str]]:
             notes.append(note)
     authors = rec.get("author") or []
     if fields.get("author") and authors:
-        bib_first = normalize(re.split(r"\s+and\s+", fields["author"], flags=re.I)[0]).split()
-        rec_family = normalize(authors[0].get("family", "")).split()
-        n = len(rec_family)
-        if n and not any(bib_first[i:i + n] == rec_family for i in range(len(bib_first) - n + 1)):
+        first_name = re.split(r"\s+and\s+", fields["author"], maxsplit=1, flags=re.I)[0]
+        # BibTeX uses "Family, Given", "Family, Jr, Given" or "Given Family".
+        family = normalize(authors[0].get("family", "")).split()
+        if "," in first_name:
+            candidate = normalize(first_name.split(",", 1)[0]).split()
+        else:
+            candidate = normalize(first_name).split()[-len(family):]
+        if not family or candidate != family:
             status = "WARN"
             notes.append(f"first author vs record {authors[0].get('family')!r}")
     journal = fields.get("journal") or fields.get("booktitle")

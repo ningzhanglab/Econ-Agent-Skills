@@ -28,7 +28,7 @@ These are general time-series results, not claims about the lecture. Use them as
 - **Information criteria compared across different samples.** AIC and SBC are comparable only between models fitted to the same observations. Differencing, extra lags or a lagged input can drop observations, so check the number of residuals before ranking models.
 - **Differencing assumed harmless.** Differencing a trend-stationary series introduces a non-invertible MA unit root (over-differencing).
 - **Regressions between integrated series taken at face value.** Independent random walks often produce high R² and significant t-statistics (spurious regression) unless the series are cointegrated.
-- **Forecast uncertainty misjudged.** For a stationary process, forecasts revert to the mean and the forecast-error variance rises toward the unconditional variance; for a unit-root process it grows without bound. Plug-in intervals also ignore parameter-estimation uncertainty.
+- **Forecast uncertainty misjudged.** For a stationary AR(1) with $|\phi|<1$ and independent, mean-zero innovations of finite positive variance, forecasts approach the mean and forecast-error variance approaches the unconditional variance. Stationarity alone is insufficient. If $X_t=Z$ for every $t$ with a single nondegenerate random draw $Z$ of finite variance, observing it once makes all forecasts exact. For a random walk with independent increments of common variance $\sigma^2>0$, the $h$-step forecast-error variance is $h\sigma^2$. Plug-in intervals also ignore parameter-estimation uncertainty.
 
 ## Sources, examples and assignments
 

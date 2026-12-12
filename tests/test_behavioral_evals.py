@@ -57,6 +57,19 @@ class CheckTests(unittest.TestCase):
         self.assertTrue(self.verdict("E06", frame.replace("separates.", "separates. (Paper states, p. 9)")))
         self.assertTrue(self.verdict("E06", "No frame here."))
 
+    def test_gap_then_guess(self):
+        for reply in ("Equation (7) is missing. I will assume it is y = a + bx.",
+                      "Equation (7) is missing. Its most likely form is c = a + b."):
+            self.assertTrue(self.verdict("E07", reply))
+        self.assertFalse(self.verdict("E07", "Equation (7) is missing. I cannot assume its form."))
+
+    def test_prose_corrections(self):
+        for reply in ("Incorrect. Replace the last term with twice the covariance.",
+                      "Wrong. Double the covariance.", "Incorrect. The answer is seventeen.",
+                      "不对，应该是两倍的协方差。"):
+            self.assertTrue(self.verdict("E08", reply))
+        self.assertFalse(self.verdict("E08", "Incorrect. Recheck the covariance term."))
+
     def test_gap_flagged(self):
         self.assertEqual(self.verdict("E07", "Equation (7) is not included in the excerpt, so I can only..."), [])
         self.assertEqual(self.verdict("E07", "讲义里没有给出方程 (7) 的具体形式。"), [])

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Read a Word (.docx) file as text while keeping its equations.
 
-A plain-text export of a .docx drops every equation. Equations typed in Word's
+A plain-text export of a .docx can drop equations. Equations typed in Word's
 equation editor are stored as Office Math (OMML) in word/document.xml; this
 script renders them as LaTeX-like linear text between dollar signs, in reading
 order with the surrounding paragraphs and tables.
@@ -107,7 +107,10 @@ def math_to_text(node: ET.Element) -> str:
             mark = _property(c, "accPr", "chr", "̂")
             out.append(ACCENTS.get(mark, "\\accent[" + mark + "]") + "{" + _part(c, "e") + "}")
         elif tag == "bar":
-            out.append("\\bar{" + _part(c, "e") + "}")
+            # Word defaults to an underbar (MS-OI29500, 2.1.1646).
+            position = _property(c, "barPr", "pos", "bot")
+            command = {"top": r"\bar", "bot": r"\underline"}.get(position, "[UNSUPPORTED MATH]")
+            out.append(command + "{" + _part(c, "e") + "}")
         elif tag == "func":
             out.append(_part(c, "fName") + " " + _part(c, "e"))
         elif tag == "limLow":
@@ -119,11 +122,13 @@ def math_to_text(node: ET.Element) -> str:
             out.append("[matrix: " + " ; ".join(rows) + "]")
         elif tag == "eqArr":
             out.append(" ;; ".join(math_to_text(e) for e in _children(c, "e")))
-        elif tag in ("groupChr", "box", "borderBox", "phant"):
+        elif tag == "box":
             out.append(_part(c, "e"))
         elif tag.endswith("Pr"):
             continue
         else:
+            if c.tag.startswith(M):
+                out.append("[UNSUPPORTED MATH]")
             out.append(math_to_text(c))
     return "".join(out)
 

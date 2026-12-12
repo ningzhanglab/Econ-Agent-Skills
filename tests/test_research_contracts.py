@@ -211,6 +211,13 @@ class ReferenceCheckerTests(unittest.TestCase):
         finally:
             vr.fetch_crossref = original
 
+    def test_given_name_cannot_match_the_record_surname(self):
+        rec = {"author": [{"family": "Jones"}]}
+        for name in ("Smith, Jones", "Jones Smith", "Smith, Jr., Jones"):
+            self.assertEqual(vr.compare({"author": name}, rec)[0], "WARN", name)
+        for name in ("Jones, James", "James Jones", "Jones, Jr., James"):
+            self.assertEqual(vr.compare({"author": name}, rec)[0], "PASS", name)
+
     def test_first_author_matches_whole_surname_only(self):
         rec = {"title": ["Growth and Trade"], "author": [{"family": "Li"}]}
         for author in ("Liu, Wei and Li, Hong", "Williams, Ann", "Smith, A AND Li, H"):

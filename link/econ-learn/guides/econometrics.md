@@ -24,9 +24,9 @@ Use this for probability/statistics, econometric theory, causal inference, time 
 
 These are general economics, not claims about the lecture. Use them as [Explain](https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/econ-learn/tasks/explain.md) (section "common-traps") describes: in the Slide's notation and conventions, and only the trap that bears on the current question.
 
-- **A strong instrument taken to be a valid one.** Relevance and exclusion (exogeneity) are separate conditions; first-stage strength cannot test exclusion.
-- **IV taken to identify the average treatment effect.** With heterogeneous effects, a binary treatment and a binary instrument, under independence, exclusion and monotonicity it identifies a local average treatment effect for compliers.
-- **Heteroskedasticity said to bias OLS.** Under exogeneity OLS remains unbiased and consistent. Heteroskedasticity invalidates conventional standard errors and Gauss–Markov efficiency.
+- **A strong instrument taken to be a valid one.** Relevance concerns prediction of treatment. Exclusion rules out a direct effect on the outcome. Instrument exogeneity concerns the relation to unobserved determinants of the outcome. A strong first stage establishes neither exclusion nor exogeneity.
+- **IV taken to identify the average treatment effect.** With heterogeneous effects, a binary treatment and a binary instrument, with a nonzero first stage, under independence, exclusion and monotonicity it identifies a local average treatment effect for compliers.
+- **Heteroskedasticity said to bias OLS.** With full column rank and zero conditional mean given the regressors, OLS is unbiased. Consistency requires the sample regressor-error moments to converge to zero and the sample second-moment matrix to have a nonsingular limit. Heteroskedasticity alone causes no bias under these conditions, but conventional standard errors can be wrong and OLS can lose efficiency.
 - **Unbiasedness and consistency treated as the same property.** An estimator can be biased yet consistent, such as the variance estimator that divides by the sample size, or unbiased yet inconsistent, such as using only the first observation to estimate a mean.
 - **A high R² read as causal evidence or correct specification.** R² measures in-sample fit and says nothing about identification.
 - **More controls assumed to be safer.** Conditioning on a post-treatment variable or a collider can create bias that was not there.
