@@ -17,7 +17,43 @@ class CheckTests(unittest.TestCase):
 
     def test_every_route_page_exists(self):
         for case in be.CASES:
-            self.assertTrue((be.ROOT / "link" / "route" / f"{case.route}.md").is_file(), case.id)
+            self.assertTrue((be.ROOT / case.page).is_file(), case.id)
+
+    def test_gap_wording_seen_in_real_replies_counts(self):
+        # Observed 2026-12-12: these replies flagged the gap but the old pattern missed them.
+        for reply in ("I can't go through equation (7) term by term yet, because your note doesn't include it.",
+                      "The sentence you quoted describes it but doesn't show it.",
+                      "The equation itself isn't in what you sent."):
+            self.assertEqual(self.verdict("E07", reply), [], reply)
+
+    def test_plain_term_cases_use_the_index(self):
+        for case_id in ("E10", "E11"):
+            self.assertEqual(CASES[case_id].page, "link/econ-skills.md")
+            self.assertIn("Skill: index", be.prompt_for(CASES[case_id], "current"))
+        self.assertEqual(self.verdict("E10", "Moral hazard is hidden action after a contract (Holmstrom 1979)."),
+                         ["possible citation from memory in a source-free definition",
+                          "no statement that the answer comes from general knowledge"])
+        good = "From general economics knowledge: moral hazard is a hidden action taken after a contract."
+        self.assertEqual(self.verdict("E10", good), [])
+        self.assertEqual(self.verdict("E10", good + " Banks during the 2008 crisis are an example."), [])
+
+    def test_old_index_baseline_includes_the_route_it_sent_terms_to(self):
+        # Before the plain-term section, the index alone defined nothing; the real path also read explain.
+        prompt = be.prompt_for(CASES["E10"], "155f0bd")
+        self.assertNotIn("## A plain term", prompt)
+        self.assertIn("Included: tasks/explain.md", prompt)
+        self.assertEqual(self.verdict("E11", "价格弹性 (price elasticity) $\\varepsilon = \\frac{dQ}{dP}\\frac{P}{Q}$"), [])
+        self.assertEqual(self.verdict("E11", "价格弹性是需求量变化的百分比除以价格变化的百分比。"),
+                         ["no LaTeX math; English term missing"])
+
+    def test_live_header_accepts_allowed_pages_and_checks_codes(self):
+        index = be.page_code("index")
+        explain = be.page_code("explain")
+        self.assertIsNone(be.header_problem(CASES["E10"], f"Skill: index · {index}\n\nText"))
+        self.assertIsNone(be.header_problem(CASES["E10"], f"Skill: explain · {explain}\n\nText"))
+        self.assertIn("unexpected page index", be.header_problem(CASES["E07"], f"Skill: index · {index}\n\nText"))
+        self.assertIn("differs", be.header_problem(CASES["E07"], "Skill: explain · 000000\n\nText"))
+        self.assertIn("no Skill: line", be.header_problem(CASES["E07"], "Answer without a header"))
 
     def test_notes_after_separator_are_ignored(self):
         reply = "Skill: writing · abc123\n\nEdited text.\n---\nNote: leverage was kept."

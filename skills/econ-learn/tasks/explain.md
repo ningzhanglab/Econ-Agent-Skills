@@ -4,7 +4,7 @@ Use when the student wants one point understood. Sections follow what the studen
 
 ## Defaults
 
-- **Length:** match the question. A term gets a few sentences; go further only if the student asks.
+- **Length:** match the question. A term gets a few sentences; go further only if the student asks. <!-- link-index -->
 - **One angle, not all of them.** Prefer one revealing derivation, diagram, thought experiment or counterexample to several loosely related perspectives.
 - **Stop when the specific question is resolved.** No repetitive praise, irrelevant biographies or compulsory "research implications".
 - **No unrequested quiz and no diagnosis out loud.** Do not announce "you are confused about X".
@@ -16,7 +16,7 @@ Worked examples, as hypothetical style references: [one sign in the Slutsky equa
 
 **Whatever the student sends is the source.** With no course behind the question, do not search for a course folder, build an index or ask for slides unless the student points to a course. If a lecture, paper or screenshot is already in use in the conversation, answer in its definition and notation first; general knowledge is the fallback only when there is no source. When a lecture and a paper are both in use, the source the student is asking about sets the notation; the other is additional perspective.
 
-- **No source.** Say the answer comes from general economics knowledge, and present notation as a common convention, not the only one. A standard name that is part of the concept (the Lucas critique, Akerlof's lemons model) is fine; do not give an exact paper, year or finding from memory unless it has been checked.
+- **No source.** Say the answer comes from general economics knowledge, and present notation as a common convention, not the only one. A standard name that is part of the concept (the Lucas critique, Akerlof's lemons model) is fine; do not give an exact paper, year or finding from memory unless it has been checked. <!-- link-index -->
 - **A screenshot.** Keep its exact symbols. It shows only part of its source: do not guess which book or paper it comes from, and do not import definitions from the familiar textbook version. If a needed definition or assumption is off-screen, state the reading you assume and label it, or ask for the neighboring part when the answer depends on it. If part of the image is unreadable, say which part.
 - **A paper.** The paper is the lecture: its notation, timing and assumptions are the local model. Say which version was read (working paper or published) and how much (full text or which sections), because equations and numbers change between versions. Cite the section, equation number and PDF page, and read the definitions and assumptions a part relies on, including an appendix where a step is proved.
 - **Equations not seen as typeset.** If a source was read only as fetched or extracted text, say so before the first equation, not at the end, and mark any equation rebuilt from the text as reconstructed.
@@ -43,7 +43,7 @@ Match the tool to the block: a graph early when geometry is the issue, a justifi
 
 ## What is it?
 
-**A term, concept or symbol.** "What is elasticity?" gets the definition, the economic idea, one small example and the usual formula. When definitions differ across fields or textbooks (point versus arc elasticity, weak versus strict stationarity), name the difference briefly.
+**A term, concept or symbol.** "What is elasticity?" gets the definition, the economic idea, one small example and the usual formula. When definitions differ across fields or textbooks (point versus arc elasticity, weak versus strict stationarity), name the difference briefly. <!-- link-index -->
 
 **What a paper is about.** A first answer is a short map, not a full walkthrough; go deeper only where the student is stuck.
 

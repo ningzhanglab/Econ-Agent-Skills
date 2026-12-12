@@ -21,7 +21,7 @@ def main() -> int:
         match = re.search(r"^## Defaults\n(.*?)(?=^## |\Z)", text, re.S | re.M)
         if not match:
             continue
-        body = re.sub(r"<!-- /?shared:\w+ -->\n", "", match.group(1)).strip()
+        body = re.sub(r"<!-- /?shared:\w+ -->\n| <!-- link-index -->", "", match.group(1)).strip()
         print(f"=== {doc.relative_to(ROOT)}\n{body}\n")
     return 0
 

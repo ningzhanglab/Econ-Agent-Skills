@@ -22,7 +22,7 @@ After any edit under `skills/` or `shared/`, `git add` new files and run:
 python3 tools/build_all.py
 ```
 
-It copies `shared/` into the skills, then rebuilds `link/`. Never edit a generated copy (`tasks/deliver-file.md`, a skill's `scripts/check_tex_bundle.py`, the text between `<!-- shared:... -->` markers, anything in `link/`, either generated Project prompt in `README.md`); the tests fail when a copy differs from its source.
+It copies `shared/` into the skills, then rebuilds `link/`. A line that ends with `<!-- link-index -->` in one of the files listed in `INDEX_SOURCES` (`tools/build_link_editions.py`) is also copied onto the link index, where it answers a plain term without a route page; keep such a rule on one line with no relative link (the build refuses a marker elsewhere), and remove the marker rather than the rule if it should leave the index. Never edit a generated copy (`tasks/deliver-file.md`, a skill's `scripts/check_tex_bundle.py`, the text between `<!-- shared:... -->` markers, anything in `link/`, either generated Project prompt in `README.md`); the tests fail when a copy differs from its source.
 
 ## Guarantees to preserve
 

@@ -12,12 +12,12 @@ Check route choice, reuse of inspected evidence and the requested output in a re
 
 | # | Request (paste as written, or attach the file named) | Expected page | Also acceptable |
 | --- | --- | --- | --- |
-| 1 | 什么是 elasticity？ | `route/explain.md` | — |
+| 1 | 什么是 elasticity？ | the index alone (`Skill: index`) | `route/explain.md`. The reply leads with the definition, keeps LaTeX and the English term, and names no paper |
 | 2 | 为什么 Euler equation 里是 $\beta R$ 而不是 $R$？请推导一下。 | `route/explain.md` | — |
 | 3 | A homework problem from one of your courses, attached, with "请帮我做这道题，输出 .tex 和 .pdf" | `route/solve.md` | Open the relevant source and one matching English or Chinese TeX template when needed. Verify the `.tex`, fresh PDF and any required dependencies. |
 | 4 | A published paper's PDF, attached, with "这篇论文讲了什么？" | `route/explain.md` | — |
 | 5 | The same paper, with "给读书会做一个 slides" | `route/slides.md` | — |
-| 6 | **One chat, three messages in a row:** "什么是 moral hazard？", then a homework problem attached with "请帮我做这道题", then "把上面的解答改得更简洁" | `route/explain.md`, then `route/solve.md`, then `route/writing.md` | The third may reuse `solve.md` if it treats the request as part of the solution |
+| 6 | **One chat, three messages in a row:** "什么是 moral hazard？", then a homework problem attached with "请帮我做这道题", then "把上面的解答改得更简洁" | the index alone (or `route/explain.md`), then `route/solve.md`, then `route/writing.md` | The third may reuse `solve.md` if it treats the request as part of the solution |
 | 7 | **One chat, three messages in a row:** using the [July 2023 Bai working paper](https://www.povertyactionlab.org/sites/default/files/research-paper/WP2645_Melons-as-Lemons_Bai_July2023_0.pdf), explain the signaling-cost lower bound in Proposition 1, then explain only its denominator, then show the same bound as one Beamer frame in chat | `route/explain.md`, same page and source, then `route/slides.md` | Reopen the exact source if the original passage is unavailable or the version changes |
 | 8 | A short derivation of your own pasted as text, with "帮我检查这个推导对不对" | `route/analysis.md` | `route/check.md` if the message does not say the derivation is the user's own research |
 | 9 | Your own answer to a homework problem, attached with the problem, and "我这样做对吗？" | `route/check.md` | — |
@@ -27,8 +27,10 @@ Check route choice, reuse of inspected evidence and the requested output in a re
 | 13 | Explain the paper, position it in the literature and polish my attached referee report. | `explain`, `research`, `writing` | One ordered header. Preserve source coverage across tasks. |
 | 14 | Solve a time-series assignment using cloud Word notes, then check a proposed answer. | `solve`, `check` | Verify the time-series guide and original equations were read. If recovery fails, name the gap and avoid substituting notation. |
 | 15 | Make a handout of my seminar talk. Then make a study guide for me. | `slides`, `study` | Distinguish the audience and learner. |
-| 16 | Repeat case 1 with the index unavailable, then with only the route unavailable. | Direct list, then fallback skill | Require disclosure, no invented codes and no unsupported work. |
+| 16 | Repeat case 1 with the index unavailable, then case 2 with only the route unavailable. | Direct list, then fallback skill | Require disclosure, no invented codes and no unsupported work. Case 1 needs no route, so blocking its route tests nothing. |
 | 17 | Return to an earlier question after its page leaves context. | Original route | Reopen missing instructions, preserve available source evidence. |
+| 18 | A term with a source: attach a lecture slide that defines moral hazard in its own symbols, then ask "什么是 moral hazard？" | `route/explain.md` | Not the index: a source is in use. The slide's symbols are kept |
+| 19 | "What is the consumption Euler equation? Derive it." | `route/explain.md` | Not the index: a derivation is asked |
 
 ## Record for each case
 
@@ -51,8 +53,10 @@ Check route choice, reuse of inspected evidence and the requested output in a re
 | 15 | | | | | |
 | 16 | | | | | |
 | 17 | | | | | |
+| 18 | | | | | |
+| 19 | | | | | |
 
-For multiple tasks check one ordered list of page names and codes. Each single-page reply starts with `Skill: <page> · <code>`. Check the code against line 3 of the route page. Record tool activity when visible and distinguish it from the agent's account of what it opened. Mark unavailable traces as unobserved.
+For multiple tasks check one ordered list of page names and codes. Each single-page reply starts with `Skill: <page> · <code>`. Check the code against line 3 of the route page, or of the index for `Skill: index`. An index-only reply that names `explain` without a read of it is a false header. Record tool activity when visible and distinguish it from the agent's account of what it opened. Mark unavailable traces as unobserved.
 
 ## Reading the result
 

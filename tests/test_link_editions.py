@@ -163,6 +163,107 @@ class LinkEditionTests(unittest.TestCase):
         self.assertIn("Cloud sources: reuse the course or project output folder or create `Agent Outputs` there. Uploads: deliver in chat.", readme)
         self.assertIn("Cloud sources: reuse the course or project output folder or create `Agent Outputs` there. Uploads: deliver in chat.", le.render_router())
 
+    # v3 (2026-12-12): a plain, source-free term is answered from the index alone.
+    def test_index_plain_term_section_copies_its_source_lines(self):
+        index = le.render_index()
+        lines = le.index_lines()
+        # SKILL.md: economic meaning, math, answer first; explain.md: length, no source, a term;
+        # shared: language. Answer first was added after blind grading (2026-12-12).
+        self.assertEqual(len(lines), 7)
+        for line in lines:
+            self.assertIn(line + "\n", index)
+            self.assertNotIn("link-index", line)
+        marked = [rel for rel in le.INDEX_SOURCES if le.INDEX_MARK.strip() in (ROOT / rel).read_text(encoding="utf-8")]
+        self.assertEqual(marked, list(le.INDEX_SOURCES))
+        # The copy of shared/defaults.md inside SKILL.md is not counted twice.
+        self.assertEqual(sum("**Language:**" in line for line in lines), 1)
+        for phrase in ("general economics knowledge", "end with the economic meaning",
+                       "all math in LaTeX", "English technical term", "A term gets a few sentences",
+                       "opens with the answer"):
+            self.assertIn(phrase.lower(), index.lower())
+
+    def test_index_plain_term_escalates_everything_else(self):
+        index = le.render_index()
+        section = index.split("## A plain term", 1)[1].split("## Routes", 1)[0]
+        for phrase in ("only when all three hold", "No source is attached, in use",
+                       "lecture, paper, screenshot, homework, data, code or the user's own text",
+                       "why a result holds, a derivation, proof, calculation, figure (or a figure would help)",
+                       "Project's or a connected folder's files", "help with graded work",
+                       "a judgment of the user's work", "Otherwise, or when unsure, open the route",
+                       "a term from a course or paper is `explain`"):
+            self.assertIn(phrase, section)
+        # The plain-term section comes before the table it overrides.
+        self.assertLess(index.index("## A plain term"), index.index("| The user wants to…"))
+
+    def test_index_has_its_own_code_and_never_claims_a_route(self):
+        index = le.render_index()
+        code = re.search(r"`([a-f0-9]{6})`", index.splitlines()[2])[1]
+        self.assertEqual(index.count(code), 2)
+        self.assertIn(f"Start the reply with `Skill: index · {code}`", index)
+        self.assertIn("do not list `explain` or any page you did not open", index)
+        self.assertIn("When a route is opened, report the route instead", index)
+        # Not circular: the code is the hash of the page with a placeholder in its place.
+        self.assertEqual(code, le.index_code(index.replace(code, "@@CODE@@")))
+        others = {le.edition_code(ROOT / "skills" / s, n) for n, _, s, _ in le.ROUTES}
+        others |= {le.edition_code(ROOT / "skills" / s) for s in le.bz.skill_names()}
+        self.assertNotIn(code, others)
+
+    def test_index_stays_short_enough_to_read_whole(self):
+        size = len(le.render_index().encode("utf-8"))
+        self.assertLessEqual(size, le.INDEX_BUDGET)
+        # A plain term no longer needs the explain route as well.
+        explain = len((ROOT / "link/route/explain.md").read_bytes())
+        self.assertLess(size, explain / 4)
+
+    def index_lines_with(self, rel: str, extra: str) -> list[str]:
+        """Run index_lines on a copy of the sources with `extra` appended to `rel`."""
+        with tempfile.TemporaryDirectory() as tmp:
+            for source in le.INDEX_SOURCES:
+                target = Path(tmp) / source
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_text((ROOT / source).read_text(encoding="utf-8"), encoding="utf-8")
+            target = Path(tmp) / rel
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text((target.read_text(encoding="utf-8") if target.exists() else "") + extra,
+                              encoding="utf-8")
+            original = le.ROOT
+            try:
+                le.ROOT = Path(tmp)
+                return le.index_lines()
+            finally:
+                le.ROOT = original
+
+    def test_index_marker_misuse_is_refused(self):
+        source = le.INDEX_SOURCES[1]
+        cases = {
+            "mid-line": (source, "\n- Text <!-- link-index --> more\n"),
+            "wrapped line": (source, "\n- First half of a rule\n  second half. <!-- link-index -->\n"),
+            "relative link": (source, "\n- See [Figures](guides/figures.md). <!-- link-index -->\n"),
+            "unlisted file": ("skills/econ-write/SKILL.md", "\n- A rule. <!-- link-index -->\n"),
+        }
+        for name, (rel, extra) in cases.items():
+            with self.subTest(name), self.assertRaises(ValueError):
+                self.index_lines_with(rel, extra)
+
+    def test_index_marker_on_a_last_line_without_newline_works(self):
+        lines = self.index_lines_with(le.INDEX_SOURCES[1], "\n- A final rule. <!-- link-index -->")
+        self.assertIn("- A final rule.", lines)
+
+    def test_index_marker_stays_off_every_other_link_page(self):
+        for target, page in le.generated_pages().items():
+            with self.subTest(target.name):
+                self.assertNotIn("link-index", page)
+
+    def test_readme_prompt_is_unchanged_so_no_repaste_is_needed(self):
+        # The plain-term path lives on the index, so the pasted prompt from 155f0bd keeps working.
+        self.assertEqual(le.ONE_LINK, (
+            "Use the Econ Agent Skills: https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/"
+            "link/econ-skills.md. For every message, later ones included, open and follow each matching page in "
+            "order. Reuse only pages still in view. Start with one `Skill:` line for pages used. If the index "
+            "fails, say so and use the README’s direct list, asking for it if needed. Use LaTeX even for single "
+            "symbols. Cloud sources: reuse the course or project output folder or create `Agent Outputs` there. "
+            "Uploads: deliver in chat."))
+
     def test_edition_code_is_shown_and_follows_every_file(self):
         for name in le.bz.skill_names():
             code = le.edition_code(ROOT / "skills" / name)

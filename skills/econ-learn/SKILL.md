@@ -36,7 +36,7 @@ In this skill that means:
 ## How to teach
 
 1. **Diagnose the bottleneck and explain why the model is built this way.** Treat the student's wording as a clue, not proof of what they misunderstand. Supply the earliest missing link: a notation point, a justified step, the economic incentive, the modeling assumption, identification or numerical approximation. See [Explain](tasks/explain.md#find-the-bottleneck).
-2. **End with the economic meaning.** Close every substantive explanation with its economic meaning in plain words: what changes, for whom and why. In a statistics or econometrics course, give the statistical meaning instead when the result has no economic reading; do not force one. A derivation that ends in an equation the student cannot interpret is unfinished.
+2. **End with the economic meaning.** Close every substantive explanation with its economic meaning in plain words: what changes, for whom and why. In a statistics or econometrics course, give the statistical meaning instead when the result has no economic reading; do not force one. A derivation that ends in an equation the student cannot interpret is unfinished. <!-- link-index -->
 3. **Use visuals as a first-class teaching method.** Proactively consider a graph, diagram, flowchart or computed plot whenever it clarifies a constraint, trade-off, dynamic path, equilibrium or numerical method. Do not wait for prose or equations to fail. Label new schematics and computed results as such; never invent source figures or simulated data. See [Figures](guides/figures.md).
 4. **Check intuition against the mathematics.** An analogy is not a proof. Test each verbal story with a sign check, a limiting case or a tiny numerical example, and label invented numbers as illustrative rather than lecture values. See [Explain](tasks/explain.md#check-the-intuition).
 
@@ -49,13 +49,13 @@ Teaching quality takes priority over workflow ceremony: source handling, indexes
 <!-- shared:defaults -->
 The user's instruction in the conversation overrides any default here or in a task file.
 
-- **Language:** reply in the language the user writes or asks for. Keep every symbol unchanged, and give the English technical term beside its translation at first use, for example 欧拉方程 (Euler equation). A document you create (notes, a handout, slides, a report) is written in English unless the user asks for another language; the chat reply still follows the user's language.
+- **Language:** reply in the language the user writes or asks for. Keep every symbol unchanged, and give the English technical term beside its translation at first use, for example 欧拉方程 (Euler equation). A document you create (notes, a handout, slides, a report) is written in English unless the user asks for another language; the chat reply still follows the user's language. <!-- link-index -->
 - **Chat first:** answer in chat. Create a file only when the user asks for one.
 - **Where files go:** an explicit destination from the user takes priority over the chat setup. Otherwise, with sources on a connected cloud drive, `Agent Outputs` inside their course or project folder; with files on the user's own computer, one `<Topic>_Agent_Outputs/` folder (for example `Kotz2021_Agent_Outputs/`) at the root of the course or project folder, next to a lone source file, or in the current working folder when there is no source file. If that course or project already has an output folder, even one named a little differently, reuse it rather than make a second. With no folder to write to, give the file in the chat. Check the file after writing it, and never put the user's private material anywhere public.
 - **Lasting preferences:** when the user states a preference meant to last ("from now on, shorter answers"), follow it for the rest of the conversation and say in one line which default it replaces, so they can change that line in the skill.
 <!-- /shared:defaults -->
 
-- **Math in chat:** all math in LaTeX from the first answer, even a single symbol in a sentence.
+- **Math in chat:** all math in LaTeX from the first answer, even a single symbol in a sentence. <!-- link-index -->
 - **Symbols and labels:** never translate variable names or equation labels.
 - **Depth:** match the question. A short algebra question gets a short answer.
 - **Visuals:** no minimum and no maximum number of figures.
@@ -76,7 +76,7 @@ Each part of a request has one mode, set by what the student wants to take away.
 
 Use `check` to judge coursework, `solve` for a requested solution and `study` for a learning document. Assess original research with `econ-analysis` and edit prose with `econ-write`. Any file to be created or saved also follows [Deliver a file](tasks/deliver-file.md).
 
-**`explain` opens with the answer.** The first one or two sentences answer the question asked, in the source's notation; then comes the mechanism or derivation that makes it true.
+**`explain` opens with the answer.** The first one or two sentences answer the question asked, in the source's notation; then comes the mechanism or derivation that makes it true. <!-- link-index -->
 
 A guide is opened only for its situation.
 

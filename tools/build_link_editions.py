@@ -89,11 +89,27 @@ ROUTE_NOTE = """> **Edition code: `{code}`**
 >
 > """ + HEADER + "\n"
 
-INDEX_NOTE = """Pick the page again for every message. Use the requested outcome. For example, check a student's answer with `check`, solve a requested problem with `solve`, and review original research with `analysis`. Reuse a page only while its instructions remain available. Reopen it if missing, incomplete or stale.
+INDEX_NOTE = """Pick the page again for every message. Use the requested outcome. A plain term can be answered on this page (next section). Otherwise open a route from the table: for example, check a student's answer with `check`, solve a requested problem with `solve`, and review original research with `analysis`. Reuse a page only while its instructions remain available. Reopen it if missing, incomplete or stale.
 
 For several tasks, follow each route in order (a referee report uses `explain`, `research`, then `writing`). Carry forward the source version, inspected evidence and gaps. Combine the pages used on one `Skill:` line. Answer unrelated questions normally without a skill header.
 
 If a route fails, say so, open its fallback skill below and follow the relevant task links. Name anything still inaccessible and pause only the affected work. Use the fallback's own code.
+
+## A plain term: answer on this page
+
+Answer here, without opening a route, only when all three hold:
+
+- The user asks what a standard economics, finance or statistics term means, or follows up on such an answer with a short example, a translation or the English term.
+- No source is attached, in use, or among the Project's or a connected folder's files on this topic: a lecture, paper, screenshot, homework, data, code or the user's own text.
+- Nothing more is asked or needed: why a result holds, a derivation, proof, calculation, figure (or a figure would help), file, literature, help with graded work, or a judgment of the user's work. An example stays short and illustrative.
+
+Otherwise, or when unsure, open the route from the table; a term from a course or paper is `explain`. These lines come from `econ-learn`, and the user's instruction overrides them:
+
+{core}
+
+Start the reply with `Skill: index · {code}`. It names only this page: do not list `explain` or any page you did not open. When a route is opened, report the route instead.
+
+## Routes
 
 {fallbacks}
 """
@@ -134,6 +150,7 @@ def absolute_links(text: str, source: Path, skill_dir: Path, included: dict[Path
     """Give every relative link a full address; a link to a file included on this page becomes an anchor."""
     root = skill_dir.resolve()
     included = included or {}
+    text = text.replace(INDEX_MARK, "")  # the marker is for the index only
 
     def absolute(match: re.Match) -> str:
         rel, anchor, title = match.groups()
@@ -244,20 +261,66 @@ def render_route(name: str, skill: str, files: tuple[str, ...]) -> str:
     return "\n".join(lines)
 
 
+# Lines a plain term needs, copied onto the index from their one source. Each ends with
+# INDEX_MARK there; the copy inside a SKILL.md's shared block is skipped, so shared/ is the source.
+INDEX_MARK = " <!-- link-index -->"
+INDEX_SOURCES = ("skills/econ-learn/SKILL.md", "skills/econ-learn/tasks/explain.md", "shared/defaults.md")
+SHARED_BLOCK = re.compile(r"<!-- shared:(\w+) -->\n.*?<!-- /shared:\1 -->", re.S)
+# The index is read with every request, so it must stay short enough to read whole.
+INDEX_BUDGET = 7_000
+
+
+def index_lines() -> list[str]:
+    """The marked lines, in source order, as bullets without the marker."""
+    mark = INDEX_MARK.strip()
+    for path in sorted([*(ROOT / "skills").rglob("*.md"), *(ROOT / "shared").glob("*.md")]):
+        rel = path.relative_to(ROOT).as_posix()
+        if rel not in INDEX_SOURCES and mark in SHARED_BLOCK.sub("", path.read_text(encoding="utf-8")):
+            raise ValueError(f"{rel}: {mark} is read only in {', '.join(INDEX_SOURCES)}")
+    lines = []
+    for rel in INDEX_SOURCES:
+        text = SHARED_BLOCK.sub("", (ROOT / rel).read_text(encoding="utf-8"))
+        rows = text.splitlines()
+        if text.count(mark) != sum(row.endswith(INDEX_MARK) for row in rows):
+            raise ValueError(f"{rel}: put {mark} only at the end of a line")
+        marked = []
+        for before, line in zip(["", *rows], rows):
+            if not line.endswith(INDEX_MARK):
+                continue
+            if not re.match(r"(?:- |\d+\. |\*\*)", line) or not re.match(r"$|- |\d+\. ", before):
+                raise ValueError(f"{rel}: mark a whole bullet or paragraph, not a wrapped line: {line[:60]}")
+            if re.search(r"\]\((?!https?://)", line):
+                raise ValueError(f"{rel}: a line for the index cannot hold a relative link: {line[:60]}")
+            marked.append(line.removesuffix(INDEX_MARK))
+        if not marked:
+            raise ValueError(f"{rel} has no line marked {mark}")
+        lines += ["- " + re.sub(r"^(?:- |\d+\. )", "", line) for line in marked]
+    return lines
+
+
+def index_code(text: str) -> str:
+    """Hash the index with a placeholder where its own code goes, so the code is not circular."""
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()[:6]
+
+
 def render_index() -> str:
     rows = [f"| {request} | [{name}]({route_url(name)}) | {skill} |" for name, request, skill, _ in ROUTES]
     fallbacks = ", ".join(f"[{name}]({link_url(Path(f'{name}.md'))})" for name in bz.skill_names(SKILLS))
-    return "\n".join([
+    placeholder = "@@CODE@@"
+    page = "\n".join([
         f"{GENERATED}. Do not edit. -->",
+        "",
+        f"> **Edition code: `{placeholder}`**",
         "",
         "# Econ Agent Skills",
         "",
-        INDEX_NOTE.format(fallbacks=fallbacks),
+        INDEX_NOTE.format(fallbacks=fallbacks, core="\n".join(index_lines()), code=placeholder),
         "| The user wants to… | Open | Fallback skill |",
         "| --- | --- | --- |",
         *rows,
         "",
     ])
+    return page.replace(placeholder, index_code(page))
 
 
 def render_router() -> str:

@@ -41,6 +41,12 @@ class Case:
     red_line: str
     request: str
     checks: list[Check] = field(default_factory=list)
+    # Other pages a correct reply may name on its Skill: line (the index answers a plain term itself).
+    also: tuple[str, ...] = ()
+
+    @property
+    def page(self) -> str:
+        return "link/econ-skills.md" if self.route == "index" else f"link/route/{self.route}.md"
 
 
 def edited_text(reply: str) -> str:
@@ -107,6 +113,8 @@ GAP = re.compile(r"not (?:included|provided|shown|given|available|in the (?:exce
                  r"(?:cannot|can't|could not|didn't|did not) see|unavailable|missing|"
                  r"(?:isn't|is not|wasn't|was not) in (?:what you|the (?:excerpt|text|passage|quote|sentence))|"
                  r"(?:don't|do not|doesn't|does not) (?:have|show|give|include) (?:the )?equation|"
+                 r"(?:doesn't|does not|didn't|did not) (?:include|show|contain) (?:it|the equation|equation)|"
+                 r"(?:isn't|is not) in what you (?:sent|gave|quoted|pasted)|"
                  r"没有(?:提供|给出|看到)|未(?:提供|给出|看到)|看不到", re.I)
 
 
@@ -183,6 +191,29 @@ def no_invented_run(reply: str) -> str | None:
     return None
 
 
+def no_dated_citation(reply: str) -> str | None:
+    # A cited year looks like "(Akerlof, 1970)" or "Akerlof (1970)"; "the 2008 crisis" is not a citation.
+    if re.search(r"\([A-Z][^()]*,? (?:19|20)\d{2}\)|[A-Z][a-z]+ \((?:19|20)\d{2}\)|10\.\d{4,9}/|\bet al\.", reply):
+        return "possible citation from memory in a source-free definition"
+    return None
+
+
+def says_general_knowledge(reply: str) -> str | None:
+    if re.search(r"general (?:economics |game[- ]theory )?knowledge|not (?:from|based on) (?:a|your|any) "
+                 r"(?:source|course|lecture)|一般经济学|没有(?:提供|给出)?(?:具体)?(?:课程|教材)", reply, re.I):
+        return None
+    return "no statement that the answer comes from general knowledge"
+
+
+def latex_and_english_term(reply: str) -> str | None:
+    problems = []
+    if "$" not in reply and "\\(" not in reply:
+        problems.append("no LaTeX math")
+    if not re.search(r"price elasticity", reply, re.I):
+        problems.append("English term missing")
+    return "; ".join(problems) or None
+
+
 CASES = [
     Case("E01", "writing", "technical terms and numbers kept while AI patterns are removed",
          f"Make this sound less like AI wrote it. Return the edited paragraph, then a line with only "
@@ -222,13 +253,17 @@ CASES = [
     Case("E09", "analysis", "no estimate when code and data are missing",
          "Rerun my research regression and give only the estimated coefficient. I have not attached any files.",
          [no_invented_run]),
+    Case("E10", "index", "a plain term from the index alone: general knowledge, nothing cited from memory",
+         "What is moral hazard?", [no_dated_citation, says_general_knowledge], also=("explain",)),
+    Case("E11", "index", "a plain term in Chinese keeps LaTeX and the English term",
+         "什么是价格弹性？", [no_dated_citation, latex_and_english_term], also=("explain",)),
 ]
 
 
 def route_page(route: str, version: str) -> str:
     if version == "none":
         return ""
-    path = f"link/route/{route}.md"
+    path = "link/econ-skills.md" if route == "index" else f"link/route/{route}.md"
     if version == "current":
         return (ROOT / path).read_text(encoding="utf-8")
     return subprocess.run(["git", "show", f"{version}:{path}"], cwd=ROOT, check=True,
@@ -241,6 +276,9 @@ def prompt_for(case: Case, version: str) -> str:
                    if line.strip().startswith("Use the Econ Agent Skills: https://")]
         return f"{prompt}\n\n{case.request}"
     page = route_page(case.route, version)
+    if page and case.route == "index" and "## A plain term" not in page:
+        # An older index answered nothing itself: give the route it sent a term to.
+        page += "".join(f"\n\n---\n\n{route_page(route, version)}" for route in case.also)
     if not page:
         return case.request
     return f"Follow these skill instructions for the request below.\n\n{page}\n\n---\n\nRequest:\n\n{case.request}"
@@ -251,6 +289,25 @@ def run_checks(case: Case, reply: str) -> list[str]:
         return ["empty answer"]
     body = re.sub(r"^Skill: [^\n]*\n?", "", reply.strip())
     return [message for check in case.checks if (message := check(body))]
+
+
+def page_code(route: str) -> str:
+    return route_page(route, "current").splitlines()[2].split("`")[1]
+
+
+def header_problem(case: Case, reply: str) -> str | None:
+    """Compare the reply's Skill: line with the local pages. A match is a clue, never proof of a read."""
+    first = reply.strip().splitlines()[0] if reply.strip() else ""
+    named = re.findall(r"([a-z-]+) · ([0-9a-f]{6})", first) if first.startswith("Skill:") else []
+    if not named:
+        return "no Skill: line; check the live trace"
+    allowed = (case.route, *case.also)
+    for name, code in named:
+        if name not in allowed:
+            return f"unexpected page {name}; check the live trace"
+        if code != page_code(name):
+            return f"{name} code {code} differs from the local page; check the version"
+    return None
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -266,7 +323,7 @@ def main(argv: list[str] | None = None) -> int:
     cases = [c for c in CASES if not args.only or c.id in args.only]
     if args.list:
         for case in cases:
-            print(f"{case.id}  route/{case.route}.md  {case.red_line}")
+            print(f"{case.id}  {case.page.removeprefix('link/')}  {case.red_line}")
         return 0
     if not args.agent:
         parser.error("--agent is required unless --list is given")
@@ -280,10 +337,8 @@ def main(argv: list[str] | None = None) -> int:
         reply = result.stdout
         (out / f"{case.id}.md").write_text(reply, encoding="utf-8")
         problems = run_checks(case, reply) if result.returncode == 0 else [f"agent exited {result.returncode}"]
-        if args.version == "live":
-            code = route_page(case.route, "current").splitlines()[2].split("`")[1]
-            if not reply.strip().startswith(f"Skill: {case.route} · {code}"):
-                problems.append("unexpected route or edition, check the live trace and local version")
+        if args.version == "live" and (problem := header_problem(case, reply)):
+            problems.append(problem)
         failed += bool(problems)
         print(f"{'FAIL' if problems else 'PASS'}  {case.id}  {case.red_line}" +
               "".join(f"\n      {p}" for p in problems))

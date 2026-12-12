@@ -103,7 +103,7 @@ All five skills promise the same five things:
 
 The URL follows `main`. Keep the same link when pages change. Replace older pasted instructions when the setup wording changes. For a fresh read after an update, start a new chat. Without a Project, paste the prompt before your question.
 
-**How to tell which pages were reported.** Look for a line such as `Skill: explain · abc123, slides · def456`. Compare each code with line 3 of its page. A mismatch can mean an old page or a reporting error. Even a matching code cannot prove the assistant read the whole page or checked your sources. If a required page is unavailable, the assistant should say which part is blocked.
+**How to tell which pages were reported.** Look for a line such as `Skill: explain · abc123, slides · def456`. Compare each code with line 3 of its page. A plain question about a term, with no file or lecture behind it ("What is moral hazard?"), is answered from the index itself with the one-link prompt and shows `Skill: index · …`; anything that needs a source, a derivation, a check of your work or a file opens its full page. A mismatch can mean an old page or a reporting error. Even a matching code cannot prove the assistant read the whole page or checked your sources. If a required page is unavailable, the assistant should say which part is blocked.
 
 **If the link often fails to open,** paste this longer block instead. It lists the pages directly, but you need to paste it again when the [change log](CHANGELOG.md) says the router changed.
 
@@ -214,7 +214,7 @@ Econ-Agent-Skills/
 ```
 
 - After any edit under `skills/` or `shared/`, run `python3 tools/check_all.py`. It copies `shared/` into the skills, rebuilds `link/` and both Project prompts above, then runs validation, the unit tests and a whitespace check. It ends by listing generated files that differ from the last commit: commit them with the sources, or CI fails. A new task page or guide must be added to a route in `ROUTES` in `tools/build_link_editions.py`; a test fails otherwise.
-- The [link/](link/) pages are generated: one per kind of request in [link/route/](link/route/), the index [link/econ-skills.md](link/econ-skills.md), and one main page per skill as a fallback.
+- The [link/](link/) pages are generated: one per kind of request in [link/route/](link/route/), the index [link/econ-skills.md](link/econ-skills.md), and one main page per skill as a fallback. The index answers a plain term itself with the `econ-learn` lines marked `<!-- link-index -->` in their sources.
 - `python3 tools/list_defaults.py` prints every default.
 - [AGENTS.md](AGENTS.md) says where a change goes and how to record it; [DESIGN_V2.md](DESIGN_V2.md) explains the layout ([DESIGN_V1.md](DESIGN_V1.md) is history). Changes are summarized in [CHANGELOG.md](CHANGELOG.md), with details in [logs/](logs/README.md).
 - **Publish a release** for the download links: push to `main` and check that GitHub Actions pass; then on GitHub open **Releases → Draft a new release**, create a tag on `main` such as `v2026.11.20`, and publish. A workflow attaches the five zips within a few minutes. To build them locally: `python3 tools/build_skill_zips.py` (writes to `dist/`).
