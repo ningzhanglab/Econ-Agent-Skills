@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import sys
 import unittest
+from unittest import mock
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -39,9 +40,13 @@ class CheckTests(unittest.TestCase):
 
     def test_old_index_baseline_includes_the_route_it_sent_terms_to(self):
         # Before the plain-term section, the index alone defined nothing; the real path also read explain.
-        prompt = be.prompt_for(CASES["E10"], "155f0bd")
-        self.assertNotIn("## A plain term", prompt)
-        self.assertIn("Included: tasks/explain.md", prompt)
+        # Fake the old pages: CI checks out one commit, so git history is not available.
+        old_pages = {"index": "# Econ Agent Skills\n\n| route table |", "explain": "EXPLAIN ROUTE PAGE"}
+        with mock.patch.object(be, "route_page", lambda route, version: old_pages[route]):
+            prompt = be.prompt_for(CASES["E10"], "old")
+        self.assertIn("| route table |", prompt)
+        self.assertIn("EXPLAIN ROUTE PAGE", prompt)
+        self.assertNotIn("EXPLAIN ROUTE PAGE", be.prompt_for(CASES["E10"], "current"))
         self.assertEqual(self.verdict("E11", "价格弹性 (price elasticity) $\\varepsilon = \\frac{dQ}{dP}\\frac{P}{Q}$"), [])
         self.assertEqual(self.verdict("E11", "价格弹性是需求量变化的百分比除以价格变化的百分比。"),
                          ["no LaTeX math; English term missing"])
