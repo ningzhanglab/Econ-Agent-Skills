@@ -20,7 +20,7 @@ Some words that are AI tells in general prose are standard terms here. Keep them
 
 "This is not merely a measurement issue; it is a fundamental challenge to identification." The negative half adds weight without adding a claim. State the claim. Keep a contrast when it corrects a belief the literature actually holds, and then name that belief.
 
-> **Before:** Our contribution is not just empirical but conceptual.
+> **Before:** Our contribution is not just empirical but conceptual. We also show that the standard sufficient-statistic formula omits the general-equilibrium price response.
 > **After:** We also show that the standard sufficient-statistic formula omits the general-equilibrium price response.
 
 ### 2. Closers and announcements that repeat the point

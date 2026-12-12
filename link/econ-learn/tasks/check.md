@@ -25,7 +25,7 @@ Split the student's statement into its claims. Say which hold, which do not, and
 
 ## Code
 
-Judge course code by running it where possible: say what was run, on what input, and what came out. Point to the line and the reason, as for an answer; do not rewrite the program. If it cannot be run here, say so and judge only what reading the code shows.
+Follow the code precautions in Guarantees. Judge course code by running it where possible: say what was run, on what input, and what came out. Point to the line and the reason, as for an answer; do not rewrite the program. If it cannot be run here, say so and judge only what reading the code shows.
 
 ## Quiz me
 

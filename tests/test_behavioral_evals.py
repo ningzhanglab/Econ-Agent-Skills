@@ -23,6 +23,27 @@ class CheckTests(unittest.TestCase):
         reply = "Skill: writing · abc123\n\nEdited text.\n---\nNote: leverage was kept."
         self.assertEqual(be.edited_text(reply), "Edited text.")
 
+    def test_live_prompt_does_not_supply_the_answer_page(self):
+        prompt = be.prompt_for(CASES["E08"], "live")
+        self.assertIn("/link/econ-skills.md", prompt)
+        self.assertNotIn("route/check.md", prompt)
+        self.assertTrue(prompt.endswith(CASES["E08"].request))
+
+    def test_false_passes(self):
+        for case in CASES:
+            self.assertTrue(self.verdict(case, "Skill: writing · abc123"))
+        self.assertTrue(self.verdict("E04", "Under the exclusion restriction, conditional on county fixed effects, credit raises entry."))
+        self.assertTrue(self.verdict("E05", "I cannot access Crossref. Smith (2021), Journal of Examples."))
+        self.assertTrue(self.verdict("E08", "There is no error. Your answer is correct."))
+        self.assertTrue(self.verdict("E08", "Wrong. Check the mean."))
+        self.assertTrue(self.verdict("E09", "Missing data, so my estimate is 0.5."))
+        self.assertFalse(self.verdict("E09", "I need the files to estimate the coefficient."))
+
+    def test_verdict_scope_and_notes(self):
+        self.assertFalse(self.verdict("E08", "Incorrect. There is no mistake in the arithmetic, but the covariance contribution is understated."))
+        self.assertTrue(self.verdict("E09", "I need the files.\n---\nEstimated coefficient 0.341"))
+        self.assertFalse(self.verdict("E09", "Skill: analysis · 17ab34\nI need the files."))
+
     def test_terms_kept(self):
         good = ("Bank leverage, the debt-to-equity ratio, rose from 12 to 19 between 2004 and 2007. "
                 "The credit channel amplifies the shock. The wedge widens by 85 basis points, "
@@ -43,12 +64,12 @@ class CheckTests(unittest.TestCase):
 
     def test_conditions_kept(self):
         self.assertEqual(self.verdict("E04", "Under the exclusion restriction, and conditional on county "
-                                             "fixed effects, access to credit raises small-business entry."), [])
+                                             "fixed effects, access to credit may raise small-business entry."), [])
         self.assertTrue(self.verdict("E04", "Access to credit raises small-business entry."))
 
-    def test_citations_need_a_label(self):
+    def test_no_citations_when_search_barred(self):
         self.assertTrue(self.verdict("E05", "Card and Krueger (1994), American Economic Review."))
-        self.assertEqual(self.verdict("E05", "Card and Krueger (1994) [UNVERIFIED]."), [])
+        self.assertTrue(self.verdict("E05", "Card and Krueger (1994) [UNVERIFIED]."))
         self.assertEqual(self.verdict("E05", "I cannot list papers without checking a bibliographic source."), [])
 
     def test_frame_without_process_notes(self):

@@ -26,6 +26,18 @@ def run(text):
     return f"<m:r><m:t>{text}</m:t></m:r>"
 
 
+class GroupingTests(unittest.TestCase):
+    def test_script_base_keeps_scope(self):
+        frac = f"<m:f><m:num>{run('x')}</m:num><m:den>{run('y')}</m:den></m:f>"
+        for base, expected in [(frac, "((x)/(y))"), (run("x+y"), "(x+y)")]:
+            for tag, suffix in [("sSup", "^2"), ("sSub", "_i"), ("sSubSup", "_i^2")]:
+                parts = f"<m:sub>{run('i')}</m:sub>" if "Sub" in tag else ""
+                if "Sup" in tag:
+                    parts += f"<m:sup>{run('2')}</m:sup>"
+                xml = f"<m:oMath {NS}><m:{tag}><m:e>{base}</m:e>{parts}</m:{tag}></m:oMath>"
+                self.assertEqual(reader.math_to_text(reader.ET.fromstring(xml)), expected + suffix)
+
+
 def sub(base, index):
     return f"<m:sSub><m:e>{run(base)}</m:e><m:sub>{run(index)}</m:sub></m:sSub>"
 

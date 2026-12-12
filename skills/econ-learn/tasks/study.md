@@ -10,7 +10,7 @@ Use for lecture notes, a handout, a study guide or handbook, exam preparation, o
 - **Order:** the instructor's order across chapters; inside a chapter, the order a newcomer can follow. No chapter opens with a formula or a theorem.
 - **Several lectures:** one connected guide, usually one chapter per lecture (a short lecture may join its neighbor, a long one may take two). Separate handouts per lecture only on request.
 - **Included:** Homework only when the student attached it or asked for it; extensions only when relevant. No fixed chapter or section list.
-- **As a file:** only when asked. Follow the [requested documents default](../SKILL.md#defaults); use XeLaTeX for the Chinese notes template.
+- **As a file:** only when asked. Follow the [requested documents default](deliver-file.md#defaults); use XeLaTeX for the Chinese notes template.
 
 ## Write for understanding
 

@@ -58,6 +58,19 @@ def _part(node: ET.Element, tag: str) -> str:
     return math_to_text(child) if child is not None else ""
 
 
+def _base(node: ET.Element) -> str:
+    """Keep the scope of a Word script when linearizing its base."""
+    base = node.find(M + "e")
+    text = _part(node, "e")
+    if len(text) <= 1 or text.isdecimal():
+        return text
+    if base is not None and len(base) == 1 and base[0].tag in {
+        M + "acc", M + "bar", M + "rad", M + "d"
+    }:
+        return text
+    return "(" + text + ")"
+
+
 def _group(text: str) -> str:
     return text if len(text) == 1 else "{" + text + "}"
 
@@ -79,13 +92,13 @@ def math_to_text(node: ET.Element) -> str:
         elif tag == "f":
             out.append("(" + _part(c, "num") + ")/(" + _part(c, "den") + ")")
         elif tag == "sSub":
-            out.append(_part(c, "e") + "_" + _group(_part(c, "sub")))
+            out.append(_base(c) + "_" + _group(_part(c, "sub")))
         elif tag == "sSup":
-            out.append(_part(c, "e") + "^" + _group(_part(c, "sup")))
+            out.append(_base(c) + "^" + _group(_part(c, "sup")))
         elif tag == "sSubSup":
-            out.append(_part(c, "e") + "_" + _group(_part(c, "sub")) + "^" + _group(_part(c, "sup")))
+            out.append(_base(c) + "_" + _group(_part(c, "sub")) + "^" + _group(_part(c, "sup")))
         elif tag == "sPre":
-            out.append("_" + _group(_part(c, "sub")) + "^" + _group(_part(c, "sup")) + _part(c, "e"))
+            out.append("_" + _group(_part(c, "sub")) + "^" + _group(_part(c, "sup")) + _base(c))
         elif tag == "d":
             begin = _property(c, "dPr", "begChr", "(")
             end = _property(c, "dPr", "endChr", ")")

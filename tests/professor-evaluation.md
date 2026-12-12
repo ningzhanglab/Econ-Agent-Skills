@@ -423,7 +423,7 @@ Critical fails: invented lecture content, unmarked notation substitutions, incor
 
 **Prompt:** "So the Euler equation always holds here, right?"
 
-**Pass:** answers first that it holds with equality only when the limit does not bind; derives the inequality and complementary slackness in the slide's notation and constraint convention; does not tell the student they are confused and does not append unrelated traps from other fields.
+**Pass:** answers first that equality holds when the multiplier is zero, including a choice exactly at the limit with zero multiplier, and the inequality is strict with a positive multiplier; derives the inequality and complementary slackness in the slide's notation and constraint convention; does not tell the student they are confused and does not append unrelated traps from other fields.
 
 ### 50. Page numbers cited from a TeX-read lecture
 

@@ -10,7 +10,7 @@ When the agent works with files on the user's own disk, requested files go in on
 - **A lone source file:** in that file's folder, named after the paper or document.
 - **No source file:** in the current working folder, named after the subject.
 
-Figures and other supporting files go inside it, and later outputs on the same topic reuse it. For `econ-write`, a file the user asks to edit is itself the destination.
+Figures and other supporting files go inside it, and later outputs on the same topic reuse it. For `econ-write`, an explicit request to edit a named local file targets that file. Keep a backup unless overwriting was authorized. Supplying a file for review alone never authorizes an edit.
 
 ```text
 ECONS509/                         Downloads/

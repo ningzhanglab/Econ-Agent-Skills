@@ -8,9 +8,9 @@ Usage (from the skill's folder):
 For each DOI, fetch the Crossref record and report:
   PASS  the record exists and the entry's title, year, first author, volume
         and pages (when given) agree with it; notes may still follow;
-  WARN  the record exists but a field differs (the canonical value is shown);
+  WARN  the record exists but a field differs or cannot be checked;
   FAIL  no record for the DOI, or the title does not match the record;
-  SKIP  an entry without a DOI, or a bibliography with no entries;
+  SKIP  a missing or unsupported DOI, or a bibliography with no entries;
   ERROR the lookup failed after retries, or the entry could not be parsed:
         the entry is unchecked.
 
@@ -61,6 +61,10 @@ def retry_wait(err: Exception, attempt: int) -> Optional[float]:
     return min(2.0 ** attempt, MAX_WAIT)
 
 
+# Screen common DOI formats before any external call. Unusual forms need manual review.
+DOI_FORMAT = re.compile(r"10\.[0-9]{4,9}/[a-zA-Z0-9._;()/:+-]+")
+
+
 def fetch_crossref(doi: str, timeout: float = 20.0, opener=urllib.request.urlopen,
                    sleep=time.sleep) -> Optional[dict]:
     """Return the Crossref 'message' for a DOI, or None if Crossref has no record.
@@ -68,6 +72,8 @@ def fetch_crossref(doi: str, timeout: float = 20.0, opener=urllib.request.urlope
     A rate limit (429), a server error (5xx) or a network failure is retried with
     a short wait, up to ATTEMPTS tries; the last failure is raised.
     """
+    if not DOI_FORMAT.fullmatch(doi):
+        raise ValueError("unsupported DOI format")
     url = CROSSREF + urllib.parse.quote(doi, safe="/")
     req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
     for attempt in range(ATTEMPTS):
@@ -267,7 +273,9 @@ def check_year(given: str, rec: dict) -> tuple[str, Optional[str]]:
     dates = record_dates(rec)
     years = {y for y, _ in dates}
     given = given.strip()
-    if not years or given in {str(year) for year in years}:
+    if not years:
+        return "WARN", "year unavailable in record"
+    if given in {str(year) for year in years}:
         return "PASS", None
     shown = ", ".join(str(y) for y in sorted(years))
     latest = max(dates, key=lambda date: (date[0], date[1] or 0))
@@ -281,10 +289,18 @@ def first(values) -> str:
     return html.unescape(values[0]) if values else ""
 
 
+def range_key(value: str) -> str:
+    """Keep range boundaries while accepting TeX and typographic dashes."""
+    return re.sub(r"[-‐‑‒–—−]+", "-", re.sub(r"\s+", "", str(value)).casefold())
+
+
 def compare(fields: dict, rec: dict) -> tuple[str, list[str]]:
     notes, status = [], "PASS"
     canon_title = first(rec.get("title"))
-    if fields.get("title"):
+    if fields.get("title") and not canon_title:
+        status = "WARN"
+        notes.append("title unavailable in record")
+    elif fields.get("title"):
         bib_title, forms = normalize_title(fields["title"]), title_forms(rec)
         if max((similarity(bib_title, form) for form in forms), default=0.0) < 0.5:
             return "FAIL", [f"title does not match record: {canon_title!r}"]
@@ -298,6 +314,9 @@ def compare(fields: dict, rec: dict) -> tuple[str, list[str]]:
         if note:
             notes.append(note)
     authors = rec.get("author") or []
+    if fields.get("author") and not authors:
+        status = "WARN"
+        notes.append("author unavailable in record")
     if fields.get("author") and authors:
         first_name = re.split(r"\s+and\s+", fields["author"], maxsplit=1, flags=re.I)[0]
         # BibTeX uses "Family, Given", "Family, Jr, Given" or "Given Family".
@@ -311,6 +330,9 @@ def compare(fields: dict, rec: dict) -> tuple[str, list[str]]:
             notes.append(f"first author vs record {authors[0].get('family')!r}")
     journal = fields.get("journal") or fields.get("booktitle")
     venues = [html.unescape(v) for v in (rec.get("container-title") or []) + (rec.get("short-container-title") or [])]
+    if journal and not venues:
+        status = "WARN"
+        notes.append("venue unavailable in record")
     if journal and venues and max(similarity(journal, v) for v in venues) < 0.6:
         # The DOI and title already identify the paper, so a venue difference is a
         # note, not a WARN: journals get renamed (ILR Review was Industrial and Labor
@@ -318,7 +340,10 @@ def compare(fields: dict, rec: dict) -> tuple[str, list[str]]:
         notes.append(f"venue differs from record {venues[0]!r}: renamed journal, abbreviation or wrong venue; check")
     for field, rkey in (("volume", "volume"), ("pages", "page")):
         mine, theirs = fields.get(field), rec.get(rkey)
-        if mine and theirs and normalize(mine).replace(" ", "") != normalize(theirs).replace(" ", ""):
+        if mine and not theirs:
+            status = "WARN"
+            notes.append(f"{field} unavailable in record")
+        elif mine and range_key(mine) != range_key(theirs):
             status = "WARN"
             notes.append(f"{field} {mine} vs record {theirs}")
     return status, notes
@@ -326,14 +351,17 @@ def compare(fields: dict, rec: dict) -> tuple[str, list[str]]:
 
 def describe(rec: dict) -> str:
     authors = ", ".join(a.get("family", "") for a in (rec.get("author") or [])[:4])
-    parts = [f"{authors} ({record_year(rec)})", first(rec.get("title")), first(rec.get("container-title"))]
+    year = record_year(rec)
+    parts = [f"{authors} ({year})" if year else authors, first(rec.get("title")), first(rec.get("container-title"))]
     return " · ".join(part.strip() for part in parts if part.strip())
 
 
 def check_doi(doi: str, fields: dict, fetch: Fetcher) -> dict:
+    if not DOI_FORMAT.fullmatch(doi):
+        return {"doi": None, "status": "SKIP", "notes": ["unsupported DOI format; check by hand"]}
     try:
         rec = fetch(doi)
-    except (urllib.error.URLError, TimeoutError, OSError) as err:
+    except (urllib.error.URLError, TimeoutError, OSError, ValueError) as err:
         return {"doi": doi, "status": "ERROR", "notes": [f"lookup failed: {err}"]}
     if rec is None:
         return {"doi": doi, "status": "FAIL", "notes": ["no Crossref record for this DOI"]}

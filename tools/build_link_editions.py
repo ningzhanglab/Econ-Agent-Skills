@@ -5,9 +5,8 @@ Usage:
   python3 tools/build_link_editions.py           # write link/ and the README router
   python3 tools/build_link_editions.py --check   # check generated pages
 
-Run tools/build_all.py to sync shared text first. A user who pastes links
-reads one page per request, so each kind of request in ROUTES gets one
-self-contained page in link/route/: the skill's SKILL.md followed by every
+Run tools/build_all.py to sync shared text first. Each kind of request in ROUTES gets one
+main page in link/route/: the skill's SKILL.md followed by every
 task page, guide and template that request needs. The same table builds the
 index and the router block in README.md that users paste into a chat Project.
 Per-skill and per-file pages stay as fallbacks, with full addresses.
@@ -38,18 +37,18 @@ ROUTE_BUDGET = 50_000
 ROUTES = (
     ("explain", "Understanding a term, screenshot, step, mechanism, derivation or paper",
      "econ-learn", ("tasks/explain.md",)),
-    ("solve", "Solving homework, a past-exam question or a coding problem",
+    ("solve", "Solving homework, past exams or course coding problems",
      "econ-learn", ("tasks/solve.md", "tasks/deliver-file.md")),
     ("check", "Checking my own answer, understanding or course code, or quiz me",
      "econ-learn", ("tasks/check.md",)),
-    ("study", "Lecture notes, a handout, a study guide, exam prep, or learning from zero",
+    ("study", "Study guides, lecture notes, learning handouts, exam prep or learning from zero",
      "econ-learn", ("tasks/study.md", "tasks/deliver-file.md",
                     "guides/figures.md", "guides/reading-sources.md",
                     "templates/simple-notes.tex", "templates/simple-notes-cn.tex")),
     ("course", "Mapping a course, or a study log",
      "econ-learn", ("tasks/course.md", "tasks/learning-log.md", "tasks/deliver-file.md",
                     "guides/sources-and-versions.md", "guides/large-files.md")),
-    ("slides", "Slides for an audience",
+    ("slides", "Slides, speaker notes or a talk handout",
      "econ-present", ("tasks/deliver-file.md", "tasks/revise-deck.md", "tasks/content-file.md",
                       "templates/navy-slides.tex", "templates/simple-handout.tex")),
     ("writing", "Editing or reviewing my own writing",
@@ -74,37 +73,43 @@ LINKED_ONLY = {
 # Relative Markdown links. Leave web links and anchors on the current page alone.
 LOCAL_LINK_RE = re.compile(r"\]\((?![a-z][a-z0-9+.-]*:|#)([^)#\s]+)(?:#([^)\s]*))?(\s+[\"'][^\n]*?[\"'])?\)")
 
+HEADER = """For one page start with `Skill: {name} · {code}`. For several, combine the names and codes in task order on one `Skill:` line. Report only pages actually used."""
+
 NOTE = """> **Edition code: `{code}`**
 >
-> You are reading this skill from a link. Open the task pages and guides required for the request. If a required page cannot be opened, name it and pause the part that depends on it.
+> You are reading this skill from a link. Open the required task and guide links. If one fails, identify it and pause only the affected work.
 >
-> Start every reply that follows this page with the line `Skill: {name} · {code}`.
-"""
+> """ + HEADER + "\n"
 
 ROUTE_NOTE = """> **Edition code: `{code}`**
 >
-> Use the workflow for this request. Read an included guide only when its situation applies and a delivery section or template only for the requested file. {listed} {verb} on this page. Follow an external link only for a needed resource. If it cannot be opened, name it and pause the part that depends on it.
+> {listed} {verb} included. Use only the sections the task needs. Open required external guides. If one fails, name it and pause only the affected work.
 >
-> Start every reply that follows this page with the line `Skill: {name} · {code}`. This page covers one kind of request: when a later message in the chat asks for another kind, open that kind's page before answering.
+> When the task changes, choose the next route from the index or pasted list. Links to individual tasks here are supporting references. Use reachable pages without installation.
+>
+> """ + HEADER + "\n"
+
+INDEX_NOTE = """Pick the page again for every message. Use the requested outcome. For example, check a student's answer with `check`, solve a requested problem with `solve`, and review original research with `analysis`. Reuse a page only while its instructions remain available. Reopen it if missing, incomplete or stale.
+
+For several tasks, follow each route in order (a referee report uses `explain`, `research`, then `writing`). Carry forward the source version, inspected evidence and gaps. Combine the pages used on one `Skill:` line. Answer unrelated questions normally without a skill header.
+
+If a route fails, say so, open its fallback skill below and follow the relevant task links. Name anything still inaccessible and pause only the affected work. Use the fallback's own code.
+
+{fallbacks}
 """
 
-INDEX_NOTE = """Open the page for what the user wants to do this turn. Continue with the same source and page for a focused follow-up when they still fit. If the request has several parts, open the relevant pages in task order (a referee report: paper, then research, then writing) and carry the verified source and coverage forward.
+START = "For every message, later ones included, open and follow each matching page in order. Reuse only pages still in view. Start with one `Skill:` line for pages used."
+WEB = "Use LaTeX even for single symbols. Cloud sources: reuse the course or project output folder or create `Agent Outputs` there. Uploads: deliver in chat."
 
-If a page cannot be opened, open the skill's main page instead ({fallbacks}) and the pages it links; name any page that still cannot be opened and pause the part that depends on it.
-
-Pick the page again for every message, including later messages in the same chat: open it if it has not been opened in this chat, or reuse it if it has. Start each reply that follows a page with the `Skill:` line that page gives.
-"""
-
-ROUTER = """Econ Agent Skills. For every message, later ones included, open the page below that fits it (unless already opened in this chat) and follow it. Start each such reply with the page's `Skill:` line. If a page fails to open, say so. Write all math in LaTeX, even single symbols. Files from a cloud drive: save outputs in `Agent Outputs` in their course or project folder. Uploaded files: no folder, give outputs in this chat.
-
-{rows}
-
-A message with several kinds of request: use each page, in order."""
+ONE_LINK = (f"Use the Econ Agent Skills: {RAW_BASE}/link/econ-skills.md. {START} "
+            f"If the index fails, say so and use the README’s direct list, asking for it if needed. {WEB}")
+ROUTER = START + " If a page fails, name it and pause the affected work. " + WEB + "\n\n{rows}"
 
 
-def edition_code(skill_dir: Path) -> str:
-    """Six hex characters covering the installed skill and the link generator."""
+def edition_code(skill_dir: Path, route: str = "") -> str:
+    """Identify the route together with its skill and generator."""
     digest = hashlib.sha256()
+    digest.update(route.encode("utf-8") + b"\0")
     digest.update(Path(__file__).read_bytes())
     digest.update(b"\0")
     for path in bz.included_files(skill_dir):
@@ -137,7 +142,10 @@ def absolute_links(text: str, source: Path, skill_dir: Path, included: dict[Path
             raise ValueError(f"{source} links to a missing or external file: {rel}")
         destination = target.relative_to(root)
         if target in included:
-            return f"](#{anchor or included[target]}{title or ''})"
+            fragment = included[target]
+            if anchor:
+                fragment += "-" + anchor
+            return f"](#{fragment}{title or ''})"
         if destination.suffix == ".md":
             url = link_url(link_path(skill_dir.name, destination))
         else:
@@ -145,7 +153,15 @@ def absolute_links(text: str, source: Path, skill_dir: Path, included: dict[Path
         link = f"]({url}{title or ''})"
         return f'{link} (section "{anchor}")' if anchor else link
 
-    return LOCAL_LINK_RE.sub(absolute, text).strip("\n")
+    # The index already chose a mode. Keep its finish condition, omit competing rows.
+    if source.name == "SKILL.md" and skill_dir.name == "econ-learn" and included:
+        modes = {path.stem for path in included if path.parent.name == "tasks"}
+        text = re.sub(r"^\| `(explain|solve|check|study|course)` \| .*\n", lambda m: m.group(0) if m[1] in modes else "", text, flags=re.M)
+    body = LOCAL_LINK_RE.sub(absolute, text).strip("\n")
+    if source.resolve() in included:
+        prefix = included[source.resolve()]
+        body = re.sub(r"\]\(#(?!included-)([^)]+)\)", rf"](#{prefix}-\1)", body)
+    return body
 
 
 def generated_header(skill_dir: Path, *sources: Path) -> str:
@@ -184,12 +200,12 @@ def route_url(name: str) -> str:
 
 
 def render_route(name: str, skill: str, files: tuple[str, ...]) -> str:
-    """One page holding SKILL.md and every file the request needs, linked to each other by anchors."""
+    """One page holding SKILL.md and its bundled files, linked to each other by anchors."""
     skill_dir = SKILLS / skill
     main = skill_dir / "SKILL.md"
     included = {(skill_dir / rel).resolve(): anchor_for(rel) for rel in ("SKILL.md", *files)}
     listed = ", ".join(f"`{rel}`" for rel in files)
-    note = ROUTE_NOTE.format(code=edition_code(skill_dir), listed=listed, name=name,
+    note = ROUTE_NOTE.format(code=edition_code(skill_dir, name), listed=listed, name=name,
                              verb="is" if len(files) == 1 else "are")
     sections = []
     for rel in files:
@@ -200,7 +216,7 @@ def render_route(name: str, skill: str, files: tuple[str, ...]) -> str:
         else:
             body = f"Copy this file as the starting point.\n\n```{path.suffix.lstrip('.')}\n{text.rstrip()}\n```"
         sections += [f'<a id="{included[path.resolve()]}"></a>', f"## Included: {rel}", "", body, ""]
-    return "\n".join([
+    page = "\n".join([
         generated_header(skill_dir, Path("SKILL.md"), *(Path(rel) for rel in files)),
         "",
         note,
@@ -210,9 +226,26 @@ def render_route(name: str, skill: str, files: tuple[str, ...]) -> str:
         *sections,
     ])
 
+    # Scope fragments to their source and emit anchors only where needed.
+    targets = set(re.findall(r"\]\(#([^)]+)\)", page))
+    prefix = ""
+    lines = []
+    for line in page.split("\n"):
+        section = re.fullmatch(r'<a id="(included-[^"]+)"></a>', line)
+        if section:
+            prefix = section[1]
+        heading = re.match(r"^#{1,6} (.+)$", line)
+        if heading:
+            slug = re.sub(r"[^\w -]", "", heading[1].lower()).replace(" ", "-")
+            target = f"{prefix}-{slug}"
+            if target in targets:
+                lines.append(f'<a id="{target}"></a>')
+        lines.append(line)
+    return "\n".join(lines)
+
 
 def render_index() -> str:
-    rows = [f"| {request} | [{name}]({route_url(name)}) |" for name, request, _, _ in ROUTES]
+    rows = [f"| {request} | [{name}]({route_url(name)}) | {skill} |" for name, request, skill, _ in ROUTES]
     fallbacks = ", ".join(f"[{name}]({link_url(Path(f'{name}.md'))})" for name in bz.skill_names(SKILLS))
     return "\n".join([
         f"{GENERATED}. Do not edit. -->",
@@ -220,8 +253,8 @@ def render_index() -> str:
         "# Econ Agent Skills",
         "",
         INDEX_NOTE.format(fallbacks=fallbacks),
-        "| The user wants to… | Open |",
-        "| --- | --- |",
+        "| The user wants to… | Open | Fallback skill |",
+        "| --- | --- | --- |",
         *rows,
         "",
     ])
@@ -233,6 +266,10 @@ def render_router() -> str:
 
 
 def readme_with_router(text: str) -> str:
+    text, count = re.subn(r"^   Use the Econ Agent Skills: https://.*$", lambda _: "   " + ONE_LINK,
+                          text, flags=re.M)
+    if count != 1:
+        raise ValueError("Expected one README Project prompt")
     if not ROUTER_BLOCK.search(text):
         raise ValueError("README.md has no <!-- link-router --> block")
     block = f"```text\n{render_router()}\n```\n"

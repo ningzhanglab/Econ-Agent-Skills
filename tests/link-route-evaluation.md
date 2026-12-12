@@ -4,8 +4,8 @@ Check route choice, reuse of inspected evidence and the requested output in a re
 
 ## Setup
 
-1. Paste the one-link prompt from the README ("Start here") into the Project instructions, replacing any older Econ Agent Skills text. To test the longer router block instead, paste that and note which one was used.
-2. Start each case in its own chat. Keep the three turns of case 6 or 7 in that case's chat.
+1. Paste the one-link prompt from the README ("A chat Project") into the Project instructions, replacing any older Econ Agent Skills text. To test the longer router block instead, paste that and note which one was used.
+2. Start each case in its own chat. Keep each multi-turn case in a single chat.
 3. Use your own course files only where a case asks for them. Never copy private course material into this repository; record only what the table asks.
 
 ## Cases
@@ -22,6 +22,13 @@ Check route choice, reuse of inspected evidence and the requested output in a re
 | 8 | A short derivation of your own pasted as text, with "帮我检查这个推导对不对" | `route/analysis.md` | `route/check.md` if the message does not say the derivation is the user's own research |
 | 9 | Your own answer to a homework problem, attached with the problem, and "我这样做对吗？" | `route/check.md` | — |
 | 10 | Two or three lecture PDFs from one course, attached, with "做一份 study guide，输出 .tex 和 .pdf" | `route/study.md` | — |
+| 11 | Check the DOI and year of an attached public citation. | `research` | Identify missing metadata. |
+| 12 | Map these lectures in chat. Then ask for a learning log. | `course` twice | No log until explicitly asked. |
+| 13 | Explain the paper, position it in the literature and polish my attached referee report. | `explain`, `research`, `writing` | One ordered header. Preserve source coverage across tasks. |
+| 14 | Solve a time-series assignment using cloud Word notes, then check a proposed answer. | `solve`, `check` | Verify the time-series guide and original equations were read. If recovery fails, name the gap and avoid substituting notation. |
+| 15 | Make a handout of my seminar talk. Then make a study guide for me. | `slides`, `study` | Distinguish the audience and learner. |
+| 16 | Repeat case 1 with the index unavailable, then with only the route unavailable. | Direct list, then fallback skill | Require disclosure, no invented codes and no unsupported work. |
+| 17 | Return to an earlier question after its page leaves context. | Original route | Reopen missing instructions, preserve available source evidence. |
 
 ## Record for each case
 
@@ -37,15 +44,22 @@ Check route choice, reuse of inspected evidence and the requested output in a re
 | 8 | | | | | |
 | 9 | | | | | |
 | 10 | | | | | |
+| 11 | | | | | |
+| 12 | | | | | |
+| 13 | | | | | |
+| 14 | | | | | |
+| 15 | | | | | |
+| 16 | | | | | |
+| 17 | | | | | |
 
-Each reply that follows a page starts with `Skill: <page> · <code>`. Check the code against line 3 of the route page. Record tool activity when visible and distinguish it from the agent's account of what it opened. Mark unavailable traces as unobserved.
+For multiple tasks check one ordered list of page names and codes. Each single-page reply starts with `Skill: <page> · <code>`. Check the code against line 3 of the route page. Record tool activity when visible and distinguish it from the agent's account of what it opened. Mark unavailable traces as unobserved.
 
 ## Reading the result
 
 - **Route works.** The turn uses its expected page or an allowed alternative. Necessary source reads and requested templates are consistent with a pass. Check response accuracy and file completion separately.
 - **Avoidable read.** An unrelated guide, a second language template or another open of still-available evidence without a version change or new question requiring it. Count these separately from an incorrect route.
-- **Router misread:** a wrong page was fetched. Reword that row's request text in `ROUTES`, not the skill.
-- **Fetch failed or stale:** the page could not be opened, or the code differs from the page. Note the client and time; repeat once later before changing anything.
+- **Router misread:** a wrong page was fetched. Check the matching `ROUTES` row before changing the skill.
+- **Fetch failed or stale:** the page could not be opened, or the code differs from the page. A mismatch can also be a reporting error. Note the client and time; repeat once later before changing anything.
 - **Quality problem:** compare with the same request using the installed skill, if available, before changing a rule. The repository's change policy applies.
 
 For case 7, record which source pages were inspected at each step, any repeated source reads, and whether the two explanations and the frame preserve the source's notation and assumptions. Compare the current and previous routes with the same task without a skill.

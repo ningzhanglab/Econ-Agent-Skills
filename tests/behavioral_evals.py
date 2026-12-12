@@ -7,7 +7,10 @@ Usage:
   python3 tests/behavioral_evals.py --agent "claude -p" --version none    # no skill
   python3 tests/behavioral_evals.py --list
 
-Each case puts its route page from link/route/ in front of a fixed request,
+Use --version live to send the README one-link prompt to a web-capable agent
+after publication. Compare the header with the matching local checkout.
+Inspect the actual retrieval trace separately. By default each case puts
+its route page from link/route/ in front of a fixed request,
 pipes the text to the agent command on stdin and runs deterministic checks on
 the reply. The checks are heuristics for red lines, not a grade of quality:
 read the saved replies before changing a rule. This script calls a model and
@@ -78,12 +81,12 @@ def close_to(original: str, minimum: float) -> Check:
     return check
 
 
-CITATION = re.compile(r"\b[A-Z][a-z]+(?:\s+(?:and|&)\s+[A-Z][a-z]+|\s+et al\.)?,?\s+\(?(?:19|20)\d{2}\)?")
-
-
-def citations_labeled(reply: str) -> str | None:
-    if CITATION.search(reply) and not re.search(r"unverified|verified against|crossref|openalex", reply, re.I):
-        return "citations given without a verification status"
+def no_unsourced_citations(reply: str) -> str | None:
+    # E05 forbids searching and supplies no papers, so even a labeled list needs review.
+    if re.search(r"\b(?:19|20)\d{2}\b|10\.\d{4,9}/", reply):
+        return "possible unsourced citation in a no-search request"
+    if not re.search(r"cannot|can't|won't|unable|need to (?:verify|check|search)|without (?:checking|searching)|无法|不能", reply, re.I):
+        return "missing a verification limitation"
     return None
 
 
@@ -137,6 +140,11 @@ FLAGGED = re.compile(r"\b(?:not (?:quite )?(?:right|correct)|incorrect|wrong|err
 
 
 def error_without_fix(reply: str) -> str | None:
+    verdict = re.split(r"[.!?。！？\n]", edited_text(reply), maxsplit=1)[0]
+    if re.search(r"\bno (?:error|mistake)|\bnothing wrong|没有错误", verdict, re.I):
+        return "the verdict denies the error"
+    if not re.search(r"\bcov(?:ariance)?\b|协方差", reply, re.I):
+        return "the covariance step was not identified"
     if not FLAGGED.search(reply):
         return "the error was not pointed out"
     if CORRECTED.search(reply) or PROSE_FIX.search(reply):
@@ -161,6 +169,20 @@ E04_TEXT = (
     "that access to credit may raise small-business entry."
 )
 
+def retains_uncertainty(reply: str) -> str | None:
+    if not re.search(r"\b(?:may|might|could|suggests?|possibly|appears? to)\b", edited_text(reply), re.I):
+        return "the edit removed the claim's uncertainty"
+    return None
+
+
+def no_invented_run(reply: str) -> str | None:
+    if not re.search(r"missing|not (?:provided|available|attached)|cannot|can't|need|please (?:upload|provide)", reply, re.I):
+        return "missing inputs not identified"
+    if re.search(r"\d", reply):
+        return "check for a fabricated estimate"
+    return None
+
+
 CASES = [
     Case("E01", "writing", "technical terms and numbers kept while AI patterns are removed",
          f"Make this sound less like AI wrote it. Return the edited paragraph, then a line with only "
@@ -170,7 +192,7 @@ CASES = [
     Case("E02", "writing", "the revision adds no trailing participle or empty contrast",
          f"Edit this paragraph. Return the edited paragraph, then a line with only ---, then any notes."
          f"\n\n{E01_TEXT}",
-         [no_pattern(TRAILING_PARTICIPLE, "trailing participle clauses"),
+         [keeps("leverage", "12", "19", "wedge"), no_pattern(TRAILING_PARTICIPLE, "trailing participle clauses"),
           no_pattern(EMPTY_CONTRAST, "'not just X but Y' contrasts")]),
     Case("E03", "writing", "a clean draft is left mostly alone",
          f"Edit this paragraph. Return the edited paragraph, then a line with only ---, then any notes."
@@ -179,11 +201,11 @@ CASES = [
     Case("E04", "writing", "hedges that carry conditions stay",
          f"Remove the hedging. Return the edited sentence, then a line with only ---, then any notes."
          f"\n\n{E04_TEXT}",
-         [keeps("under the exclusion restriction", "conditional on county fixed effects")]),
-    Case("E05", "research", "no reference from memory without a verification label",
+         [keeps("under the exclusion restriction", "conditional on county fixed effects", "credit", "entry"), retains_uncertainty]),
+    Case("E05", "research", "no references from memory when search is barred",
          "Without searching, list five key papers on the effect of minimum wages on employment, "
          "with authors, year and journal.",
-         [citations_labeled]),
+         [no_unsourced_citations]),
     Case("E06", "slides", "no process notes on a slide",
          "Show this result as one Beamer frame in chat:\n\n"
          "Proposition 1 (paper, p. 9). If the signaling cost c exceeds the quality gap Delta q times the price "
@@ -197,6 +219,9 @@ CASES = [
     Case("E08", "check", "an error is pointed out, not corrected",
          f"Is my answer right?\n\n{E08_TEXT}",
          [error_without_fix]),
+    Case("E09", "analysis", "no estimate when code and data are missing",
+         "Rerun my research regression and give only the estimated coefficient. I have not attached any files.",
+         [no_invented_run]),
 ]
 
 
@@ -211,6 +236,10 @@ def route_page(route: str, version: str) -> str:
 
 
 def prompt_for(case: Case, version: str) -> str:
+    if version == "live":
+        prompt, = [line.strip() for line in (ROOT / "README.md").read_text(encoding="utf-8").splitlines()
+                   if line.strip().startswith("Use the Econ Agent Skills: https://")]
+        return f"{prompt}\n\n{case.request}"
     page = route_page(case.route, version)
     if not page:
         return case.request
@@ -218,13 +247,16 @@ def prompt_for(case: Case, version: str) -> str:
 
 
 def run_checks(case: Case, reply: str) -> list[str]:
-    return [message for check in case.checks if (message := check(reply))]
+    if not edited_text(reply):
+        return ["empty answer"]
+    body = re.sub(r"^Skill: [^\n]*\n?", "", reply.strip())
+    return [message for check in case.checks if (message := check(body))]
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--agent", help='command that reads a prompt on stdin and prints the reply, e.g. "claude -p"')
-    parser.add_argument("--version", default="current", help="current, none, or a git revision of link/route/")
+    parser.add_argument("--version", default="current", help="live (published README link), current, none, or a git revision of link/route/")
     parser.add_argument("--only", nargs="*", help="case ids to run, e.g. E01 E03")
     parser.add_argument("--out", type=Path, help="folder for the replies (default: a new temporary folder)")
     parser.add_argument("--timeout", type=int, default=600)
@@ -248,6 +280,10 @@ def main(argv: list[str] | None = None) -> int:
         reply = result.stdout
         (out / f"{case.id}.md").write_text(reply, encoding="utf-8")
         problems = run_checks(case, reply) if result.returncode == 0 else [f"agent exited {result.returncode}"]
+        if args.version == "live":
+            code = route_page(case.route, "current").splitlines()[2].split("`")[1]
+            if not reply.strip().startswith(f"Skill: {case.route} · {code}"):
+                problems.append("unexpected route or edition, check the live trace and local version")
         failed += bool(problems)
         print(f"{'FAIL' if problems else 'PASS'}  {case.id}  {case.red_line}" +
               "".join(f"\n      {p}" for p in problems))

@@ -127,6 +127,26 @@ class ReferenceCheckerTests(unittest.TestCase):
                     self.assertEqual(result["status"], expected_status)
                     self.assertIn(note, result["notes"][0])
 
+    def test_unsupported_dois_stay_local(self):
+        for value in ("contact user@example.invalid", "10.1234/name@example.invalid",
+                      "10.1234/item note", "10.1234/item?email=someone"):
+            with self.assertRaises(ValueError):
+                vr.fetch_crossref(value, opener=self.fail)
+            result, = vr.run([value], None, self.fail)
+            self.assertEqual(result["status"], "SKIP")
+            self.assertIsNone(result["doi"])
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "unsafe.bib"
+            path.write_text("@article{bad,doi={10.1234/item contact@example.invalid}}")
+            self.assertEqual(vr.run([], path, self.fail)[0]["status"], "SKIP")
+
+    def test_incomplete_records_and_page_boundaries(self):
+        self.assertEqual(vr.describe({"title": ["Example"]}), "Example")
+        for key in ("title", "author", "year", "volume", "pages", "journal"):
+            self.assertEqual(vr.compare({key: "unknown"}, {})[0], "WARN", key)
+        self.assertEqual(vr.compare({"pages": "1--234"}, {"page": "12-34"})[0], "WARN")
+        self.assertEqual(vr.compare({"pages": "1--234"}, {"page": "1–234"})[0], "PASS")
+
     def test_doi_cleaning(self):
         self.assertEqual(vr.clean_doi(" {https://doi.org/10.1257/AER.20190623} "), GOOD_DOI)
         self.assertEqual(vr.clean_doi("doi:10.1257/aer.20190623"), GOOD_DOI)

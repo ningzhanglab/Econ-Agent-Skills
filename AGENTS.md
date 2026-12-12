@@ -22,14 +22,14 @@ After any edit under `skills/` or `shared/`, `git add` new files and run:
 python3 tools/build_all.py
 ```
 
-It copies `shared/` into the skills, then rebuilds `link/`. Never edit a generated copy (`tasks/deliver-file.md`, a skill's `scripts/check_tex_bundle.py`, the text between `<!-- shared:... -->` markers, anything in `link/`, the router block between `<!-- link-router -->` markers in `README.md`); the tests fail when a copy differs from its source.
+It copies `shared/` into the skills, then rebuilds `link/`. Never edit a generated copy (`tasks/deliver-file.md`, a skill's `scripts/check_tex_bundle.py`, the text between `<!-- shared:... -->` markers, anything in `link/`, either generated Project prompt in `README.md`); the tests fail when a copy differs from its source.
 
 ## Guarantees to preserve
 
 - Each skill stays independently usable: nothing in `skills/<name>/` may link to or name a file outside that folder.
 - **All skills:** the five guarantees in `shared/guarantees.md`.
 - **`econ-learn`:** explanations based on a source use its exact notation and separate source facts from derivations and outside knowledge. Visuals are considered proactively, with no quota; original figures only if inspected. Homework is solved in the instructor's method with the necessary steps, then the reusable method is named. Answers in chat lead with the direct answer (a check of the student's work, with its verdict) and close with the economic meaning; a `study` document opens with its question instead. Checking the student's own work points out errors and gives no correction until asked.
-- **`econ-present`:** the deck holds only what the source contains or what is computed from it and traced in the handover; process notes stay off the slides; no paper is listed from memory.
+- **`econ-present`:** the paper’s results are sourced or computed from it and traced in the handover, with independently verified related literature and requested discussion kept distinct; process notes stay off the slides; no paper is listed from memory.
 - **`econ-write`:** every technical or defined term, symbol, number, citation key and stated condition in the user's text stays exactly as written; suspected errors are flagged, not silently changed; nothing is invented.
 - **`econ-research`:** no reference from memory; every paper is verified against a bibliographic source or labeled UNVERIFIED; what was read is stated; a paper's claims are kept apart from assessment; no personal details go to search services. It covers research questions and the literature only; estimation and code belong to `econ-analysis`.
 - **`econ-analysis`:** every number comes from a run in the session, a shown derivation or the user's named output file, never from memory; what algebra or code establishes is kept apart from the assumptions a reading needs; the user's model, notation and specification are not changed to make a result hold, and their files are run on a copy; restricted data and unpublished results never leave where the user may process them.

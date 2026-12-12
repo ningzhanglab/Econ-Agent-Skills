@@ -4,6 +4,9 @@ A short, chronological summary of meaningful changes to the Econ Agent Skills re
 
 ## Unreleased
 
+- **Changed** the one-link setup to coordinate follow-ups, mixed tasks and missing pages. Each task has its own edition code. After publication, replace the pasted Project instructions once to get index recovery and folder reuse. The URL stays the same.
+- **Fixed** equation grouping, economics guidance, reference checks, course code precautions, learning log consent and writing examples. Added a live-link evaluation option and regression tests. [Comparison and limitations](logs/2026-12-12-one-link-and-correctness.md).
+
 - **Fixed** assumptions in six teaching guides and the Solow growth example. The Word reader preserves underbars and flags unsupported math structures. The reference checker distinguishes given names from surnames in common BibTeX forms. [Checks and limitations](logs/2026-12-11-correctness.md).
 
 - **Changed (econ-learn solve, at the user's request):** a homework or exam solution that uses a concept, test or method not in the course materials lists each such concept and where it is used in the chat reply; the submitted file does not carry the note.

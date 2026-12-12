@@ -5,14 +5,14 @@ Use this only when the user asks to create, export or save a file. An ordinary q
 ## Defaults
 
 - **Format:** with no format named, a matching editable `.tex` and compiled `.pdf` with the same informative base name, for example `Macro_Lecture08_Notes.tex` and `Macro_Lecture08_Notes.pdf`. A format the user names replaces this: `.md`, `.docx`, a spreadsheet, an image or a Google Doc as asked; "PDF only" delivers the PDF; "LaTeX source only" delivers the `.tex`.
-- **Destination:** a place the user or the chat setup names; otherwise `Agent Outputs` in the course or project folder on a cloud drive, one `<Topic>_Agent_Outputs/` on the user's computer, or the chat itself (below).
+- **Destination:** follow the skill’s file Defaults and the steps below.
 - **Never overwrite silently:** if the filename exists, use a versioned name or follow an explicit update instruction.
 
 ## Find the destination before writing
 
 Source files stay in the user's own folders, and outputs never go to a public repository.
 
-1. Use a folder, link or ID the user or the chat setup gives.
+1. Use the folder, link or ID the user specifies. Otherwise follow an explicit destination set by the chat. A default folder name still allows reuse below.
 2. **Reuse what exists.** Before creating a folder, look in the course or project folder for an output folder already made for it, including one named a little differently (for example `Agent output/` or `Macro_Agent_Outputs/`). Put new files there, in its existing subfolders where they fit, and name the folder you used in the reply.
 3. Otherwise, with sources on a connected cloud drive, use or create `Agent Outputs` inside their course or project folder.
 4. Otherwise, with files on the user's own computer, use or create one `<Topic>_Agent_Outputs/`, where `<Topic>` is a few words:

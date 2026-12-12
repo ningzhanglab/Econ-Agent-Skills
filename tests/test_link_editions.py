@@ -53,7 +53,7 @@ class LinkEditionTests(unittest.TestCase):
         for name in names:
             self.assertIn(f"{le.RAW_BASE}/link/{name}.md", text)
             self.assertTrue((ROOT / "link" / f"{name}.md").is_file(), name)
-            # Codes appear only on the skill pages, so reporting one shows the page was opened.
+            # Keep edition codes out of the index.
             self.assertNotIn(le.edition_code(ROOT / "skills" / name), text, name)
 
     def test_every_route_page_holds_its_files_and_fits_one_fetch(self):
@@ -63,13 +63,14 @@ class LinkEditionTests(unittest.TestCase):
                 page = (ROOT / "link" / "route" / f"{name}.md").read_text(encoding="utf-8")
                 included = {(skill / rel).resolve(): le.anchor_for(rel) for rel in ("SKILL.md", *files)}
                 self.assertLessEqual(len(page.encode("utf-8")), le.ROUTE_BUDGET)
-                self.assertIn(f"`Skill: {name} · {le.edition_code(skill)}`", page)
-                self.assertIn("when a later message in the chat asks for another kind", page)
-                self.assertIn(le.absolute_links(le.skill_body(skill), skill / "SKILL.md", skill, included), page)
+                self.assertIn(f"`Skill: {name} · {le.edition_code(skill, name)}`", page)
+                self.assertIn("choose the next route from the index", page)
+                body = re.sub(r'^<a id="included-[^"]+"></a>\n', '', page, flags=re.M)
+                self.assertIn(le.absolute_links(le.skill_body(skill), skill / "SKILL.md", skill, included), body)
                 for rel in files:
                     text = (skill / rel).read_text(encoding="utf-8")
                     if rel.endswith(".md"):
-                        self.assertIn(le.absolute_links(text, skill / rel, skill, included), page)
+                        self.assertIn(le.absolute_links(text, skill / rel, skill, included), body)
                         # A file on this page is never sent to another fetch.
                         self.assertNotIn(le.link_url(le.link_path(skill_name, Path(rel))), page)
                     else:
@@ -79,7 +80,7 @@ class LinkEditionTests(unittest.TestCase):
         lecture = (ROOT / "link/route/study.md").read_text(encoding="utf-8")
         course = (ROOT / "link/route/course.md").read_text(encoding="utf-8")
         homework = (ROOT / "link/route/solve.md").read_text(encoding="utf-8")
-        self.assertIn('[requested documents default](#defaults)', lecture)
+        self.assertIn('[requested documents default](#included-tasks-deliver-file-md-defaults)', lecture)
         self.assertIn('[Deliver a file](#included-tasks-deliver-file-md)', course)
         self.assertLess(len(homework.encode("utf-8")), 48_000)
         self.assertNotIn('## Included: templates/simple-notes.tex', homework)
@@ -96,6 +97,38 @@ class LinkEditionTests(unittest.TestCase):
             for rel in linked:
                 self.assertNotIn(rel, routed, f"{name}: {rel} is both bundled and linked-only")
                 self.assertTrue((ROOT / "link" / name / rel).is_file(), f"{name}: {rel} has no link page")
+
+    def test_follow_the_readme_through_all_routes(self):
+        prompt = next(line.strip() for line in (ROOT / "README.md").read_text().splitlines()
+                      if line.strip().startswith("Use the Econ Agent Skills: https://"))
+        self.assertIn("If the index fails", prompt)
+        url, = URL_RE.findall(prompt)
+        index = (ROOT / url.removeprefix(le.RAW_BASE + "/").rstrip(".")).read_text()
+        self.assertIn("`explain`, `research`, then `writing`", index)
+        codes = set()
+        for url in URL_RE.findall(index):
+            page = (ROOT / url.removeprefix(le.RAW_BASE + "/")).read_text()
+            code = re.search(r"`([a-f0-9]{6})`", page.splitlines()[2])[1]
+            self.assertNotIn(code, codes)
+            codes.add(code)
+            self.assertIn(f"Skill: {Path(url).stem} · {code}", page)
+            self.assertNotIn("is not installed", page)
+            if "/route/" in url:
+                ids = re.findall(r'<a id="([^"]+)"', page)
+                for target in re.findall(r"\]\(#([^)]+)\)", page):
+                    self.assertEqual(ids.count(target), 1, (url, target))
+        self.assertEqual(len(codes), len(le.ROUTES) + len(le.bz.skill_names()))
+
+    def test_learning_routes_keep_their_own_mode_and_safeguards(self):
+        for name, _, skill, _ in le.ROUTES:
+            if skill != "econ-learn":
+                continue
+            text = (ROOT / f"link/route/{name}.md").read_text()
+            self.assertEqual(re.findall(r"^\| `(\w+)` \|", text, re.M), [name])
+            self.assertIn("Save a Learning Log only on explicit request", text)
+            self.assertIn("Run their code on a copy", text)
+            self.assertIn("Read a script before running it", text)
+
 
     def test_homework_route_links_each_field_guide(self):
         homework = (ROOT / "link/route/solve.md").read_text(encoding="utf-8")
@@ -127,8 +160,8 @@ class LinkEditionTests(unittest.TestCase):
         self.assertIn(f"Use the Econ Agent Skills: {index_url}. For every message, later ones included", readme)
         self.assertIn("Pick the page again for every message", le.render_index())
         # At the user's request (2026-12-02): web chats save to the cloud source folder's `Agent Outputs`, uploads need no folder; stated in the prompts, not the skills.
-        self.assertIn("Files from a cloud drive: save outputs in `Agent Outputs` in their course or project folder. Uploaded files: no folder, give outputs in this chat.", readme)
-        self.assertIn("Files from a cloud drive: save outputs in `Agent Outputs` in their course or project folder. Uploaded files: no folder, give outputs in this chat.", le.render_router())
+        self.assertIn("Cloud sources: reuse the course or project output folder or create `Agent Outputs` there. Uploads: deliver in chat.", readme)
+        self.assertIn("Cloud sources: reuse the course or project output folder or create `Agent Outputs` there. Uploads: deliver in chat.", le.render_router())
 
     def test_edition_code_is_shown_and_follows_every_file(self):
         for name in le.bz.skill_names():

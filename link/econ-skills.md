@@ -2,20 +2,22 @@
 
 # Econ Agent Skills
 
-Open the page for what the user wants to do this turn. Continue with the same source and page for a focused follow-up when they still fit. If the request has several parts, open the relevant pages in task order (a referee report: paper, then research, then writing) and carry the verified source and coverage forward.
+Pick the page again for every message. Use the requested outcome. For example, check a student's answer with `check`, solve a requested problem with `solve`, and review original research with `analysis`. Reuse a page only while its instructions remain available. Reopen it if missing, incomplete or stale.
 
-If a page cannot be opened, open the skill's main page instead ([econ-analysis](https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/econ-analysis.md), [econ-learn](https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/econ-learn.md), [econ-present](https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/econ-present.md), [econ-research](https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/econ-research.md), [econ-write](https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/econ-write.md)) and the pages it links; name any page that still cannot be opened and pause the part that depends on it.
+For several tasks, follow each route in order (a referee report uses `explain`, `research`, then `writing`). Carry forward the source version, inspected evidence and gaps. Combine the pages used on one `Skill:` line. Answer unrelated questions normally without a skill header.
 
-Pick the page again for every message, including later messages in the same chat: open it if it has not been opened in this chat, or reuse it if it has. Start each reply that follows a page with the `Skill:` line that page gives.
+If a route fails, say so, open its fallback skill below and follow the relevant task links. Name anything still inaccessible and pause only the affected work. Use the fallback's own code.
 
-| The user wants to… | Open |
-| --- | --- |
-| Understanding a term, screenshot, step, mechanism, derivation or paper | [explain](https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/route/explain.md) |
-| Solving homework, a past-exam question or a coding problem | [solve](https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/route/solve.md) |
-| Checking my own answer, understanding or course code, or quiz me | [check](https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/route/check.md) |
-| Lecture notes, a handout, a study guide, exam prep, or learning from zero | [study](https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/route/study.md) |
-| Mapping a course, or a study log | [course](https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/route/course.md) |
-| Slides for an audience | [slides](https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/route/slides.md) |
-| Editing or reviewing my own writing | [writing](https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/route/writing.md) |
-| A research question, the literature, or checking references | [research](https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/route/research.md) |
-| Checking or running my own research: model, proof, data or code | [analysis](https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/route/analysis.md) |
+[econ-analysis](https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/econ-analysis.md), [econ-learn](https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/econ-learn.md), [econ-present](https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/econ-present.md), [econ-research](https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/econ-research.md), [econ-write](https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/econ-write.md)
+
+| The user wants to… | Open | Fallback skill |
+| --- | --- | --- |
+| Understanding a term, screenshot, step, mechanism, derivation or paper | [explain](https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/route/explain.md) | econ-learn |
+| Solving homework, past exams or course coding problems | [solve](https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/route/solve.md) | econ-learn |
+| Checking my own answer, understanding or course code, or quiz me | [check](https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/route/check.md) | econ-learn |
+| Study guides, lecture notes, learning handouts, exam prep or learning from zero | [study](https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/route/study.md) | econ-learn |
+| Mapping a course, or a study log | [course](https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/route/course.md) | econ-learn |
+| Slides, speaker notes or a talk handout | [slides](https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/route/slides.md) | econ-present |
+| Editing or reviewing my own writing | [writing](https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/route/writing.md) | econ-write |
+| A research question, the literature, or checking references | [research](https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/route/research.md) | econ-research |
+| Checking or running my own research: model, proof, data or code | [analysis](https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/route/analysis.md) | econ-analysis |

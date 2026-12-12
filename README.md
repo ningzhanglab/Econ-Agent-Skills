@@ -32,7 +32,7 @@ Try: *"Explain the intuition behind the Euler equation on slide 12, in the lectu
 - Uses the paper's own figures where possible, cropped from the PDF.
 - Delivers Beamer slides (16:9) as a `.tex` file and a PDF, with appendix slides one click away and a Related Literature slide for research talks. The default look is navy and serif; ask for the simple or classic look to change it.
 - On request, also makes speaker notes, a prose handout of the talk, or a Markdown content file with every slide's text: edit the wording there and send it back, and the deck is updated to match.
-- Puts on the slides only what the source contains or what is computed from it and checked, and gives you a short note saying where each slide came from.
+- Traces the paper’s results and checked calculations to the source in a short handover. The Related Literature slide may also cite independently verified work. A separate discussion is available on request.
 
 Try: *"Make slides to present this paper in our reading group."* · *"Recheck my deck against the published version."*
 
@@ -93,35 +93,33 @@ All five skills promise the same five things:
 ### 1. A chat Project (easiest)
 
 1. Create a Project in your chat app (in Claude.ai: **Projects → New project**). The app must be able to open web links.
-2. Paste this into the Project's instructions. The line is longer than the box, so use the copy button at its right:
+2. Paste this into the Project's instructions. Use the copy button to get the entire prompt.
 
    ```text
-   Use the Econ Agent Skills: https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/econ-skills.md. For every message, later ones included, open the page that index lists for it (unless already opened in this chat) and follow it. Start each such reply with the page's `Skill:` line. Write all math in LaTeX, even single symbols. Files from a cloud drive: save outputs in `Agent Outputs` in their course or project folder. Uploaded files: no folder, give outputs in this chat.
+   Use the Econ Agent Skills: https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/econ-skills.md. For every message, later ones included, open and follow each matching page in order. Reuse only pages still in view. Start with one `Skill:` line for pages used. If the index fails, say so and use the README’s direct list, asking for it if needed. Use LaTeX even for single symbols. Cloud sources: reuse the course or project output folder or create `Agent Outputs` there. Uploads: deliver in chat.
    ```
 
 3. Chat in that Project as usual. Upload your slides, homework or paper as files.
 
-The link always points to the newest version, so there is nothing to update. Without a Project, paste the same text at the start of a chat, followed by your question.
+The URL follows `main`. Keep the same link when pages change. Replace older pasted instructions when the setup wording changes. For a fresh read after an update, start a new chat. Without a Project, paste the prompt before your question.
 
-**How to tell it worked.** Every reply that used a skill starts with one line such as `Skill: solve · f1a201`: the page it followed and that page's code. If a reply about economics has no such line, ask it to use the skills. If the code differs from the one on line 3 of the page, the chat app read an older cached copy.
+**How to tell which pages were reported.** Look for a line such as `Skill: explain · abc123, slides · def456`. Compare each code with line 3 of its page. A mismatch can mean an old page or a reporting error. Even a matching code cannot prove the assistant read the whole page or checked your sources. If a required page is unavailable, the assistant should say which part is blocked.
 
 **If the link often fails to open,** paste this longer block instead. It lists the pages directly, but you need to paste it again when the [change log](CHANGELOG.md) says the router changed.
 
 <!-- link-router -->
 ```text
-Econ Agent Skills. For every message, later ones included, open the page below that fits it (unless already opened in this chat) and follow it. Start each such reply with the page's `Skill:` line. If a page fails to open, say so. Write all math in LaTeX, even single symbols. Files from a cloud drive: save outputs in `Agent Outputs` in their course or project folder. Uploaded files: no folder, give outputs in this chat.
+For every message, later ones included, open and follow each matching page in order. Reuse only pages still in view. Start with one `Skill:` line for pages used. If a page fails, name it and pause the affected work. Use LaTeX even for single symbols. Cloud sources: reuse the course or project output folder or create `Agent Outputs` there. Uploads: deliver in chat.
 
 - Understanding a term, screenshot, step, mechanism, derivation or paper: https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/route/explain.md
-- Solving homework, a past-exam question or a coding problem: https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/route/solve.md
+- Solving homework, past exams or course coding problems: https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/route/solve.md
 - Checking my own answer, understanding or course code, or quiz me: https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/route/check.md
-- Lecture notes, a handout, a study guide, exam prep, or learning from zero: https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/route/study.md
+- Study guides, lecture notes, learning handouts, exam prep or learning from zero: https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/route/study.md
 - Mapping a course, or a study log: https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/route/course.md
-- Slides for an audience: https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/route/slides.md
+- Slides, speaker notes or a talk handout: https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/route/slides.md
 - Editing or reviewing my own writing: https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/route/writing.md
 - A research question, the literature, or checking references: https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/route/research.md
 - Checking or running my own research: model, proof, data or code: https://raw.githubusercontent.com/ningzhanglab/Econ-Agent-Skills/main/link/route/analysis.md
-
-A message with several kinds of request: use each page, in order.
 ```
 <!-- /link-router -->
 
@@ -187,11 +185,11 @@ Installing only one skill is fine: each works on its own. When a question belong
 
 ## Evidence so far
 
-- **Teaching:** in a blind comparison on three test cases, the current design (v2) scored 41, the version before it 40 and no skill 37 out of 42 ([log](logs/2026-11-16-v2-rebuild-four-skills.md)). On a real assignment, only the skill looked for the course's own material ([log](logs/2026-11-17-econ-learn-homework-source-and-submission.md)).
+- **Teaching:** in a blind comparison on three test cases, the November 16 version of v2 scored 41, the version before it 40 and no skill 37 out of 42 ([log](logs/2026-11-16-v2-rebuild-four-skills.md)). On a real assignment, only the skill looked for the course's own material ([log](logs/2026-11-17-econ-learn-homework-source-and-submission.md)).
 - **Slides:** on a published paper, decks built with the skill scored 14 and 15 out of 16, against 8 for no skill ([log](logs/2026-11-16-econ-present-real-paper-comparison.md)).
 - **Own research:** on one of the maintainer's own proposals, the `econ-analysis` procedure reproduced every printed simulation number and found five places where statements and proofs did not match ([log](logs/2026-11-29-own-research-pilot-runs.md)). The skill itself has not yet been compared with no skill.
-- **Learning modes:** one real request per mode on two of the maintainer's courses, graded blind. The current pages ranked first for checking your own answer (the only version that left the fix to the student), explaining and study guides (32 of 35, against 27 for the previous pages and 22 for no skill), and second for solving, where both skill versions were correct ([log](logs/2026-12-07-econ-learn-modes-evaluation.md)).
-- **Setups:** the chat Project setup has worked in the maintainer's Project. The local agent and installed-skill setups have not yet been tested end to end.
+- **Learning modes:** one real request per mode on two of the maintainer's courses, graded blind. The December 7 pages ranked first for checking your own answer (the only version that left the fix to the student), tied with no skill on the explanation score (23/25) and ranked first for study guides (32 of 35, against 27 for the previous pages and 22 for no skill), and second for solving, where both skill versions were correct ([log](logs/2026-12-07-econ-learn-modes-evaluation.md)).
+- **Setups:** the chat Project setup has worked in the maintainer's Project. The revised prompt still needs a live Project trial. The local agent and installed-skill setups have not yet been tested end to end.
 
 ## For the maintainer
 
@@ -202,7 +200,7 @@ Each skill is a plain Markdown folder that follows the [Agent Skills open specif
 | [econ-learn](skills/econ-learn/SKILL.md) | Tasks by mode: [explain](skills/econ-learn/tasks/explain.md), [solve](skills/econ-learn/tasks/solve.md), [check](skills/econ-learn/tasks/check.md), [study](skills/econ-learn/tasks/study.md), course ([course](skills/econ-learn/tasks/course.md), [learning log](skills/econ-learn/tasks/learning-log.md)). Guides: [Macroeconomics](skills/econ-learn/guides/macroeconomics.md), [Microeconomics](skills/econ-learn/guides/microeconomics.md), [Econometrics](skills/econ-learn/guides/econometrics.md), [Time Series](skills/econ-learn/guides/time-series.md), [Finance](skills/econ-learn/guides/finance.md), [Math Camp](skills/econ-learn/guides/math-camp.md), [Figures](skills/econ-learn/guides/figures.md), [Reading sources](skills/econ-learn/guides/reading-sources.md), [Sources and versions](skills/econ-learn/guides/sources-and-versions.md), [Large files](skills/econ-learn/guides/large-files.md). Templates: [English notes](skills/econ-learn/templates/simple-notes.tex), [Chinese notes](skills/econ-learn/templates/simple-notes-cn.tex), and the course indexes ([course map](skills/econ-learn/templates/course-map.md), [lecture index](skills/econ-learn/templates/lecture-index.md), [figure index](skills/econ-learn/templates/figure-index.md), [notation registry](skills/econ-learn/templates/notation-registry.md), [homework map](skills/econ-learn/templates/homework-map.md), [course state](skills/econ-learn/templates/course-state.example.json), [learning log](skills/econ-learn/templates/learning-log.md)). [Worked examples](skills/econ-learn/examples/) show the teaching style. Scripts: [file grouping](skills/econ-learn/scripts/group_course_sources.py), [TeX figure inventory](skills/econ-learn/scripts/inventory_tex_figures.py), [Word equation reader](skills/econ-learn/scripts/read_docx_math.py), [TeX bundle checker](skills/econ-learn/scripts/check_tex_bundle.py). |
 | [econ-present](skills/econ-present/SKILL.md) | Tasks: [revise a deck](skills/econ-present/tasks/revise-deck.md), [content file](skills/econ-present/tasks/content-file.md). [Figure cropper](skills/econ-present/scripts/crop_figure.py), [handout template](skills/econ-present/templates/simple-handout.tex). Slide templates: [navy, the default](skills/econ-present/templates/navy-slides.tex), [simple](skills/econ-present/templates/simple-slides.tex), [classic](skills/econ-present/templates/classic-slides.tex). |
 | [econ-write](skills/econ-write/SKILL.md) | Guides: [Terminology and Notation](skills/econ-write/guides/terminology-and-notation.md), [Economics Writing Conventions](skills/econ-write/guides/econ-conventions.md), [AI-Sounding Patterns](skills/econ-write/guides/ai-tells.md). [Report template](skills/econ-write/templates/simple-report.tex). |
-| [econ-research](skills/econ-research/SKILL.md) | Tasks: [research questions](skills/econ-research/tasks/research-questions.md), [literature search](skills/econ-research/tasks/literature-search.md), [literature synthesis](skills/econ-research/tasks/literature-synthesis.md). [Reference checker](skills/econ-research/scripts/verify_references.py) (sends only DOIs to Crossref). |
+| [econ-research](skills/econ-research/SKILL.md) | Tasks: [research questions](skills/econ-research/tasks/research-questions.md), [literature search](skills/econ-research/tasks/literature-search.md), [literature synthesis](skills/econ-research/tasks/literature-synthesis.md). [Reference checker](skills/econ-research/scripts/verify_references.py) (screens common DOI formats locally before querying Crossref). |
 | [econ-analysis](skills/econ-analysis/SKILL.md) | Tasks: [models and proofs](skills/econ-analysis/tasks/model-and-proofs.md), [measurement and data](skills/econ-analysis/tasks/measurement-and-data.md), [estimation and simulation](skills/econ-analysis/tasks/estimation-and-simulation.md). |
 
 ```text
@@ -215,7 +213,7 @@ Econ-Agent-Skills/
 └── logs/        dated development logs (not student learning logs)
 ```
 
-- After any edit under `skills/` or `shared/`, run `python3 tools/check_all.py`. It copies `shared/` into the skills, rebuilds `link/` and the router block above, then runs validation, the unit tests and a whitespace check. It ends by listing generated files that differ from the last commit: commit them with the sources, or CI fails. A new task page or guide must be added to a route in `ROUTES` in `tools/build_link_editions.py`; a test fails otherwise.
+- After any edit under `skills/` or `shared/`, run `python3 tools/check_all.py`. It copies `shared/` into the skills, rebuilds `link/` and both Project prompts above, then runs validation, the unit tests and a whitespace check. It ends by listing generated files that differ from the last commit: commit them with the sources, or CI fails. A new task page or guide must be added to a route in `ROUTES` in `tools/build_link_editions.py`; a test fails otherwise.
 - The [link/](link/) pages are generated: one per kind of request in [link/route/](link/route/), the index [link/econ-skills.md](link/econ-skills.md), and one main page per skill as a fallback.
 - `python3 tools/list_defaults.py` prints every default.
 - [AGENTS.md](AGENTS.md) says where a change goes and how to record it; [DESIGN_V2.md](DESIGN_V2.md) explains the layout ([DESIGN_V1.md](DESIGN_V1.md) is history). Changes are summarized in [CHANGELOG.md](CHANGELOG.md), with details in [logs/](logs/README.md).
@@ -229,7 +227,7 @@ Econ-Agent-Skills/
 - Try the local agent setup on a real course folder.
 - Repeat the teaching comparison with more than one run per case and a theory course (macro or micro), including an `explain` question about a paper.
 - Run the writing and research evaluation cases on real drafts and topics, including writing cases 8 and 9 (AI patterns and restraint).
-- Run the [red-line checks](tests/behavioral_evals.py), including the `check` case E08 (not yet run against a model), with the current pages, the previous commit's and no skill, and add a case for `econ-analysis`.
+- Run the [red-line checks](tests/behavioral_evals.py), including the coursework check E08 and missing-data check E09, with the current pages, the previous commit's and no skill. After publishing, use `--version live` with a web-capable agent from a matching checkout to test the one-link prompt. Inspect the retrieval trace separately.
 - Compare `econ-analysis` with no skill on new material of the user's: the [own-research pilot](tests/own-research-pilot.md) runs were done before the skill existed.
 
 ## License
